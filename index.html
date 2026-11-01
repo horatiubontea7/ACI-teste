@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ro" class="h-full bg-slate-900">
+<html lang="ro" class="h-full bg-slate-900" id="html-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analiza Conflictelor Internaționale: Intervenția Umanitară</title>
+    <title id="page-title">Analiza Conflictelor Internaționale: Intervenția Umanitară</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,16 +40,16 @@
                     <i class="fa-solid fa-graduation-cap text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-slate-100 text-base sm:text-lg leading-tight">Analiza Conflictelor Internaționale</h1>
-                    <p class="text-xs text-slate-400">Intervenția Umanitară • Platformă Grilă</p>
+                    <h1 class="font-bold text-slate-100 text-base sm:text-lg leading-tight" id="header-main-title">Analiza Conflictelor Internaționale</h1>
+                    <p class="text-xs text-slate-400" id="header-sub-title">Intervenția Umanitară • Platformă Grilă</p>
                 </div>
             </div>
 
             <!-- Language Switcher & Controls -->
             <div class="flex items-center space-x-3">
                 <div class="bg-slate-800/80 p-1 rounded-lg border border-slate-700/50 flex items-center text-xs">
-                    <button class="px-2.5 py-1 rounded-md bg-brand-600 text-white font-medium transition">RO</button>
-                    <button class="px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-medium transition cursor-not-allowed" title="În curând">EN</button>
+                    <button onclick="setLanguage('ro')" id="lang-ro-btn" class="px-2.5 py-1 rounded-md bg-brand-600 text-white font-medium transition">RO</button>
+                    <button onclick="setLanguage('en')" id="lang-en-btn" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-medium transition">EN</button>
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Scor Total Maxim</p>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider" data-i18n="statBest">Scor Total Maxim</p>
                     <h3 class="text-2xl font-bold text-white mt-1" id="global-best">0 / 90</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center justify-center">
@@ -72,7 +72,7 @@
             
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Lecturi Parcurse</p>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider" data-i18n="statCompleted">Lecturi Parcurse</p>
                     <h3 class="text-2xl font-bold text-white mt-1" id="completed-lectures-count">0 / 3</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-400 border border-brand-500/20 flex items-center justify-center">
@@ -82,7 +82,7 @@
 
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
                 <div>
-                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Acuratețe Medie</p>
+                    <p class="text-xs text-slate-400 font-medium uppercase tracking-wider" data-i18n="statAccuracy">Acuratețe Medie</p>
                     <h3 class="text-2xl font-bold text-white mt-1" id="average-accuracy">0%</h3>
                 </div>
                 <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20 flex items-center justify-center">
@@ -96,31 +96,31 @@
             <!-- Lecture 1 -->
             <button onclick="selectLecture(0)" id="lecture-btn-0" class="text-left p-5 rounded-2xl border transition-all duration-200 bg-slate-900 border-brand-500/50 ring-2 ring-brand-500/20">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20">Cursul 1</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20" data-i18n="lec1Badge">Cursul 1</span>
                     <span class="text-xs font-medium text-slate-400" id="lecture-score-0">Nerefăcut</span>
                 </div>
-                <h2 class="font-bold text-slate-100 text-sm sm:text-base">Definiție și Origini</h2>
-                <p class="text-xs text-slate-400 mt-1">30 Întrebări (Grile 1-30)</p>
+                <h2 class="font-bold text-slate-100 text-sm sm:text-base" id="lec-title-0">Definiție și Origini</h2>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="lec1Sub">30 Întrebări (Grile 1-30)</p>
             </button>
 
             <!-- Lecture 2 -->
             <button onclick="selectLecture(1)" id="lecture-btn-1" class="text-left p-5 rounded-2xl border border-slate-800 bg-slate-900 hover:border-slate-700 transition-all duration-200">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Cursul 2</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="lec2Badge">Cursul 2</span>
                     <span class="text-xs font-medium text-slate-400" id="lecture-score-1">Nerefăcut</span>
                 </div>
-                <h2 class="font-bold text-slate-100 text-sm sm:text-base">Tipuri de Intervenție</h2>
-                <p class="text-xs text-slate-400 mt-1">30 Întrebări (Grile 31-60)</p>
+                <h2 class="font-bold text-slate-100 text-sm sm:text-base" id="lec-title-1">Tipuri de Intervenție</h2>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="lec2Sub">30 Întrebări (Grile 31-60)</p>
             </button>
 
             <!-- Lecture 3 -->
             <button onclick="selectLecture(2)" id="lecture-btn-2" class="text-left p-5 rounded-2xl border border-slate-800 bg-slate-900 hover:border-slate-700 transition-all duration-200">
                 <div class="flex justify-between items-start mb-2">
-                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">Cursul 3</span>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700" data-i18n="lec3Badge">Cursul 3</span>
                     <span class="text-xs font-medium text-slate-400" id="lecture-score-2">Nerefăcut</span>
                 </div>
-                <h2 class="font-bold text-slate-100 text-sm sm:text-base">Dezbaterea privind Intervenția</h2>
-                <p class="text-xs text-slate-400 mt-1">30 Întrebări (Grile 61-90)</p>
+                <h2 class="font-bold text-slate-100 text-sm sm:text-base" id="lec-title-2">Dezbaterea privind Intervenția</h2>
+                <p class="text-xs text-slate-400 mt-1" data-i18n="lec3Sub">30 Întrebări (Grile 61-90)</p>
             </button>
         </div>
 
@@ -153,22 +153,22 @@
                 </div>
 
                 <!-- Navigation Controls -->
-                <div class="flex items-center justify-between border-t border-slate-800 pt-5 mt-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5 mt-6">
                     <button onclick="prevQuestion()" id="prev-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
-                        <i class="fa-solid fa-arrow-left"></i> Înapoi
+                        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="btnPrev">Înapoi</span>
                     </button>
 
                     <div class="flex items-center gap-2">
                         <button onclick="retryCurrentLecture()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-2">
-                            <i class="fa-solid fa-rotate-right"></i> Resetează Testul
+                            <i class="fa-solid fa-rotate-right"></i> <span data-i18n="btnReset">Resetează Testul</span>
                         </button>
                         <button onclick="submitLecture()" id="submit-btn" class="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/30 transition flex items-center gap-2">
-                            <i class="fa-solid fa-check-double"></i> Trimite Testul
+                            <i class="fa-solid fa-check-double"></i> <span data-i18n="btnSubmit">Trimite Testul</span>
                         </button>
                     </div>
 
                     <button onclick="nextQuestion()" id="next-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
-                        Înainte <i class="fa-solid fa-arrow-right"></i>
+                        <span data-i18n="btnNext">Înainte</span> <i class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
@@ -176,7 +176,7 @@
             <!-- Question Grid Map Sidebar (Right 1 col) -->
             <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center justify-between">
-                    <span>Harta Întrebărilor</span>
+                    <span data-i18n="mapTitle">Harta Întrebărilor</span>
                     <span class="text-slate-500 text-[10px]" id="answered-count">0 / 30</span>
                 </h4>
                 
@@ -189,15 +189,15 @@
                 <div class="pt-4 border-t border-slate-800 text-[11px] text-slate-400 space-y-2">
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span>
-                        <span>Întrebare activă</span>
+                        <span data-i18n="legendActive">Întrebare activă</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded bg-slate-700 inline-block"></span>
-                        <span>Răspuns completat</span>
+                        <span data-i18n="legendAnswered">Răspuns completat</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span>
-                        <span>Nerăspuns</span>
+                        <span data-i18n="legendUnanswered">Nerăspuns</span>
                     </div>
                 </div>
             </div>
@@ -207,119 +207,909 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+    <footer class="border-t border-slate-800 py-4 text-center text-xs text-slate-500" data-i18n="footerText">
         Analiza Conflictelor Internaționale • Suport de curs & Intervenția Umanitară
     </footer>
 
     <!-- Script Data & Logic -->
     <script>
+        let currentLang = 'ro';
+
+        const translations = {
+            ro: {
+                pageTitle: "Analiza Conflictelor Internaționale: Intervenția Umanitară",
+                headerMainTitle: "Analiza Conflictelor Internaționale",
+                headerSubTitle: "Intervenția Umanitară • Platformă Grilă",
+                statBest: "Scor Total Maxim",
+                statCompleted: "Lecturi Parcurse",
+                statAccuracy: "Acuratețe Medie",
+                lec1Badge: "Cursul 1",
+                lec1Title: "Definiție și Origini",
+                lec1Sub: "30 Întrebări (Grile 1-30)",
+                lec2Badge: "Cursul 2",
+                lec2Title: "Tipuri de Intervenție",
+                lec2Sub: "30 Întrebări (Grile 31-60)",
+                lec3Badge: "Cursul 3",
+                lec3Title: "Dezbaterea privind Intervenția",
+                lec3Sub: "30 Întrebări (Grile 61-90)",
+                btnPrev: "Înapoi",
+                btnNext: "Înainte",
+                btnReset: "Resetează Testul",
+                btnSubmit: "Trimite Testul",
+                mapTitle: "Harta Întrebărilor",
+                legendActive: "Întrebare activă",
+                legendAnswered: "Răspuns completat",
+                legendUnanswered: "Nerăspuns",
+                footerText: "Analiza Conflictelor Internaționale • Suport de curs & Intervenția Umanitară",
+                typeSingle: "O variantă corectă",
+                typeMulti: "Două variante corecte",
+                notCompleted: "Nerefăcut",
+                scoreLabel: "Scor Maxim: ",
+                alertDone: "Ai finalizat"
+            },
+            en: {
+                pageTitle: "International Conflict Analysis: Humanitarian Intervention",
+                headerMainTitle: "International Conflict Analysis",
+                headerSubTitle: "Humanitarian Intervention • Quiz Platform",
+                statBest: "Max Total Score",
+                statCompleted: "Completed Lectures",
+                statAccuracy: "Average Accuracy",
+                lec1Badge: "Lecture 1",
+                lec1Title: "Definition and Origins",
+                lec1Sub: "30 Questions (Q 1-30)",
+                lec2Badge: "Lecture 2",
+                lec2Title: "Types of Intervention",
+                lec2Sub: "30 Questions (Q 31-60)",
+                lec3Badge: "Lecture 3",
+                lec3Title: "The Intervention Debate",
+                lec3Sub: "30 Questions (Q 61-90)",
+                btnPrev: "Previous",
+                btnNext: "Next",
+                btnReset: "Reset Quiz",
+                btnSubmit: "Submit Quiz",
+                mapTitle: "Question Map",
+                legendActive: "Active question",
+                legendAnswered: "Answered",
+                legendUnanswered: "Unanswered",
+                footerText: "International Conflict Analysis • Course Material & Humanitarian Intervention",
+                typeSingle: "One correct answer",
+                typeMulti: "Two correct answers",
+                notCompleted: "Not attempted",
+                scoreLabel: "Max Score: ",
+                alertDone: "You have completed"
+            }
+        };
+
         const quizData = [
             // LECTURE 1 (Questions 1-30)
             {
-                lectureTitle: "Intervenția Umanitară. Definiție și Origini",
+                lectureTitleRo: "Intervenția Umanitară. Definiție și Origini",
+                lectureTitleEn: "Humanitarian Intervention. Definition and Origins",
                 questions: [
-                    { id: 1, text: "Conform autorilor Nicholas Wheeler şi Alex Bellamy, ce anume intră în conflict direct cu principiile suveranităţii şi neintervenției în perioada post-Holocaust?", type: "single", options: ["Extinderea pactelor militare regionale", "Cultura drepturilor omului care scoate în afara legii genocidul şi tortura", "Regulile stricte ale comerțului transatlantic", "Crearea tribunalelor financiare internaționale"], correct: [1] },
-                    { id: 2, text: "Care dintre următoarele afirmaţii reflectă perspectiva autorilor Wheeler şi Bellamy privind drepturile omului şi suveranitatea?", type: "multi", options: ["Societatea internațională s-a dedicat unei «culturi a drepturilor omului» post-Holocaust", "Principiile de natură umanitară intră în conflict direct cu principiile suveranității", "Suveranitatea statală anulează complet orice responsabilitate morală externă", "Intervenţia umanitară a fost pe deplin reglementată şi acceptată în secolul al XIX-lea"], correct: [0, 1] },
-                    { id: 3, text: "De ce intervenția umanitară nu a reprezentat o practică legitimă în timpul Războiului Rece?", type: "single", options: ["Din cauza absenței oricăror conflicte armate", "Datorită ordinii internaționale bazate pe regula neintervenţiei ca corolar al suveranității", "Pentru că dreptul internațional umanitar nu fusese codificat", "Din lipsa mijloacelor tehnice de transport aerian"], correct: [1] },
-                    { id: 4, text: "Ce idei centrale caracterizează Școala Engleză din teoria Relațiilor Internaționale cu privire la ordinea internațională?", type: "multi", options: ["Regulile de neintervenție și suveranitate sunt fundamentale pentru menținerea ordinii", "Ordinea între state este adesea prioritizată în raport cu promovarea drepturilor omului", "Statul național este o construcție irelevantă în dreptul internațional", "Intervenţiile militare unilaterale sunt încurajate fără nicio restricție legală"], correct: [0, 1] },
-                    { id: 5, text: "Conform definiției date de R. J. Vincent (1986), intervenția reprezintă:", type: "single", options: ["O activitate pur diplomatică desfășurată anual la Adunarea Generală ONU", "O activitate întreprinsă de un stat pentru a influența afacerile altui stat prin ingerință coercitivă", "Acordarea de ajutoare financiare nerambursabile în timp de pace", "Semnarea de tratate comerciale bilaterale voluntare"], correct: [1] },
-                    { id: 6, text: "Care sunt caracteristicile cheie ale ingerinței coercitive în viziunea lui R. J. Vincent?", type: "multi", options: ["Afectează spațiul de jurisdicție domestică al statului țintă", "Implică utilizarea sau ameninţarea cu utilizarea forței ori alte forme de coerciție", "Se bazează exclusiv pe consimţământul benevol al populaţiei locale", "Se limitează la trimiterea de alimente și medicamente fără prezenţă armată"], correct: [0, 1] },
-                    { id: 7, text: "Cum definesc J. L. Holzgrefe şi Allen Buchanan (2003) intervenția umanitară?", type: "single", options: ["O misiune comercială internațională pentru sprijinirea piețelor libere", "Ameninţarea cu forța sau folosirea acesteia dincolo de granițe de către un stat sau grup de state", "Trimiterea de observatori civili cu acordul expres al guvernului gazdă", "O anexare teritorială motivată de descoperirea de resurse naturale"], correct: [1] },
-                    { id: 8, text: "Ce elemente definitorii suplimentare conține definiția lui Holzgrefe şi Buchanan?", type: "multi", options: ["Scopul de a preveni sau opri încălcări grave și la scară largă ale drepturilor omului", "Acțiunea se desfășoară fără consimțământul statului pe al cărui teritoriu are loc intervenția", "Obligaţia statului intervenient de a ocupa permanent teritoriul respectiv", "Intervenţia trebuie să fie ordonată exclusiv de către Curtea Penală Internațională"], correct: [0, 1] },
-                    { id: 9, text: "În viziunea lui Michael Walzer (1977), când devine justificată intervenția militară în alt stat?", type: "single", options: ["Ori de câte ori un stat are un deficit bugetar major", "Când au loc acțiuni care «zguduie conştiinţa omenirii» (ex. masacre, înrobiri la scară largă)", "În cazul modificării legilor fiscale de către un guvern suveran", "Când un stat refuză să participe la competițiile sportive internaționale"], correct: [1] },
-                    { id: 10, text: "Care sunt cele două situații majore exemplificate de Michael Walzer ca fiind justificative pentru intervenţie?", type: "multi", options: ["Masacrarea în masă a propriei populații de către un guvern autoritar", "Strămutarea forțată sau înrobirea populaţiei la scară largă", "Schimbările climatice sezoniere nefavorabile", "Creşterea tarifelor vamale pentru produsele de import"], correct: [0, 1] },
-                    { id: 11, text: "Ce statut are Comitetul Internațional al Crucii Roşii (CICR) în materia intervențiilor umanitare?", type: "single", options: ["O organizație militară subordonată direct Consiliului de Securitate ONU", "O organizație umanitară neutră și independentă bazată pe consimțământul părţiilor", "Un partid politic internațional care susține intervențiile armate unilaterale", "O agenție guvernamentală creată de NATO"], correct: [1] },
-                    { id: 12, text: "Care dintre următoarele reprezintă principii fundamentale de acțiune ale CICR?", type: "multi", options: ["Neutralitatea strictă între părțile aflate în conflict", "Imparţialitatea în acordarea asistenței doar pe baza nevoilor victimelor", "Folosirea forței armate coercitive pentru impunerea păcii", "Luarea de poziții politice publice împotriva unuia dintre beligeranți"], correct: [0, 1] },
-                    { id: 13, text: "Convențiile de la Geneva din 1949 reglementează în principal:", type: "single", options: ["Dreptul internațional umanitar aplicabil în timpul conflictelor armate", "Regulile privind aderarea la Organizația Mondială a Comerţului", "Drepturile electorale ale cetățenilor în timp de pace", "Tratatele de neproliferare nucleară între marile puteri"], correct: [0] },
-                    { id: 14, text: "Care dintre următoarele categorii de persoane sunt protejate explicit de Convențiile de la Geneva?", type: "multi", options: ["Persoanele scoase din luptă (răniți, bolnavi, prizonieri de război)", "Populaţia civilă care nu participă direct la ostilități", "Luptătorii activi aflați în plină desfăşurare a atacului", "Comandanții militari în exercițiul funcțiunii"], correct: [0, 1] },
-                    { id: 15, text: "Conform clasificării lui Wheeler & Bellamy, intervențiile din secolul al XIX-lea erau adesea justificate prin:", type: "single", options: ["Protejarea tuturor minorităților fără deosebire de religie", "Protejarea creştinilor aflați sub stăpânirea Imperiului Otoman", "Promovarea democrației liberale de tip occidental", "Lupta împotriva încălzirii globale"], correct: [1] },
-                    { id: 16, text: "Care dintre următoarele exemple din secolul al XIX-lea sunt citate ca intervenții cu substrat umanitar/religios?", type: "multi", options: ["Intervenţia Marilor Puteri în Grecia (1827)", "Intervenția franceză în Siria (1860-1861) pentru protejarea maroniților", "Războiul din Vietnam (1965)", "Invazia Irakului din 2003"], correct: [0, 1] },
-                    { id: 17, text: "Ce tip de asistență promovează organizația Médecins Sans Frontières (MSF) spre deosebire de CICR?", type: "single", options: ["O asistență strict militară cu blindate de luptă", "O asistență umanitară care combină ajutorul medical cu denunțarea publică a atrocităților («témoignage»)", "O abordare bazată exclusiv pe tăcere şi secret profesional absolut", "Sprijinirea financiară a guvernelor opresive"], correct: [1] },
-                    { id: 18, text: "Care sunt două concepte fundamentale care definesc doctrina MSF în intervențiile de urgenţă?", type: "multi", options: ["Dreptul la ingerinţă umanitară («droit d'ingérence»)", "Mărturia publică («témoignage») împotriva violărilor drepturilor omului", "Respectarea necondiționată a dorinței dictaturilor locale", "Subordonarea totală faţă de comandamentele NATO"], correct: [0, 1] },
-                    { id: 19, text: "În dezbaterea teoretică, ce înseamnă «suveranitatea ca responsabilitate» (Sovereignty as Responsibility)?", type: "single", options: ["Suveranitatea oferă statului dreptul absolut de a elimina opozanții interni", "Suveranitatea implică datoria statului de a-şi proteja propria populaţie, iar eșecul atrage responsabilitatea internaţională", "Suveranitatea este un privilegiu acordat exclusiv de marile puteri financiare", "Statul nu are nicio obligație faţă de cetățenii săi"], correct: [1] },
-                    { id: 20, text: "Cine sunt autorii asociați inițial cu dezvoltarea conceptului de «suveranitate ca responsabilitate» la începutul anilor '90?", type: "multi", options: ["Francis Deng", "Roberta Cohen", "Carl von Clausewitz", "Thomas Hobbes"], correct: [0, 1] },
-                    { id: 21, text: "Ce este Consiliul de Securitate al ONU în arhitectura dreptului internațional privind utilizarea forţei?", type: "single", options: ["O instanță judecătorească ce emite amenzi administrative", "Singurul organ internaţional autorizat să legitimeze coercitiv folosirea forței armate în scopul menţinerii păcii", "Un club de dezbateri consultative fără putere de decizie", "O agenție economică privată"], correct: [1] },
-                    { id: 22, text: "Care sunt cele două excepții legale de la interdicţia folosirii forței prevăzute în Carta ONU?", type: "multi", options: ["Legitima apărare individuală sau colectivă (Art. 51)", "Autorizarea folosirii forţei de către Consiliul de Securitate (Capitolul VII)", "Dorinţa unui stat de a-şi extinde teritoriul național", "Războiul preventiv decis unilateral de către un singur preşedinte"], correct: [0, 1] },
-                    { id: 23, text: "Conform autorului lan Holliday, intervențiile umanitare se pot clasifica în funcție de:", type: "single", options: ["Numărul de soldaţi implicaţi şi culoarea uniformelor", "Nivelul de coerciție utilizat şi gradul de consimțământ al statului gazdă", "Distanţa geografică faţă de ecuator", "Limba vorbită de populația victimă"], correct: [1] },
-                    { id: 24, text: "Care dintre următoarele dimensiuni sunt analizate de lan Holliday în tipologia sa?", type: "multi", options: ["Motivația actorilor (umanitară vs. geostrategică)", "Mijloacele folosite (coercitive/militare vs. non-coercitive/diplomatice)", "Condițiile meteorologice din zona de conflict", "Producţia PIB a statului intervenient"], correct: [0, 1] },
-                    { id: 25, text: "Ce reprezintă «dreptul la ingerinţă umanitară» propus de Jean-François Revel şi Mario Bettati în anii '80?", type: "single", options: ["Dreptul statelor de a colecta taxe pe teritoriul altor state", "Ideea că obligația morală de a ajuta victimele depășește frontierele naționale și suveranitatea statală", "Obligaţia statelor mici de a se supune marilor puteri", "Proiectul de eliminare a frontierelor maritime"], correct: [1] },
-                    { id: 26, text: "Care dintre următoarele afirmaţii descriu corect raportul dintre dreptul internațional umanitar şi intervenția militară?", type: "multi", options: ["Dreptul internațional umanitar (Jus in bello) reglementează conduita în timpul ostilităţilor", "Dreptul de a recurge la forță (Jus ad bellum) este distinct de regulile de purtare a războiului", "O intervenţie militară justificată moral poate folosi orice mijloace violente fără restricții", "Convenţiile de la Geneva autorizează automat NATO să efectueze bombardamente"], correct: [0, 1] },
-                    { id: 27, text: "Ce diferențiază o asistenţă umanitară de o intervenţie umanitară coercitivă?", type: "single", options: ["Asistența umanitară se acordă cu acordul statului receptoare şi fără forță armată, pe când intervenția coercitivă folosește forța fără acord", "Asistenţa umanitară este organizată doar de armată", "Intervenția coercitivă nu foloseşte niciodată soldaţi", "Nu există nicio diferenţă între cele două concepte"], correct: [0] },
-                    { id: 28, text: "Care dintre următoarele aspecte constituie criticile majore aduse definiției clasice a intervenției umanitare?", type: "multi", options: ["Dificultatea de a separa motivele umanitare pure de interesele politice/geostrategice", "Posibilitatea ca intervenția să provoace daune colaterale mai mari decât criza inițială", "Faptul că intervențiile umanitare sunt prea ieftine şi uşor de realizat", "Rejection totală a sprijinului medical de către populaţiile civile"], correct: [0, 1] },
-                    { id: 29, text: "Principiul non-refoulement din dreptul internațional al refugiaţilor interzice:", type: "single", options: ["Returnarea forțată a refugiaţilor în teritorii unde viața sau libertatea lor este ameninţată", "Acordarea de azil politic persoanelor persecutate", "Trecerea frontierelor fluviale pe timp de noapte", "Înregistrarea copiilor refugiaţi la școală"], correct: [0] },
-                    { id: 30, text: "Ce rol joacă Curtea Internațională de Justiție (CIJ) în raport cu suveranitatea şi neintervenția?", type: "multi", options: ["A statuat în Cazul Nicaragua (1986) că principiul neintervenției este parte din dreptul cutumiar", "A reafirmat că sprijinirea forțelor de opoziție armată reprezintă o încălcare a neintervenției", "A decis că orice stat are dreptul să invadeze vecinii fără autorizare ONU", "A desființat Carta ONU în 1999"], correct: [0, 1] }
+                    { 
+                        id: 1, 
+                        textRo: "Conform autorilor Nicholas Wheeler şi Alex Bellamy, ce anume intră în conflict direct cu principiile suveranităţii şi neintervenției în perioada post-Holocaust?", 
+                        textEn: "According to authors Nicholas Wheeler and Alex Bellamy, what comes into direct conflict with the principles of sovereignty and non-intervention in the post-Holocaust period?",
+                        type: "single", 
+                        optionsRo: ["Extinderea pactelor militare regionale", "Cultura drepturilor omului care scoate în afara legii genocidul şi tortura", "Regulile stricte ale comerțului transatlantic", "Crearea tribunalelor financiare internaționale"], 
+                        optionsEn: ["The expansion of regional military pacts", "The human rights culture that outlaws genocide and torture", "Strict rules of transatlantic trade", "The creation of international financial tribunals"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 2, 
+                        textRo: "Care dintre următoarele afirmaţii reflectă perspectiva autorilor Wheeler şi Bellamy privind drepturile omului şi suveranitatea?", 
+                        textEn: "Which of the following statements reflect the perspective of authors Wheeler and Bellamy regarding human rights and sovereignty?",
+                        type: "multi", 
+                        optionsRo: ["Societatea internațională s-a dedicat unei «culturi a drepturilor omului» post-Holocaust", "Principiile de natură umanitară intră în conflict direct cu principiile suveranității", "Suveranitatea statală anulează complet orice responsabilitate morală externă", "Intervenţia umanitară a fost pe deplin reglementată şi acceptată în secolul al XIX-lea"], 
+                        optionsEn: ["International society dedicated itself to a post-Holocaust 'human rights culture'", "Humanitarian principles come into direct conflict with the principles of sovereignty", "State sovereignty completely cancels any external moral responsibility", "Humanitarian intervention was fully regulated and accepted in the 19th century"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 3, 
+                        textRo: "De ce intervenția umanitară nu a reprezentat o practică legitimă în timpul Războiului Rece?", 
+                        textEn: "Why did humanitarian intervention not represent a legitimate practice during the Cold War?",
+                        type: "single", 
+                        optionsRo: ["Din cauza absenței oricăror conflicte armate", "Datorită ordinii internaționale bazate pe regula neintervenţiei ca corolar al suveranității", "Pentru că dreptul internațional umanitar nu fusese codificat", "Din lipsa mijloacelor tehnice de transport aerian"], 
+                        optionsEn: ["Due to the absence of any armed conflicts", "Due to the international order based on the rule of non-intervention as a corollary of sovereignty", "Because international humanitarian law had not been codified", "Due to a lack of technical air transport means"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 4, 
+                        textRo: "Ce idei centrale caracterizează Școala Engleză din teoria Relațiilor Internaționale cu privire la ordinea internațională?", 
+                        textEn: "What central ideas characterize the English School in International Relations theory regarding international order?",
+                        type: "multi", 
+                        optionsRo: ["Regulile de neintervenție și suveranitate sunt fundamentale pentru menținerea ordinii", "Ordinea între state este adesea prioritizată în raport cu promovarea drepturilor omului", "Statul național este o construcție irelevantă în dreptul internațional", "Intervenţiile militare unilaterale sunt încurajate fără nicio restricție legală"], 
+                        optionsEn: ["Non-intervention and sovereignty rules are fundamental for maintaining order", "Order between states is often prioritized over the promotion of human rights", "The nation-state is an irrelevant construction in international law", "Unilateral military interventions are encouraged without any legal restriction"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 5, 
+                        textRo: "Conform definiției date de R. J. Vincent (1986), intervenția reprezintă:", 
+                        textEn: "According to the definition given by R. J. Vincent (1986), intervention represents:",
+                        type: "single", 
+                        optionsRo: ["O activitate pur diplomatică desfășurată anual la Adunarea Generală ONU", "O activitate întreprinsă de un stat pentru a influența afacerile altui stat prin ingerință coercitivă", "Acordarea de ajutoare financiare nerambursabile în timp de pace", "Semnarea de tratate comerciale bilaterale voluntare"], 
+                        optionsEn: ["A purely diplomatic activity carried out annually at the UN General Assembly", "An activity undertaken by a state to influence the affairs of another state through coercive interference", "Granting non-reimbursable financial aid in peacetime", "Signing voluntary bilateral trade treaties"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 6, 
+                        textRo: "Care sunt caracteristicile cheie ale ingerinței coercitive în viziunea lui R. J. Vincent?", 
+                        textEn: "What are the key characteristics of coercive interference in R. J. Vincent's view?",
+                        type: "multi", 
+                        optionsRo: ["Afectează spațiul de jurisdicție domestică al statului țintă", "Implică utilizarea sau ameninţarea cu utilizarea forței ori alte forme de coerciție", "Se bazează exclusiv pe consimţământul benevol al populaţiei locale", "Se limitează la trimiterea de alimente și medicamente fără prezenţă armată"], 
+                        optionsEn: ["It affects the domestic jurisdiction space of the target state", "It involves the use or threat of use of force or other forms of coercion", "It is based exclusively on the benevolent consent of the local population", "It is limited to sending food and medicine without armed presence"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 7, 
+                        textRo: "Cum definesc J. L. Holzgrefe şi Allen Buchanan (2003) intervenția umanitară?", 
+                        textEn: "How do J. L. Holzgrefe and Allen Buchanan (2003) define humanitarian intervention?",
+                        type: "single", 
+                        optionsRo: ["O misiune comercială internațională pentru sprijinirea piețelor libere", "Ameninţarea cu forța sau folosirea acesteia dincolo de granițe de către un stat sau grup de state", "Trimiterea de observatori civili cu acordul expres al guvernului gazdă", "O anexare teritorială motivată de descoperirea de resurse naturale"], 
+                        optionsEn: ["An international commercial mission to support free markets", "The threat or use of force across borders by a state or group of states", "Sending civilian observers with the express consent of the host government", "A territorial annexation motivated by the discovery of natural resources"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 8, 
+                        textRo: "Ce elemente definitorii suplimentare conține definiția lui Holzgrefe şi Buchanan?", 
+                        textEn: "What additional defining elements does the definition by Holzgrefe and Buchanan contain?",
+                        type: "multi", 
+                        optionsRo: ["Scopul de a preveni sau opri încălcări grave și la scară largă ale drepturilor omului", "Acțiunea se desfășoară fără consimțământul statului pe al cărui teritoriu are loc intervenția", "Obligaţia statului intervenient de a ocupa permanent teritoriul respectiv", "Intervenţia trebuie să fie ordonată exclusiv de către Curtea Penală Internațională"], 
+                        optionsEn: ["The goal of preventing or stopping grave and large-scale violations of human rights", "Action takes place without the consent of the state on whose territory the intervention occurs", "The obligation of the intervening state to permanently occupy the respective territory", "Intervention must be ordered exclusively by the International Criminal Court"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 9, 
+                        textRo: "În viziunea lui Michael Walzer (1977), când devine justificată intervenția militară în alt stat?", 
+                        textEn: "In Michael Walzer's view (1977), when does military intervention in another state become justified?",
+                        type: "single", 
+                        optionsRo: ["Ori de câte ori un stat are un deficit bugetar major", "Când au loc acțiuni care «zguduie conştiinţa omenirii» (ex. masacre, înrobiri la scară largă)", "În cazul modificării legilor fiscale de către un guvern suveran", "Când un stat refuză să participe la competițiile sportive internaționale"], 
+                        optionsEn: ["Whenever a state has a major budget deficit", "When actions occur that 'shock the conscience of mankind' (e.g., massacres, large-scale enslavement)", "In case of tax law changes by a sovereign government", "When a state refuses to participate in international sports competitions"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 10, 
+                        textRo: "Care sunt cele două situații majore exemplificate de Michael Walzer ca fiind justificative pentru intervenţie?", 
+                        textEn: "What are the two major situations exemplified by Michael Walzer as justificatory for intervention?",
+                        type: "multi", 
+                        optionsRo: ["Masacrarea în masă a propriei populații de către un guvern autoritar", "Strămutarea forțată sau înrobirea populaţiei la scară largă", "Schimbările climatice sezoniere nefavorabile", "Creşterea tarifelor vamale pentru produsele de import"], 
+                        optionsEn: ["Mass slaughter of one's own population by an authoritarian government", "Forced displacement or large-scale enslavement of the population", "Unfavorable seasonal climate changes", "Increase in customs tariffs for import products"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 11, 
+                        textRo: "Ce statut are Comitetul Internațional al Crucii Roşii (CICR) în materia intervențiilor umanitare?", 
+                        textEn: "What status does the International Committee of the Red Cross (ICRC) have regarding humanitarian interventions?",
+                        type: "single", 
+                        optionsRo: ["O organizație militară subordonată direct Consiliului de Securitate ONU", "O organizație umanitară neutră și independentă bazată pe consimțământul părţilor", "Un partid politic internațional care susține intervențiile armate unilaterale", "O agenție guvernamentală creată de NATO"], 
+                        optionsEn: ["A military organization directly subordinated to the UN Security Council", "A neutral and independent humanitarian organization based on the consent of the parties", "An international political party supporting unilateral armed interventions", "A governmental agency created by NATO"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 12, 
+                        textRo: "Care dintre următoarele reprezintă principii fundamentale de acțiune ale CICR?", 
+                        textEn: "Which of the following represent fundamental principles of action of the ICRC?",
+                        type: "multi", 
+                        optionsRo: ["Neutralitatea strictă între părțile aflate în conflict", "Imparţialitatea în acordarea asistenței doar pe baza nevoilor victimelor", "Folosirea forței armate coercitive pentru impunerea păcii", "Luarea de poziții politice publice împotriva unuia dintre beligeranți"], 
+                        optionsEn: ["Strict neutrality between parties to a conflict", "Impartiality in providing assistance based solely on the needs of victims", "The use of coercive armed force to impose peace", "Taking public political positions against one of the belligerents"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 13, 
+                        textRo: "Convențiile de la Geneva din 1949 reglementează în principal:", 
+                        textEn: "The 1949 Geneva Conventions primarily regulate:",
+                        type: "single", 
+                        optionsRo: ["Dreptul internațional umanitar aplicabil în timpul conflictelor armate", "Regulile privind aderarea la Organizația Mondială a Comerţului", "Drepturile electorale ale cetățenilor în timp de pace", "Tratatele de neproliferare nucleară între marile puteri"], 
+                        optionsEn: ["International humanitarian law applicable during armed conflicts", "Rules regarding accession to the World Trade Organization", "Citizens' electoral rights in peacetime", "Nuclear non-proliferation treaties between major powers"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 14, 
+                        textRo: "Care dintre următoarele categorii de persoane sunt protejate explicit de Convențiile de la Geneva?", 
+                        textEn: "Which of the following categories of persons are explicitly protected by the Geneva Conventions?",
+                        type: "multi", 
+                        optionsRo: ["Persoanele scoase din luptă (răniți, bolnavi, prizonieri de război)", "Populaţia civilă care nu participă direct la ostilități", "Luptătorii activi aflați în plină desfăşurare a atacului", "Comandanții militari în exercițiul funcțiunii"], 
+                        optionsEn: ["Persons hors de combat (wounded, sick, prisoners of war)", "The civilian population not directly participating in hostilities", "Active combatants in the midst of an attack", "Military commanders in the exercise of their duties"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 15, 
+                        textRo: "Conform clasificării lui Wheeler & Bellamy, intervențiile din secolul al XIX-lea erau adesea justificate prin:", 
+                        textEn: "According to Wheeler & Bellamy's classification, 19th-century interventions were often justified by:",
+                        type: "single", 
+                        optionsRo: ["Protejarea tuturor minorităților fără deosebire de religie", "Protejarea creştinilor aflați sub stăpânirea Imperiului Otoman", "Promovarea democrației liberale de tip occidental", "Lupta împotriva încălzirii globale"], 
+                        optionsEn: ["Protecting all minorities regardless of religion", "Protecting Christians under the rule of the Ottoman Empire", "Promoting Western-style liberal democracy", "Fighting against global warming"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 16, 
+                        textRo: "Care dintre următoarele exemple din secolul al XIX-lea sunt citate ca intervenții cu substrat umanitar/religios?", 
+                        textEn: "Which of the following 19th-century examples are cited as interventions with a humanitarian/religious undertone?",
+                        type: "multi", 
+                        optionsRo: ["Intervenţia Marilor Puteri în Grecia (1827)", "Intervenția franceză în Siria (1860-1861) pentru protejarea maroniților", "Războiul din Vietnam (1965)", "Invazia Irakului din 2003"], 
+                        optionsEn: ["The Great Powers intervention in Greece (1827)", "The French intervention in Syria (1860-1861) to protect Maronites", "The Vietnam War (1965)", "The invasion of Iraq in 2003"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 17, 
+                        textRo: "Ce tip de asistență promovează organizația Médecins Sans Frontières (MSF) spre deosebire de CICR?", 
+                        textEn: "What type of assistance does Médecins Sans Frontières (MSF) promote as opposed to the ICRC?",
+                        type: "single", 
+                        optionsRo: ["O asistență strict militară cu blindate de luptă", "O asistență umanitară care combină ajutorul medical cu denunțarea publică a atrocităților («témoignage»)", "O abordare bazată exclusiv pe tăcere şi secret profesional absolut", "Sprijinirea financiară a guvernelor opresive"], 
+                        optionsEn: ["Strictly military assistance with combat armored vehicles", "Humanitarian assistance combining medical aid with public denunciation of atrocities ('témoignage')", "An approach based exclusively on silence and absolute professional secrecy", "Financial support for oppressive governments"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 18, 
+                        textRo: "Care sunt două concepte fundamentale care definesc doctrina MSF în intervențiile de urgenţă?", 
+                        textEn: "What are two fundamental concepts defining the MSF doctrine in emergency interventions?",
+                        type: "multi", 
+                        optionsRo: ["Dreptul la ingerinţă umanitară («droit d'ingérence»)", "Mărturia publică («témoignage») împotriva violărilor drepturilor omului", "Respectarea necondiționată a dorinței dictaturilor locale", "Subordonarea totală faţă de comandamentele NATO"], 
+                        optionsEn: ["The right to humanitarian interference ('droit d'ingérence')", "Public testimony ('témoignage') against human rights violations", "Unconditional respect for the wishes of local dictatorships", "Total subordination to NATO commands"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 19, 
+                        textRo: "În dezbaterea teoretică, ce înseamnă «suveranitatea ca responsabilitate» (Sovereignty as Responsibility)?", 
+                        textEn: "In the theoretical debate, what does 'sovereignty as responsibility' mean?",
+                        type: "single", 
+                        optionsRo: ["Suveranitatea oferă statului dreptul absolut de a elimina opozanții interni", "Suveranitatea implică datoria statului de a-şi proteja propria populaţie, iar eșecul atrage responsabilitatea internaţională", "Suveranitatea este un privilegiu acordat exclusiv de marile puteri financiare", "Statul nu are nicio obligație faţă de cetățenii săi"], 
+                        optionsEn: ["Sovereignty grants the state the absolute right to eliminate internal opponents", "Sovereignty implies the state's duty to protect its own population, and failure attracts international responsibility", "Sovereignty is a privilege granted exclusively by major financial powers", "The state has no obligation towards its citizens"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 20, 
+                        textRo: "Cine sunt autorii asociați inițial cu dezvoltarea conceptului de «suveranitate ca responsabilitate» la începutul anilor '90?", 
+                        textEn: "Who are the authors initially associated with the development of the concept of 'sovereignty as responsibility' in the early 1990s?",
+                        type: "multi", 
+                        optionsRo: ["Francis Deng", "Roberta Cohen", "Carl von Clausewitz", "Thomas Hobbes"], 
+                        optionsEn: ["Francis Deng", "Roberta Cohen", "Carl von Clausewitz", "Thomas Hobbes"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 21, 
+                        textRo: "Ce este Consiliul de Securitate al ONU în arhitectura dreptului internațional privind utilizarea forţei?", 
+                        textEn: "What is the UN Security Council in the architecture of international law regarding the use of force?",
+                        type: "single", 
+                        optionsRo: ["O instanță judecătorească ce emite amenzi administrative", "Singurul organ internaţional autorizat să legitimeze coercitiv folosirea forței armate în scopul menţinerii păcii", "Un club de dezbateri consultative fără putere de decizie", "O agenție economică privată"], 
+                        optionsEn: ["A judicial court issuing administrative fines", "The only international body authorized to coercively legitimize the use of armed force for maintaining peace", "A consultative debate club with no decision-making power", "A private economic agency"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 22, 
+                        textRo: "Care sunt cele două excepții legale de la interdicţia folosirii forței prevăzute în Carta ONU?", 
+                        textEn: "What are the two legal exceptions to the prohibition of the use of force provided in the UN Charter?",
+                        type: "multi", 
+                        optionsRo: ["Legitima apărare individuală sau colectivă (Art. 51)", "Autorizarea folosirii forţei de către Consiliul de Securitate (Capitolul VII)", "Dorinţa unui stat de a-şi extinde teritoriul național", "Războiul preventiv decis unilateral de către un singur preşedinte"], 
+                        optionsEn: ["Individual or collective self-defense (Art. 51)", "Authorization of the use of force by the Security Council (Chapter VII)", "A state's desire to expand its national territory", "Preventive war decided unilaterally by a single president"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 23, 
+                        textRo: "Conform autorului lan Holliday, intervențiile umanitare se pot clasifica în funcție de:", 
+                        textEn: "According to author Ian Holliday, humanitarian interventions can be classified based on:",
+                        type: "single", 
+                        optionsRo: ["Numărul de soldaţi implicaţi şi culoarea uniformelor", "Nivelul de coerciție utilizat şi gradul de consimțământ al statului gazdă", "Distanţa geografică faţă de ecuator", "Limba vorbită de populația victimă"], 
+                        optionsEn: ["The number of soldiers involved and uniform colors", "The level of coercion used and the degree of consent of the host state", "Geographical distance from the equator", "The language spoken by the victim population"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 24, 
+                        textRo: "Care dintre următoarele dimensiuni sunt analizate de lan Holliday în tipologia sa?", 
+                        textEn: "Which of the following dimensions are analyzed by Ian Holliday in his typology?",
+                        type: "multi", 
+                        optionsRo: ["Motivația actorilor (umanitară vs. geostrategică)", "Mijloacele folosite (coercitive/militare vs. non-coercitive/diplomatice)", "Condițiile meteorologice din zona de conflict", "Producţia PIB a statului intervenient"], 
+                        optionsEn: ["Actors' motivation (humanitarian vs. geostrategic)", "Means used (coercive/military vs. non-coercive/diplomatic)", "Weather conditions in the conflict zone", "GDP production of the intervening state"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 25, 
+                        textRo: "Ce reprezintă «dreptul la ingerinţă umanitară» propus de Jean-François Revel şi Mario Bettati în anii '80?", 
+                        textEn: "What does the 'right to humanitarian interference' proposed by Jean-François Revel and Mario Bettati in the 1980s represent?",
+                        type: "single", 
+                        optionsRo: ["Dreptul statelor de a colecta taxe pe teritoriul altor state", "Ideea că obligația morală de a ajuta victimele depășește frontierele naționale și suveranitatea statală", "Obligaţia statelor mici de a se supune marilor puteri", "Proiectul de eliminare a frontierelor maritime"], 
+                        optionsEn: ["The right of states to collect taxes on the territory of other states", "The idea that the moral obligation to help victims goes beyond national borders and state sovereignty", "The obligation of small states to submit to major powers", "The project of eliminating maritime borders"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 26, 
+                        textRo: "Care dintre următoarele afirmaţii descriu corect raportul dintre dreptul internațional umanitar şi intervenția militară?", 
+                        textEn: "Which of the following statements correctly describe the relationship between international humanitarian law and military intervention?",
+                        type: "multi", 
+                        optionsRo: ["Dreptul internațional umanitar (Jus in bello) reglementează conduita în timpul ostilităţilor", "Dreptul de a recurge la forță (Jus ad bellum) este distinct de regulile de purtare a războiului", "O intervenţie militară justificată moral poate folosi orice mijloace violente fără restricții", "Convenţiile de la Geneva autorizează automat NATO să efectueze bombardamente"], 
+                        optionsEn: ["International humanitarian law (Jus in bello) regulates conduct during hostilities", "The right to resort to force (Jus ad bellum) is distinct from the rules of waging war", "A morally justified military intervention can use any violent means without restriction", "The Geneva Conventions automatically authorize NATO to carry out bombings"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 27, 
+                        textRo: "Ce diferențiază o asistenţă umanitară de o intervenţie umanitară coercitivă?", 
+                        textEn: "What differentiates humanitarian assistance from a coercive humanitarian intervention?",
+                        type: "single", 
+                        optionsRo: ["Asistența umanitară se acordă cu acordul statului receptoare şi fără forță armată, pe când intervenția coercitivă folosește forța fără acord", "Asistenţa umanitară este organizată doar de armată", "Intervenția coercitivă nu foloseşte niciodată soldaţi", "Nu există nicio diferenţă între cele două concepte"], 
+                        optionsEn: ["Humanitarian assistance is granted with the consent of the receiving state and without armed force, whereas coercive intervention uses force without consent", "Humanitarian assistance is organized only by the military", "Coercive intervention never uses soldiers", "There is no difference between the two concepts"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 28, 
+                        textRo: "Care dintre următoarele aspecte constituie criticile majore aduse definiției clasice a intervenției umanitare?", 
+                        textEn: "Which of the following aspects constitute major criticisms brought against the classic definition of humanitarian intervention?",
+                        type: "multi", 
+                        optionsRo: ["Dificultatea de a separa motivele umanitare pure de interesele politice/geostrategice", "Posibilitatea ca intervenția să provoace daune colaterale mai mari decât criza inițială", "Faptul că intervențiile umanitare sunt prea ieftine şi uşor de realizat", "Rejection totală a sprijinului medical de către populaţiile civile"], 
+                        optionsEn: ["The difficulty of separating pure humanitarian motives from political/geostrategic interests", "The possibility that intervention may cause collateral damage greater than the initial crisis", "The fact that humanitarian interventions are too cheap and easy to carry out", "Total rejection of medical support by civilian populations"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 29, 
+                        textRo: "Principiul non-refoulement din dreptul internațional al refugiaţilor interzice:", 
+                        textEn: "The principle of non-refoulement in international refugee law prohibits:",
+                        type: "single", 
+                        optionsRo: ["Returnarea forțată a refugiaţilor în teritorii unde viața sau libertatea lor este ameninţată", "Acordarea de azil politic persoanelor persecutate", "Trecerea frontierelor fluviale pe timp de noapte", "Înregistrarea copiilor refugiaţi la școală"], 
+                        optionsEn: ["The forced return of refugees to territories where their life or freedom is threatened", "Granting political asylum to persecuted persons", "Crossing river borders at night", "Registering refugee children in school"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 30, 
+                        textRo: "Ce rol joacă Curtea Internațională de Justiție (CIJ) în raport cu suveranitatea şi neintervenția?", 
+                        textEn: "What role does the International Court of Justice (ICJ) play in relation to sovereignty and non-intervention?",
+                        type: "multi", 
+                        optionsRo: ["A statuat în Cazul Nicaragua (1986) că principiul neintervenției este parte din dreptul cutumiar", "A reafirmat că sprijinirea forțelor de opoziție armată reprezintă o încălcare a neintervenției", "A decis că orice stat are dreptul să invadeze vecinii fără autorizare ONU", "A desființat Carta ONU în 1999"], 
+                        optionsEn: ["It ruled in the Nicaragua Case (1986) that the principle of non-intervention is part of customary law", "It reaffirmed that supporting armed opposition forces constitutes a violation of non-intervention", "It decided that any state has the right to invade neighbors without UN authorization", "It abolished the UN Charter in 1999"],
+                        correct: [0, 1] 
+                    }
                 ]
             },
             // LECTURE 2 (Questions 31-60)
             {
-                lectureTitle: "Tipuri de Intervenție în Conflictele Internaționale",
+                lectureTitleRo: "Tipuri de Intervenție în Conflictele Internaționale",
+                lectureTitleEn: "Types of Intervention in International Conflicts",
                 questions: [
-                    { id: 31, text: "Câți paşi sau etape fundamentale cuprinde «Ciclul Intervenţiei» propus de Roderick von Lipsey?", type: "single", options: ["3 etape", "5 etape", "8 etape", "12 etape"], correct: [2] },
-                    { id: 32, text: "Care dintre următoarele fac parte din cele 8 etape ale Ciclului Intervenției (von Lipsey)?", type: "multi", options: ["Prevenirea (Prevention) şi Intervenția (Intervention)", "Menținerea păcii (Peacekeeping) şi Construirea păcii (Peacebuilding)", "Anexarea teritorială şi Colonizarea economică", "Cenzura mediatică şi Privatizarea resurselor"], correct: [0, 1] },
-                    { id: 33, text: "Prima etapă a Ciclului Intervenției (von Lipsey) se concentrează pe:", type: "single", options: ["Bombardamente strategice punitive", "Identificarea timpurie a tensiunilor și diplomație preventivă pentru a evita izbucnirea conflictului", "Retragerea totală a tuturor ambasadelor", "Reconstrucția post-conflict"], correct: [1] },
-                    { id: 34, text: "Ce presupune etapa de «Facilitare» (Facilitation) în Ciclul Intervenţiei?", type: "multi", options: ["Crearea de canale de comunicare între părțile aflate în dispută", "Acordarea de asistență logistică pentru negocieri de pace", "Impunerea de sancțiuni nucleare imediate", "Preluarea guvernării statului de către terți"], correct: [0, 1] },
-                    { id: 35, text: "Care este scopul principal al etapei de «Soluţionare» (Resolution) a conflictului?", type: "single", options: ["Semnarea unui acord politic durabil care tratează cauzele profunde ale conflictului", "Menţinerea unui armistițiu temporar fără discuții politice", "Trimiterea de arme noi ambelor tabere", "Izolarea diplomatică totală a regiunii"], correct: [0] },
-                    { id: 36, text: "Ce activități specifice sunt incluse în etapa de «Peacebuilding» (Construirea păcii)?", type: "multi", options: ["Reconstrucția instituţională şi reformarea sectorului de securitate", "Desfăşurarea de alegeri democratice şi promovarea reconcilierii naţionale", "Lansarea de rachete balistice asupra infrastructurii civile", "Evacuarea definitivă a tuturor cetățenilor din ţară"], correct: [0, 1] },
-                    { id: 37, text: "Misiunile de «Peacekeeping» (Menținerea păcii) tradiționale ale ONU se caracterizează prin:", type: "single", options: ["Luptă ofensivă de înaltă intensitate împotriva ambelor părți", "Desfăşurarea de trupe neînarmate sau uşor înarmate cu consimțământul beligeranţilor", "Absența completă a oricărui mandat din partea Consiliului de Securitate", "Subordonarea misiunii către companii militare private"], correct: [1] },
-                    { id: 38, text: "Care sunt cele trei principii de bază («Sfânta Treime») a menţinerii păcii tradiţionale (ONU)?", type: "multi", options: ["Consimțământul părţiilor şi Neutralitatea/Imparţialitatea", "Neutilizarea forței cu excepția legitimei apărări şi a apărării mandatului", "Atacul preventiv unilateral şi Ocupația teritorială", "Schimbarea regimului politic și Impunerea religioasă"], correct: [0, 1] },
-                    { id: 39, text: "Ce diferențiază «Peace Enforcement» (Impunerea păcii) de «Peacekeeping» (Menținerea păcii)?", type: "single", options: ["Peace Enforcement foloseşte forța coercitivă fără a necesita consimțământul prealabil al părților", "Peacekeeping folosește doar aviaţie de vânătoare stealth", "Peace Enforcement este realizat exclusiv de Organizația Națiunilor Unite fără soldaţi", "Nu există nicio diferenţă de mandat sau forță"], correct: [0] },
-                    { id: 40, text: "În baza cărui capitol din Carta ONU sunt autorizate misiunile de Peace Enforcement?", type: "single", options: ["Capitolul VI (Rezolvarea paşnică a diferendelor)", "Capitolul VII (Acţiuni în caz de amenințări împotriva păcii şi acte de agresiune)", "Capitolul IX (Cooperarea economică)", "Preambulul Cartei exclusiv"], correct: [1] },
-                    { id: 41, text: "Care dintre următoarele operațiuni este un exemplu clasic de «Peace Enforcement» autorizat de ONU?", type: "multi", options: ["Războiul din Coreea (1950) prin Rezoluția 83", "Operațiunea «Desert Storm» din Kuweit (1991) prin Rezoluția 678", "Misiunea de observare UNTSO din Orientul Mijlociu (1948)", "Misiunea diplomatică de mediere din Elveția"], correct: [0, 1] },
-                    { id: 42, text: "Misiunile autorizate în baza Capitolului VI din Carta ONU se bazează pe:", type: "single", options: ["Măsuri de coerciție militară masivă", "Mijloace paşnice precum negocierea, ancheta, medierea, concilierea şi arbitrajul", "Sancţiuni economice totale şi blocade navale", "Bombardamente tactice de precizie"], correct: [1] },
-                    { id: 43, text: "Ce reprezintă «Căştile Albastre» ale ONU?", type: "single", options: ["Trupe militare puse la dispoziție de statele membre pentru misiuni de menținere a păcii sub drapel ONU", "Soldaţi profesionişti angajaţi permanent de corporații private", "Echipaje navale comerciale de marfă", "Observatori meteo internaționali"], correct: [0] },
-                    { id: 44, text: "Care sunt cele două caracteristici esențiale ale trupelor de Căşti Albastre în misiunile tradiționale?", type: "multi", options: ["Poartă însemnele ONU şi sunt sub comanda operațională a ONU", "Au un caracter defensiv şi acţionează pe baza unui mandat clar dat de Consiliul de Securitate", "Au dreptul de a anexa teritorii pentru ONU", "Recrutează doar minori din zonele de conflict"], correct: [0, 1] },
-                    { id: 45, text: "Ce presupune programul DDR în cadrul etapelor de reconstrucție post-conflict (Peacebuilding)?", type: "single", options: ["Dezarmare, Demobilizare și Reintegrare a fostilor luptători", "Dezvoltare Directă Regională", "Diplomație Digitală Rapidă", "Distribuție de Dolar şi Resurse"], correct: [0] },
-                    { id: 46, text: "Care sunt elementele componente ale procesului DDR?", type: "multi", options: ["Colectarea şi distrugerea armelor de la fosții combatanți (Dezarmare)", "Reintegrarea socială şi economică a fostilor luptători în comunitățile civile", "Re-înarmarea rapidă a milițiilor pentru un nou război", "Deportarea tuturor combatanților în țări terțe"], correct: [0, 1] },
-                    { id: 47, text: "Conceptul de «Peacemaking» (Crearea păcii) se referă la:", type: "single", options: ["Acţiuni diplomatice destinate să aducă părțile ostile la un acord paşnic", "Construirea de infrastructură rutieră post-război", "Fabricarea de muniție armată", "Antrenarea trupelor de elită în timp de pace"], correct: [0] },
-                    { id: 48, text: "Care dintre următoarele instrumente sunt utilizate în cadrul «Peacemaking»?", type: "multi", options: ["Medierea de către trimişi speciali sau personalități internaționale", "Bunele oficiu şi negocierea directă între lideri", "Atacurile cibernetice asupra rețelelor de energie", "Minarea căilor de acces maritim"], correct: [0, 1] },
-                    { id: 49, text: "Ce reprezintă «Peacekeeping-ul multidimensional» (generația a doua și a treia)?", type: "single", options: ["Misiuni care combină sarcini militare, civile, de poliție, drepturile omului şi sprijin electoral", "Misiuni formate exclusiv din submarine militare", "Misiuni limitate doar la monitorizarea unei linii de încetare a focului fără civili", "Concursuri sportive între armatele membre ONU"], correct: [0] },
-                    { id: 50, text: "Care dintre următoarele sarcini aparțin Peacekeeping-ului multidimensional?", type: "multi", options: ["Organizarea şi monitorizarea alegerilor libere și corecte", "Protecția directă a civililor aflați sub ameninţare iminentă", "Colectarea de taxe vamale pentru profitul ONU", "Vânzarea de echipamente militare statelor vecine"], correct: [0, 1] },
-                    { id: 51, text: "Ce înseamnă «Dilema de Securitate» în contextul escaladării conflictelor interne?", type: "single", options: ["Situaţia în care măsurile luate de un grup pentru a-şi spori securitatea sunt percepute de alt grup ca o ameninţare", "Lipsa cifrurilor secrete în transmisiile radio", "Imposibilitatea de a cumpăra armament ieftin", "Absența paznicilor la intrările în clădirile guvernamentale"], correct: [0] },
-                    { id: 52, text: "Cum contribuie misiunile de prevenție ale ONU la atenuarea Dilemei de Securitate?", type: "multi", options: ["Oferă transparenţă şi monitorizare neutră a mişcărilor de trupe", "Facilitează măsuri de creştere a încrederii între comunități", "Înarmează masiv ambele tabere pentru egalitate", "Tund copacii de la frontieră pentru vizibilitate meteorologică"], correct: [0, 1] },
-                    { id: 53, text: "Prima misiune de prevenire desfășurată de ONU cu trupe de pază la frontieră a fost:", type: "single", options: ["UNPREDEP în Fosta Republică lugoslavă a Macedoniei (1995)", "UNPROFOR în Bosnia", "KFOR în Kosovo", "UNTAC în Cambodgia"], correct: [0] },
-                    { id: 54, text: "Ce caracteristici a avut misiunea UNPREDEP din Macedonia?", type: "multi", options: ["A fost prima misiune pur preventivă din istoria ONU desfășurată înainte de izbucnirea violenţelor", "A monitorizat graniţele cu Albania şi RF lugoslavia pentru prevenirea extinderii conflictului", "A executat atacuri aeriene de anvergură asupra Capitalei", "S-a încheiat prin anexarea Macedoniei la Grecia"], correct: [0, 1] },
-                    { id: 55, text: "În Ciclul Intervenției, ce presupune pasul de «Impunere a păcii» în raport cu suveranitatea statală?", type: "single", options: ["Suspendă temporar consimțământul statului gazdă pentru a opri atrocitățile sau agresiunea", "Consolidează dictatura militară existentă", "Oferă cetățenie dublă tuturor locuitorilor", "Desfiinţează definitiv statul respectiv din hartă"], correct: [0] },
-                    { id: 56, text: "Ce raport există între Peacekeeping şi Peacebuilding în faza de tranziție post-conflict?", type: "multi", options: ["Peacekeeping-ul creează spațiul de securitate stabil necesar pentru desfăşurarea Peacebuilding-ului", "Peacebuilding-ul adresează cauzele structural-politice ale războiului pentru a preveni recăderea în conflict", "Peacekeeping-ul se desfăşoară doar după ce Peacebuilding-ul s-a încheiat complet", "Cele două noţiuni se exclud reciproc şi nu pot fi folosite în aceeaşi ţară"], correct: [0, 1] },
-                    { id: 57, text: "Ce este un «mandat robust» în terminologia misiunilor moderne de menținere a păcii?", type: "single", options: ["Un mandat care autorizează folosirea tuturor mijloacelor necesare, inclusiv forța tactică, pentru a proteja civilii", "Un document tipărit pe hârtie cartonată groasă", "Un acord semnat exclusiv de 50 de state latine", "Interdicţia totală de a purta arme de către soldaţi"], correct: [0] },
-                    { id: 58, text: "Care dintre următoarele reprezintă riscuri asociate misiunilor de Peacekeeping fără consimțământ clar?", type: "multi", options: ["Transformarea căştilor albastre în ţinte directe pentru beligeranţi", "Pierderea percepției de neutralitate şi împotmolirea într-un război de gherilă", "Scăderea bruscă a prețului petrolului mondial", "Creşterea automată a numărului de turişti în zonă"], correct: [0, 1] },
-                    { id: 59, text: "Reforma Sectorului de Securitate (SSR) în cadrul Peacebuilding-ului include:", type: "single", options: ["Restructurarea poliției, armatei şi justiției sub control civil şi democratic", "Construirea de baze militare străine permanente", "Privatizarea tuturor închisorilor către firme străine", "Eliminarea totală a codului penal"], correct: [0] },
-                    { id: 60, text: "Care dintre următoarele afirmaţii despre Ciclul Intervenției (von Lipsey) este adevărată?", type: "multi", options: ["Ciclul este conceptualizat ca un continuum flexibil, nu ca o succesiune rigidă de pași", "Succesul intervenţiei depinde de integrarea coerentă a fazelor militare cu cele civile", "Fiecare etapă durează fix 30 de zile calendaristice", "Etapa de prevenire se aplică doar după distrugerea totală a statului"], correct: [0, 1] }
+                    { 
+                        id: 31, 
+                        textRo: "Câți paşi sau etape fundamentale cuprinde «Ciclul Intervenţiei» propus de Roderick von Lipsey?", 
+                        textEn: "How many fundamental steps or stages does the 'Intervention Cycle' proposed by Roderick von Lipsey comprise?",
+                        type: "single", 
+                        optionsRo: ["3 etape", "5 etape", "8 etape", "12 etape"], 
+                        optionsEn: ["3 stages", "5 stages", "8 stages", "12 stages"],
+                        correct: [2] 
+                    },
+                    { 
+                        id: 32, 
+                        textRo: "Care dintre următoarele fac parte din cele 8 etape ale Ciclului Intervenției (von Lipsey)?", 
+                        textEn: "Which of the following are part of the 8 stages of the Intervention Cycle (von Lipsey)?",
+                        type: "multi", 
+                        optionsRo: ["Prevenirea (Prevention) şi Intervenția (Intervention)", "Menținerea păcii (Peacekeeping) şi Construirea păcii (Peacebuilding)", "Anexarea teritorială şi Colonizarea economică", "Cenzura mediatică şi Privatizarea resurselor"], 
+                        optionsEn: ["Prevention and Intervention", "Peacekeeping and Peacebuilding", "Territorial annexation and economic colonization", "Media censorship and resource privatization"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 33, 
+                        textRo: "Prima etapă a Ciclului Intervenției (von Lipsey) se concentrează pe:", 
+                        textEn: "The first stage of the Intervention Cycle (von Lipsey) focuses on:",
+                        type: "single", 
+                        optionsRo: ["Bombardamente strategice punitive", "Identificarea timpurie a tensiunilor și diplomație preventivă pentru a evita izbucnirea conflictului", "Retragerea totală a tuturor ambasadelor", "Reconstrucția post-conflict"], 
+                        optionsEn: ["Punitive strategic bombings", "Early identification of tensions and preventive diplomacy to avoid outbreak of conflict", "Total withdrawal of all embassies", "Post-conflict reconstruction"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 34, 
+                        textRo: "Ce presupune etapa de «Facilitare» (Facilitation) în Ciclul Intervenţiei?", 
+                        textEn: "What does the 'Facilitation' stage in the Intervention Cycle entail?",
+                        type: "multi", 
+                        optionsRo: ["Crearea de canale de comunicare între părțile aflate în dispută", "Acordarea de asistență logistică pentru negocieri de pace", "Impunerea de sancțiuni nucleare imediate", "Preluarea guvernării statului de către terți"], 
+                        optionsEn: ["Creating communication channels between disputing parties", "Providing logistical assistance for peace negotiations", "Imposing immediate nuclear sanctions", "Taking over state governance by third parties"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 35, 
+                        textRo: "Care este scopul principal al etapei de «Soluţionare» (Resolution) a conflictului?", 
+                        textEn: "What is the main purpose of the conflict 'Resolution' stage?",
+                        type: "single", 
+                        optionsRo: ["Semnarea unui acord politic durabil care tratează cauzele profunde ale conflictului", "Menţinerea unui armistițiu temporar fără discuții politice", "Trimiterea de arme noi ambelor tabere", "Izolarea diplomatică totală a regiunii"], 
+                        optionsEn: ["Signing a sustainable political agreement addressing root causes of the conflict", "Maintaining a temporary truce without political discussions", "Sending new weapons to both sides", "Total diplomatic isolation of the region"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 36, 
+                        textRo: "Ce activități specifice sunt incluse în etapa de «Peacebuilding» (Construirea păcii)?", 
+                        textEn: "What specific activities are included in the 'Peacebuilding' stage?",
+                        type: "multi", 
+                        optionsRo: ["Reconstrucția instituţională şi reformarea sectorului de securitate", "Desfăşurarea de alegeri democratice şi promovarea reconcilierii naţionale", "Lansarea de rachete balistice asupra infrastructurii civile", "Evacuarea definitivă a tuturor cetățenilor din ţară"], 
+                        optionsEn: ["Institutional reconstruction and security sector reform", "Holding democratic elections and promoting national reconciliation", "Launching ballistic missiles at civilian infrastructure", "Definitive evacuation of all citizens from the country"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 37, 
+                        textRo: "Misiunile de «Peacekeeping» (Menținerea păcii) tradiționale ale ONU se caracterizează prin:", 
+                        textEn: "Traditional UN 'Peacekeeping' missions are characterized by:",
+                        type: "single", 
+                        optionsRo: ["Luptă ofensivă de înaltă intensitate împotriva ambelor părți", "Desfăşurarea de trupe neînarmate sau uşor înarmate cu consimțământul beligeranţilor", "Absența completă a oricărui mandat din partea Consiliului de Securitate", "Subordonarea misiunii către companii militare private"], 
+                        optionsEn: ["High-intensity offensive combat against both sides", "Deployment of unarmed or lightly armed troops with the consent of belligerents", "Complete absence of any mandate from the Security Council", "Subordination of the mission to private military companies"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 38, 
+                        textRo: "Care sunt cele trei principii de bază («Sfânta Treime») a menţinerii păcii tradiţionale (ONU)?", 
+                        textEn: "What are the three basic principles ('Holy Trinity') of traditional UN peacekeeping?",
+                        type: "multi", 
+                        optionsRo: ["Consimțământul părţilor şi Neutralitatea/Imparţialitatea", "Neutilizarea forței cu excepția legitimei apărări şi a apărării mandatului", "Atacul preventiv unilateral şi Ocupația teritorială", "Schimbarea regimului politic și Impunerea religioasă"], 
+                        optionsEn: ["Consent of the parties and Neutrality/Impartiality", "Non-use of force except in self-defense and defense of the mandate", "Unilateral preventive attack and territorial occupation", "Political regime change and religious imposition"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 39, 
+                        textRo: "Ce diferențiază «Peace Enforcement» (Impunerea păcii) de «Peacekeeping» (Menținerea păcii)?", 
+                        textEn: "What differentiates 'Peace Enforcement' from 'Peacekeeping'?",
+                        type: "single", 
+                        optionsRo: ["Peace Enforcement foloseşte forța coercitivă fără a necesita consimțământul prealabil al părților", "Peacekeeping folosește doar aviaţie de vânătoare stealth", "Peace Enforcement este realizat exclusiv de Organizația Națiunilor Unite fără soldaţi", "Nu există nicio diferenţă de mandat sau forță"], 
+                        optionsEn: ["Peace Enforcement uses coercive force without requiring prior consent of the parties", "Peacekeeping uses only stealth fighter aviation", "Peace Enforcement is carried out exclusively by the United Nations without soldiers", "There is no difference in mandate or force"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 40, 
+                        textRo: "În baza cărui capitol din Carta ONU sunt autorizate misiunile de Peace Enforcement?", 
+                        textEn: "Under which chapter of the UN Charter are Peace Enforcement missions authorized?",
+                        type: "single", 
+                        optionsRo: ["Capitolul VI (Rezolvarea paşnică a diferendelor)", "Capitolul VII (Acţiuni în caz de amenințări împotriva păcii şi acte de agresiune)", "Capitolul IX (Cooperarea economică)", "Preambulul Cartei exclusiv"], 
+                        optionsEn: ["Chapter VI (Pacific Settlement of Disputes)", "Chapter VII (Action with Respect to Threats to the Peace, Breaches of the Peace, and Acts of Aggression)", "Chapter IX (International Economic and Social Cooperation)", "Preamble of the Charter exclusively"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 41, 
+                        textRo: "Care dintre următoarele operațiuni este un exemplu clasic de «Peace Enforcement» autorizat de ONU?", 
+                        textEn: "Which of the following operations is a classic example of UN-authorized 'Peace Enforcement'?",
+                        type: "multi", 
+                        optionsRo: ["Războiul din Coreea (1950) prin Rezoluția 83", "Operațiunea «Desert Storm» din Kuweit (1991) prin Rezoluția 678", "Misiunea de observare UNTSO din Orientul Mijlociu (1948)", "Misiunea diplomatică de mediere din Elveția"], 
+                        optionsEn: ["The Korean War (1950) via Resolution 83", "Operation 'Desert Storm' in Kuwait (1991) via Resolution 678", "The UNTSO observation mission in the Middle East (1948)", "The diplomatic mediation mission in Switzerland"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 42, 
+                        textRo: "Misiunile autorizate în baza Capitolului VI din Carta ONU se bazează pe:", 
+                        textEn: "Missions authorized under Chapter VI of the UN Charter are based on:",
+                        type: "single", 
+                        optionsRo: ["Măsuri de coerciție militară masivă", "Mijloace paşnice precum negocierea, ancheta, medierea, concilierea şi arbitrajul", "Sancţiuni economice totale şi blocade navale", "Bombardamente tactice de precizie"], 
+                        optionsEn: ["Massive military coercion measures", "Peaceful means such as negotiation, enquiry, mediation, conciliation, and arbitration", "Total economic sanctions and naval blockades", "Precision tactical bombings"],
+                        correct: [1] 
+                    },
+                    { 
+                        id: 43, 
+                        textRo: "Ce reprezintă «Căştile Albastre» ale ONU?", 
+                        textEn: "What do the UN 'Blue Helmets' represent?",
+                        type: "single", 
+                        optionsRo: ["Trupe militare puse la dispoziție de statele membre pentru misiuni de menținere a păcii sub drapel ONU", "Soldaţi profesionişti angajaţi permanent de corporații private", "Echipaje navale comerciale de marfă", "Observatori meteo internaționali"], 
+                        optionsEn: ["Military troops provided by member states for peacekeeping missions under the UN flag", "Professional soldiers permanently hired by private corporations", "Commercial cargo naval crews", "International weather observers"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 44, 
+                        textRo: "Care sunt cele două caracteristici esențiale ale trupelor de Căşti Albastre în misiunile tradiționale?", 
+                        textEn: "What are two essential characteristics of Blue Helmet troops in traditional missions?",
+                        type: "multi", 
+                        optionsRo: ["Poartă însemnele ONU şi sunt sub comanda operațională a ONU", "Au un caracter defensiv şi acţionează pe baza unui mandat clar dat de Consiliul de Securitate", "Au dreptul de a anexa teritorii pentru ONU", "Recrutează doar minori din zonele de conflict"], 
+                        optionsEn: ["They wear UN insignia and are under operational UN command", "They have a defensive character and act based on a clear mandate given by the Security Council", "They have the right to annex territories for the UN", "They recruit only minors from conflict zones"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 45, 
+                        textRo: "Ce presupune programul DDR în cadrul etapelor de reconstrucție post-conflict (Peacebuilding)?", 
+                        textEn: "What does the DDR program entail within post-conflict reconstruction (Peacebuilding) stages?",
+                        type: "single", 
+                        optionsRo: ["Dezarmare, Demobilizare și Reintegrare a fostilor luptători", "Dezvoltare Directă Regională", "Diplomație Digitală Rapidă", "Distribuție de Dolar şi Resurse"], 
+                        optionsEn: ["Disarmament, Demobilization, and Reintegration of former fighters", "Direct Regional Development", "Rapid Digital Diplomacy", "Dollar and Resource Distribution"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 46, 
+                        textRo: "Care sunt elementele componente ale procesului DDR?", 
+                        textEn: "What are the component elements of the DDR process?",
+                        type: "multi", 
+                        optionsRo: ["Colectarea şi distrugerea armelor de la fosții combatanți (Dezarmare)", "Reintegrarea socială şi economică a fostilor luptători în comunitățile civile", "Re-înarmarea rapidă a milițiilor pentru un nou război", "Deportarea tuturor combatanților în țări terțe"], 
+                        optionsEn: ["Collection and destruction of weapons from former combatants (Disarmament)", "Social and economic reintegration of former fighters into civil communities", "Rapid re-arming of militias for a new war", "Deportation of all combatants to third countries"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 47, 
+                        textRo: "Conceptul de «Peacemaking» (Crearea păcii) se referă la:", 
+                        textEn: "The concept of 'Peacemaking' refers to:",
+                        type: "single", 
+                        optionsRo: ["Acţiuni diplomatice destinate să aducă părțile ostile la un acord paşnic", "Construirea de infrastructură rutieră post-război", "Fabricarea de muniție armată", "Antrenarea trupelor de elită în timp de pace"], 
+                        optionsEn: ["Diplomatic actions intended to bring hostile parties to a peaceful agreement", "Building post-war road infrastructure", "Manufacturing armed ammunition", "Training elite troops in peacetime"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 48, 
+                        textRo: "Care dintre următoarele instrumente sunt utilizate în cadrul «Peacemaking»?", 
+                        textEn: "Which of the following instruments are used within 'Peacemaking'?",
+                        type: "multi", 
+                        optionsRo: ["Medierea de către trimişi speciali sau personalități internaționale", "Bunele oficiu şi negocierea directă între lideri", "Atacurile cibernetice asupra rețelelor de energie", "Minarea căilor de acces maritim"], 
+                        optionsEn: ["Mediation by special envoys or international personalities", "Good offices and direct negotiation between leaders", "Cyber attacks on energy networks", "Mining maritime access routes"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 49, 
+                        textRo: "Ce reprezintă «Peacekeeping-ul multidimensional» (generația a doua și a treia)?", 
+                        textEn: "What does 'multidimensional peacekeeping' (second and third generation) represent?",
+                        type: "single", 
+                        optionsRo: ["Misiuni care combină sarcini militare, civile, de poliție, drepturile omului şi sprijin electoral", "Misiuni formate exclusiv din submarine militare", "Misiuni limitate doar la monitorizarea unei linii de încetare a focului fără civili", "Concursuri sportive între armatele membre ONU"], 
+                        optionsEn: ["Missions combining military, civil, police, human rights, and electoral support tasks", "Missions formed exclusively of military submarines", "Missions limited only to monitoring a ceasefire line without civilians", "Sports competitions between UN member armies"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 50, 
+                        textRo: "Care dintre următoarele sarcini aparțin Peacekeeping-ului multidimensional?", 
+                        textEn: "Which of the following tasks belong to multidimensional peacekeeping?",
+                        type: "multi", 
+                        optionsRo: ["Organizarea şi monitorizarea alegerilor libere și corecte", "Protecția directă a civililor aflați sub ameninţare iminentă", "Colectarea de taxe vamale pentru profitul ONU", "Vânzarea de echipamente militare statelor vecine"], 
+                        optionsEn: ["Organization and monitoring of free and fair elections", "Direct protection of civilians under imminent threat", "Collection of customs duties for UN profit", "Sale of military equipment to neighboring states"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 51, 
+                        textRo: "Ce înseamnă «Dilema de Securitate» în contextul escaladării conflictelor interne?", 
+                        textEn: "What does the 'Security Dilemma' mean in the context of escalating internal conflicts?",
+                        type: "single", 
+                        optionsRo: ["Situaţia în care măsurile luate de un grup pentru a-şi spori securitatea sunt percepute de alt grup ca o ameninţare", "Lipsa cifrurilor secrete în transmisiile radio", "Imposibilitatea de a cumpăra armament ieftin", "Absența paznicilor la intrările în clădirile guvernamentale"], 
+                        optionsEn: ["The situation in which measures taken by one group to enhance its security are perceived by another group as a threat", "Lack of secret ciphers in radio transmissions", "Inability to buy cheap armaments", "Absence of guards at government building entrances"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 52, 
+                        textRo: "Cum contribuie misiunile de prevenție ale ONU la atenuarea Dilemei de Securitate?", 
+                        textEn: "How do UN prevention missions contribute to mitigating the Security Dilemma?",
+                        type: "multi", 
+                        optionsRo: ["Oferă transparenţă şi monitorizare neutră a mişcărilor de trupe", "Facilitează măsuri de creştere a încrederii între comunități", "Înarmează masiv ambele tabere pentru egalitate", "Tund copacii de la frontieră pentru vizibilitate meteorologică"], 
+                        optionsEn: ["They provide transparency and neutral monitoring of troop movements", "They facilitate confidence-building measures between communities", "They massively arm both sides for equality", "They trim border trees for meteorological visibility"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 53, 
+                        textRo: "Prima misiune de prevenire desfășurată de ONU cu trupe de pază la frontieră a fost:", 
+                        textEn: "The first prevention mission deployed by UN with border guard troops was:",
+                        type: "single", 
+                        optionsRo: ["UNPREDEP în Fosta Republică lugoslavă a Macedoniei (1995)", "UNPROFOR în Bosnia", "KFOR în Kosovo", "UNTAC în Cambodgia"], 
+                        optionsEn: ["UNPREDEP in the Former Yugoslav Republic of Macedonia (1995)", "UNPROFOR in Bosnia", "KFOR in Kosovo", "UNTAC in Cambodia"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 54, 
+                        textRo: "Ce caracteristici a avut misiunea UNPREDEP din Macedonia?", 
+                        textEn: "What characteristics did the UNPREDEP mission in Macedonia have?",
+                        type: "multi", 
+                        optionsRo: ["A fost prima misiune pur preventivă din istoria ONU desfășurată înainte de izbucnirea violenţelor", "A monitorizat graniţele cu Albania şi RF lugoslavia pentru prevenirea extinderii conflictului", "A executat atacuri aeriene de anvergură asupra Capitalei", "S-a încheiat prin anexarea Macedoniei la Grecia"], 
+                        optionsEn: ["It was the first purely preventive mission in UN history deployed before the outbreak of violence", "It monitored borders with Albania and FR Yugoslavia to prevent conflict spillover", "It executed large-scale airstrikes on the Capital", "It ended with Macedonia's annexation to Greece"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 55, 
+                        textRo: "În Ciclul Intervenției, ce presupune pasul de «Impunere a păcii» în raport cu suveranitatea statală?", 
+                        textEn: "In the Intervention Cycle, what does the 'Peace Enforcement' step entail regarding state sovereignty?",
+                        type: "single", 
+                        optionsRo: ["Suspendă temporar consimțământul statului gazdă pentru a opri atrocitățile sau agresiunea", "Consolidează dictatura militară existentă", "Oferă cetățenie dublă tuturor locuitorilor", "Desfiinţează definitiv statul respectiv din hartă"], 
+                        optionsEn: ["It temporarily suspends the host state's consent to stop atrocities or aggression", "It consolidates the existing military dictatorship", "It offers dual citizenship to all residents", "It definitively abolishes the respective state from the map"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 56, 
+                        textRo: "Ce raport există între Peacekeeping şi Peacebuilding în faza de tranziție post-conflict?", 
+                        textEn: "What relationship exists between Peacekeeping and Peacebuilding in the post-conflict transition phase?",
+                        type: "multi", 
+                        optionsRo: ["Peacekeeping-ul creează spațiul de securitate stabil necesar pentru desfăşurarea Peacebuilding-ului", "Peacebuilding-ul adresează cauzele structural-politice ale războiului pentru a preveni recăderea în conflict", "Peacekeeping-ul se desfăşoară doar după ce Peacebuilding-ul s-a încheiat complet", "Cele două noţiuni se exclud reciproc şi nu pot fi folosite în aceeaşi ţară"], 
+                        optionsEn: ["Peacekeeping creates the stable security space necessary for carrying out Peacebuilding", "Peacebuilding addresses structural-political causes of war to prevent relapse into conflict", "Peacekeeping takes place only after Peacebuilding has completely finished", "The two notions mutually exclude each other and cannot be used in the same country"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 57, 
+                        textRo: "Ce este un «mandat robust» în terminologia misiunilor moderne de menținere a păcii?", 
+                        textEn: "What is a 'robust mandate' in the terminology of modern peacekeeping missions?",
+                        type: "single", 
+                        optionsRo: ["Un mandat care autorizează folosirea tuturor mijloacelor necesare, inclusiv forța tactică, pentru a proteja civilii", "Un document tipărit pe hârtie cartonată groasă", "Un acord semnat exclusiv de 50 de state latine", "Interdicţia totală de a purta arme de către soldaţi"], 
+                        optionsEn: ["A mandate authorizing the use of all necessary means, including tactical force, to protect civilians", "A document printed on thick cardstock paper", "An agreement signed exclusively by 50 Latin states", "Total prohibition of carrying weapons by soldiers"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 58, 
+                        textRo: "Care dintre următoarele reprezintă riscuri asociate misiunilor de Peacekeeping fără consimțământ clar?", 
+                        textEn: "Which of the following represent risks associated with peacekeeping missions without clear consent?",
+                        type: "multi", 
+                        optionsRo: ["Transformarea căştilor albastre în ţinte directe pentru beligeranţi", "Pierderea percepției de neutralitate şi împotmolirea într-un război de gherilă", "Scăderea bruscă a prețului petrolului mondial", "Creşterea automată a numărului de turişti în zonă"], 
+                        optionsEn: ["Transforming blue helmets into direct targets for belligerents", "Loss of neutrality perception and getting bogged down in a guerrilla war", "Sudden drop in global oil price", "Automatic increase in the number of tourists in the area"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 59, 
+                        textRo: "Reforma Sectorului de Securitate (SSR) în cadrul Peacebuilding-ului include:", 
+                        textEn: "Security Sector Reform (SSR) within Peacebuilding includes:",
+                        type: "single", 
+                        optionsRo: ["Restructurarea poliției, armatei şi justiției sub control civil şi democratic", "Construirea de baze militare străine permanente", "Privatizarea tuturor închisorilor către firme străine", "Eliminarea totală a codului penal"], 
+                        optionsEn: ["Restructuring police, military, and justice under civil and democratic control", "Building permanent foreign military bases", "Privatizing all prisons to foreign firms", "Total elimination of the penal code"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 60, 
+                        textRo: "Care dintre următoarele afirmaţii despre Ciclul Intervenției (von Lipsey) este adevărată?", 
+                        textEn: "Which of the following statements about the Intervention Cycle (von Lipsey) is true?",
+                        type: "multi", 
+                        optionsRo: ["Ciclul este conceptualizat ca un continuum flexibil, nu ca o succesiune rigidă de pași", "Succesul intervenţiei depinde de integrarea coerentă a fazelor militare cu cele civile", "Fiecare etapă durează fix 30 de zile calendaristice", "Etapa de prevenire se aplică doar după distrugerea totală a statului"], 
+                        optionsEn: ["The cycle is conceptualized as a flexible continuum, not a rigid sequence of steps", "Intervention success depends on the coherent integration of military phases with civilian ones", "Each stage lasts exactly 30 calendar days", "The prevention stage applies only after the total destruction of the state"],
+                        correct: [0, 1] 
+                    }
                 ]
             },
             // LECTURE 3 (Questions 61-90)
             {
-                lectureTitle: "Dezbaterea privind Intervenția Umanitară",
+                lectureTitleRo: "Dezbaterea privind Intervenția Umanitară",
+                lectureTitleEn: "The Debate on Humanitarian Intervention",
                 questions: [
-                    { id: 61, text: "Cine este autorul celebrului raport intitulat «An Agenda for Peace» (O agendă pentru pace) din 1992?", type: "single", options: ["Boutros Boutros-Ghali (Secretar General al ONU)", "Kofi Annan", "Ban Ki-moon", "Javier Pérez de Cuéllar"], correct: [0] },
-                    { id: 62, text: "Ce concepte cheie au fost formalizate şi definite în raportul «Agenda pentru Pace» (1992)?", type: "multi", options: ["Diplomația preventivă (Preventive Diplomacy) şi Peacemaking", "Peacekeeping și Reconstrucția post-conflict (Post-conflict Peacebuilding)", "Războiul preventiv atomic", "Anularea dreptului de veto în Consiliul de Securitate"], correct: [0, 1] },
-                    { id: 63, text: "Ce document major de reformă a operațiunilor de pace ONU a fost elaborat în anul 2000?", type: "single", options: ["Raportul Brahimi (Brahimi Report)", "Raportul Meadows", "Tratatul de la Maastricht", "Raportul Stern"], correct: [0] },
-                    { id: 64, text: "Care au fost principalele recomandări ale Raportului Brahimi (2000)?", type: "multi", options: ["Necesitatea unor mandate clare, realizabile şi bine finanțate pentru misiunile ONU", "Reguli de angajare (Rules of Engagement) robuste pentru protecţia civililor", "Desfiinţarea Departamentului pentru Operațiuni de Pace", "Interzicerea definitivă a utilizării soldaților în misiuni de pace"], correct: [0, 1] },
-                    { id: 65, text: "Conform autorului lan Holliday, ce diferențiază «vechii umanitarişti» de «noii umanitarişti»?", type: "single", options: ["Vechii umanitariști puneau accent pe neutralitate şi asistență apolitică, în timp ce noii umanitarişti integrează advocacy-ul pentru drepturile omului şi justiție politică", "Vechii umanitariști foloseau drone, iar noii umanitarişti doar tehnică manuală", "Vechii umanitarişti erau agenții guvernamentale, iar noii umanitarişti sunt corporații petroliere", "Nu există nicio diferenţă ideologică între ei"], correct: [0] },
-                    { id: 66, text: "Care dintre următoarele caracteristici sunt specifice «noilor umanitarişti»?", type: "multi", options: ["Trecerea de la principiul apolitic al ajutorului la condiţionarea politică a asistenței", "Asumarea riscului de a fi percepuți ca ne-neutri în vederea protejării drepturilor omului", "Refuzul categoric de a vorbi cu presa internațională", "Acordarea de ajutoare doar statelor care au arme nucleare"], correct: [0, 1] },
-                    { id: 67, text: "Care este tensiunea juridică fundamentală existentă în cadrul Cartei ONU?", type: "single", options: ["Tensiunea dintre interdicţia ingerinței/folosirii forţei (Art. 2) şi promovarea drepturilor omului (Art. 55-56)", "Tensiunea dintre limba engleză şi limba franceză", "Conflictul dintre sediul de la New York şi cel de la Geneva", "Disputa privind salariile funcţionarilor internaţionali"], correct: [0] },
-                    { id: 68, text: "Ce stipulează Articolul 2, paragraful 7 din Carta Națiunilor Unite?", type: "single", options: ["Nimic din Carta ONU nu autorizează intervenția în chestiuni care aparțin esențial jurisdicției interne a fiecărui stat", "Orice stat are dreptul de a anexa vecinii mai mici", "Secretarul General are drept de veto absolut", "Toate tratatele comerciale sunt nule"], correct: [0] },
-                    { id: 69, text: "Care sunt argumentele fundamentale ale Şcolii Restricționiste în dreptul internațional?", type: "multi", options: ["Carta ONU interzice strict utilizarea unilaterală a forței prin Articolul 2(4)", "Nu există nicio excepție explicită în Cartă care să permită intervenția umanitară neautorizată de Consiliul de Securitate", "Orice stat puternic poate invada un stat slab dacă consideră de cuviinţă", "Dreptul internațional este un mit şi trebuie ignorat"], correct: [0, 1] },
-                    { id: 70, text: "Ce susține Şcoala Contra-Restricționistă (ex. Nicholas Wheeler) cu privire la Carta ONU?", type: "single", options: ["Carta ONU protejează drepturile fundamentale ale omului (Preamble, Art. 1, 55, 56), iar suveranitatea nu poate fi un scut pentru atrocități", "Carta ONU trebuie arsă și rescrisă de la zero", "Drepturile omului sunt mai puțin importante decât taxele vamale", "Consiliul de Securitate trebuie desființat imediat"], correct: [0] },
-                    { id: 71, text: "Care sunt pilonii argumentativi ai poziției Contra-Restricționiste?", type: "multi", options: ["Dreptul cutumiar internaţional a evoluat pentru a recunoaşte legitimitatea intervenției în cazuri de masacru extrem", "Articolul 2(4) interzice forța îndreptată «împotriva integrității teritoriale sau independenței politice», dar intervenția umanitară nu urmăreşte aceste scopuri", "Fiecare stat are dreptul să ocupe teritoriile vecine pentru a-şi mări populaţia", "Morala nu are ce căuta în analiza relațiilor internaţionale"], correct: [0, 1] },
-                    { id: 72, text: "În teoria Relațiilor Internaționale, ce susține Şcoala Realistă despre intervenția umanitară?", type: "single", options: ["Statele acţionează întotdeauna din interes național și geostrategic, iar motivul umanitar este doar o acoperire ideologică", "Statele sunt actori pur altruişti ghidaţi de dragoste universală", "Armatele naționale trebuie dizolvate în favoarea poliției locale", "Dreptul internaţional determină 100% din deciziile externe"], correct: [0] },
-                    { id: 73, text: "Care sunt cele două critici principale aduse de Realişti posibilității unei intervenții umanitare pure?", type: "multi", options: ["Pericolul aplicării unui dublu standard (se intervine doar acolo unde există interese economice/politice)", "Risc major de destabilizare a ordinii internaționale prin deschiderea porții către intervenții abuzive", "Faptul că soldaţii nu vor să călătorească în străinătate", "Costul prea mic al combustibilului pentru avioane"], correct: [0, 1] },
-                    { id: 74, text: "Ce susține Şcoala Solidaristă (în cadrul Şcolii Engleze) cu privire la intervenția umanitară?", type: "single", options: ["Există o datorie morală a societăţii internaţionale de a proteja indivizii împotriva atrocităților extreme, depăşind egoismul statal", "Ordinea între state este mai importantă decât moartea milioanelor de civili", "Suveranitatea este sacră şi absolută în orice circumstanţă", "Doar biserica are dreptul de a interveni în conflicte"], correct: [0] },
-                    { id: 75, text: "Cum se poziționează Şcoala Pluralistă (în cadrul Şcolii Engleze) față de Solidarism?", type: "multi", options: ["Pluraliştii susțin că nu există un consens moral global asupra drepturilor omului, iar ordinea este prioritară", "Pluraliştii se tem că acordarea dreptului de intervenţie va duce la războaie nesfârşite create de marile puteri", "Pluraliştii doresc crearea unui guvern mondial unic condus de un împărat", "Pluraliştii refuză existența statelor ca actori internaționali"], correct: [0, 1] },
-                    { id: 76, text: "Ce episod din anii '90 a marcat profund eșecul ONU şi a declanşat dezbaterea privind protecția civililor?", type: "single", options: ["Genocidul din Rwanda (1994) și Masacrul de la Srebrenica (1995)", "Criza rachetelor din Cuba (1962)", "Războiul din Malvine (1982)", "Tratatul de la Versailles (1919)"], correct: [0] },
-                    { id: 77, text: "De ce a fost criticată comunitatea internațională în cazul Genocidului din Rwanda (1994)?", type: "multi", options: ["Pentru pasivitate, ezitare şi retragerea trupelor UNAMIR în plină desfăşurare a masacrelor", "Pentru refuzul de a încadra juridic masacrele drept genocid pentru a evita obligația legală de intervenție", "Pentru că a trimis prea multe avioane de vânătoare stealth", "Pentru că a oferit prea multe ajutoare alimentare victimelor"], correct: [0, 1] },
-                    { id: 78, text: "Intervenția NATO în Kosovo (1999) este descrisă în raportul Comisiei Independente din Kosovo ca fiind:", type: "single", options: ["«Ilegală, dar legitimă» (Illegal but legitimate)", "«Legală şi nelegitimă»", "«Ilegală şi nelegitimă»", "«Perfect autorizată de Carta ONU»"], correct: [0] },
-                    { id: 79, text: "De ce a fost considerată intervenția NATO în Kosovo din 1999 «ilegală, dar legitimă»?", type: "multi", options: ["Ilegală pentru că nu a avut autorizarea prealabilă a Consiliului de Securitate ONU (din cauza vetoului Rusiei/Chinei)", "Legitimă pentru că a oprit curățarea etnică la scară largă a albanezilor din Kosovo şi a prevenit o catastrofă umanitară", "Ilegală pentru că a fost organizată de Uniunea Africană", "Legitimă pentru că a fost aprobată de un referendum local în Italia"], correct: [0, 1] },
-                    { id: 80, text: "Ce este Comisia Internațională privind Intervenţia şi Suveranitatea Statală (ICISS) înființată în anul 2000?", type: "single", options: ["Comisia iniţiată de guvernul Canadei care a elaborat conceptul de «Responsabilitatea de a Proteja» (R2P)", "Un tribunal militar creat pentru judecarea crimelor din Vietnam", "O agenție privată de securitate maritimă", "Un comitet pentru stabilirea frontierelor europene"], correct: [0] },
-                    { id: 81, text: "Care sunt cei trei piloni fundamentali ai conceptului R2P (Responsibility to Protect) formulat de ICISS şi adoptat de ONU în 2005?", type: "multi", options: ["Responsabilitatea statului de a-şi proteja populaţia; Responsabilitatea comunității internaționale de a asista statul", "Responsabilitatea comunității de a interveni coercitiv când statul eşuează vădit să-şi protejeze cetățenii", "Obligaţia statelor de a-şi privatiza resursele minerale către ONU", "Dreptul marilor puteri de a stabili impozite globale"], correct: [0, 1] },
-                    { id: 82, text: "Pentru ce patru crime internaționale majore se aplică doctrina R2P adoptată la Summitul Mondial din 2005?", type: "single", options: ["Genocid, Crime de război, Purificare etnică și Crime împotriva umanității", "Piraterie maritimă, Evaziune fiscală, Contrabandă şi Spionaj", "Atacuri cibernetice, Trafic auto, Defrişări ilegale şi Falsificare de bani", "Furt intelectual, Sabotaj industrial, Corupție politică şi Grevă"], correct: [0] },
-                    { id: 83, text: "Care sunt cele trei dimensiuni operaționale ale R2P prezentate în raportul ICISS (2001)?", type: "multi", options: ["Responsabilitatea de a Preveni (Prevent) şi Responsabilitatea de a Reacționa (React)", "Responsabilitatea de a Reconstrui (Rebuild)", "Responsabilitatea de a Pedeapsi financiar și de a Coloniza", "Responsabilitatea de a Cenzura presa și de a închide granițele"], correct: [0, 1] },
-                    { id: 84, text: "Care dintre următoarele principii fac parte din criteriile de «precauție» (precautionary principles) propuse de ICISS pentru autorizarea forței?", type: "multi", options: ["Intenția corectă (Right Intention) şi Ultima stațiune / Ultimul recurs (Last Resort)", "Mijloacele proporţionale (Proportional Means) şi Şanse raționale de succes (Reasonable Prospects)", "Profitul financiar garantat şi Anexarea teritoriului", "Viteză maximă de atac fără avertisment diplomatic"], correct: [0, 1] },
-                    { id: 85, text: "Cum a fost aplicată doctrina R2P în cazul crizei din Libia (2011)?", type: "single", options: ["Consiliul de Securitate ONU a adoptat Rezoluția 1973 autorizând «toate măsurile necesare» pentru protecţia civililor", "NATO a refuzat să intervină lăsând populația neprotejată", "ONU a trimis doar ajutoare alimentare pe cale maritimă", "Libia a fost anexa la Uniunea Europeană"], correct: [0] },
-                    { id: 86, text: "Ce critici au apărut după intervenţia NATO în Libia (2011) privind aplicarea R2P?", type: "multi", options: ["Acuzarea NATO că a depăşit mandatului de protecție a civililor urmărind schimbarea de regim (schimbarea lui Muammar Gaddafi)", "Reticența ulterioară a Rusiei şi Chinei de a mai autoriza rezoluții similare (ex. în cazul conflictului din Siria)", "Reacţia negativă a ONU că intervenția a fost prea ieftină", "Cererea Libiei de a deveni stat membru NATO"], correct: [0, 1] },
-                    { id: 87, text: "Care este diferența conceptuală fundamentală între «Intervenția Umanitară» clasică şi «Responsabilitatea de a Proteja» (R2P)?", type: "single", options: ["R2P mută accentul de pe «dreptul statelor de a interveni» pe «drepturile victimelor de a fi protejate» şi pe prevenție", "Intervenţia umanitară este legală, iar R2P este strict interzisă", "R2P este o doctrină aplicabilă doar în America de Sud", "Nu există nicio diferenţă de terminologie sau filosofie"], correct: [0] },
-                    { id: 88, text: "Ce reprezintă abordarea «Human Security» (Securitatea Umană) lansată de PNUD în 1994?", type: "multi", options: ["O reorientare a securității de la apărarea statului/frontierelor la protecţia individului («libertate față de frică și lipsuri»)", "Includerea securității economice, alimentare, de sănătate și de mediu alături de cea personală", "Protejarea exclusivă a băncilor comerciale împotriva falimentului", "Fabricarea de seifuri metalice pentru cetățeni"], correct: [0, 1] },
-                    { id: 89, text: "Care este poziția statelor din Mişcarea de Nealiniere (Non-Aligned Movement - NAM) cu privire la intervențiile umanitare unilaterale?", type: "single", options: ["Se opun ferm intervenţiilor unilaterale, considerându-le instrumente de imixtiune neo-imperialistă a marilor puteri", "Sprijină necondiționat orice invazie armată organizată de NATO", "Au propus desfiinţarea dreptului internațional", "Cer trimiterea de trupe în toate marile capitale europene"], correct: [0] },
-                    { id: 90, text: "Ce rol joacă veto-ul celor 5 membri permanenți ai Consiliului de Securitate în cazurile de crize umanitare majore?", type: "multi", options: ["Poate bloca acțiunea colectivă autorizată de ONU chiar și în prezența masacrelor dovedite", "A dus la propunerea de «Cod de Conduită» prin care membrii permanenți să se abțină voluntar de la veto în caz de atrocități în masă", "Obligă automată Adunarea Generală să declare război statului respectiv", "Garantează că toate intervențiile din lume sunt 100% juste"], correct: [0, 1] }
+                    { 
+                        id: 61, 
+                        textRo: "Cine este autorul celebrului raport intitulat «An Agenda for Peace» (O agendă pentru pace) din 1992?", 
+                        textEn: "Who is the author of the famous report entitled 'An Agenda for Peace' (1992)?",
+                        type: "single", 
+                        optionsRo: ["Boutros Boutros-Ghali (Secretar General al ONU)", "Kofi Annan", "Ban Ki-moon", "Javier Pérez de Cuéllar"], 
+                        optionsEn: ["Boutros Boutros-Ghali (UN Secretary-General)", "Kofi Annan", "Ban Ki-moon", "Javier Pérez de Cuéllar"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 62, 
+                        textRo: "Ce concepte cheie au fost formalizate şi definite în raportul «Agenda pentru Pace» (1992)?", 
+                        textEn: "What key concepts were formalized and defined in the 'An Agenda for Peace' report (1992)?",
+                        type: "multi", 
+                        optionsRo: ["Diplomația preventivă (Preventive Diplomacy) şi Peacemaking", "Peacekeeping și Reconstrucția post-conflict (Post-conflict Peacebuilding)", "Războiul preventiv atomic", "Anularea dreptului de veto în Consiliul de Securitate"], 
+                        optionsEn: ["Preventive Diplomacy and Peacemaking", "Peacekeeping and Post-conflict Peacebuilding", "Atomic preventive war", "Cancellation of the veto right in the Security Council"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 63, 
+                        textRo: "Ce document major de reformă a operațiunilor de pace ONU a fost elaborat în anul 2000?", 
+                        textEn: "What major UN peace operations reform document was drafted in 2000?",
+                        type: "single", 
+                        optionsRo: ["Raportul Brahimi (Brahimi Report)", "Raportul Meadows", "Tratatul de la Maastricht", "Raportul Stern"], 
+                        optionsEn: ["The Brahimi Report", "The Meadows Report", "The Maastricht Treaty", "The Stern Report"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 64, 
+                        textRo: "Care au fost principalele recomandări ale Raportului Brahimi (2000)?", 
+                        textEn: "What were the main recommendations of the Brahimi Report (2000)?",
+                        type: "multi", 
+                        optionsRo: ["Necesitatea unor mandate clare, realizabile şi bine finanțate pentru misiunile ONU", "Reguli de angajare (Rules of Engagement) robuste pentru protecţia civililor", "Desfiinţarea Departamentului pentru Operațiuni de Pace", "Interzicerea definitivă a utilizării soldaţilor în misiuni de pace"], 
+                        optionsEn: ["The need for clear, achievable, and well-funded mandates for UN missions", "Robust Rules of Engagement for the protection of civilians", "Abolition of the Department of Peace Operations", "Definitive prohibition of using soldiers in peace missions"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 65, 
+                        textRo: "Conform autorului lan Holliday, ce diferențiază «vechii umanitarişti» de «noii umanitarişti»?", 
+                        textEn: "According to author Ian Holliday, what differentiates 'old humanitarians' from 'new humanitarians'?",
+                        type: "single", 
+                        optionsRo: ["Vechii umanitariști puneau accent pe neutralitate şi asistență apolitică, în timp ce noii umanitarişti integrează advocacy-ul pentru drepturile omului şi justiție politică", "Vechii umanitariști foloseau drone, iar noii umanitarişti doar tehnică manuală", "Vechii umanitarişti erau agenții guvernamentale, iar noii umanitarişti sunt corporații petroliere", "Nu există nicio diferenţă ideologică între ei"], 
+                        optionsEn: ["Old humanitarians emphasized neutrality and apolitical assistance, while new humanitarians integrate human rights advocacy and political justice", "Old humanitarians used drones, while new humanitarians used only manual technique", "Old humanitarians were government agencies, while new humanitarians are oil corporations", "There is no ideological difference between them"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 66, 
+                        textRo: "Care dintre următoarele caracteristici sunt specifice «noilor umanitarişti»?", 
+                        textEn: "Which of the following characteristics are specific to 'new humanitarians'?",
+                        type: "multi", 
+                        optionsRo: ["Trecerea de la principiul apolitic al ajutorului la condiţionarea politică a asistenței", "Asumarea riscului de a fi percepuți ca ne-neutri în vederea protejării drepturilor omului", "Refuzul categoric de a vorbi cu presa internațională", "Acordarea de ajutoare doar statelor care au arme nucleare"], 
+                        optionsEn: ["The shift from the apolitical principle of aid to political conditionality of assistance", "Assuming the risk of being perceived as non-neutral in order to protect human rights", "Categorical refusal to speak with the international press", "Granting aid only to states possessing nuclear weapons"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 67, 
+                        textRo: "Care este tensiunea juridică fundamentală existentă în cadrul Cartei ONU?", 
+                        textEn: "What is the fundamental legal tension existing within the UN Charter?",
+                        type: "single", 
+                        optionsRo: ["Tensiunea dintre interdicţia ingerinței/folosirii forţei (Art. 2) şi promovarea drepturilor omului (Art. 55-56)", "Tensiunea dintre limba engleză şi limba franceză", "Conflictul dintre sediul de la New York şi cel de la Geneva", "Disputa privind salariile funcţionarilor internaţionali"], 
+                        optionsEn: ["The tension between the prohibition of interference/use of force (Art. 2) and the promotion of human rights (Art. 55-56)", "The tension between the English and French languages", "The conflict between the New York headquarters and the Geneva one", "The dispute concerning international civil servants' salaries"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 68, 
+                        textRo: "Ce stipulează Articolul 2, paragraful 7 din Carta Națiunilor Unite?", 
+                        textEn: "What does Article 2, paragraph 7 of the United Nations Charter stipulate?",
+                        type: "single", 
+                        optionsRo: ["Nimic din Carta ONU nu autorizează intervenția în chestiuni care aparțin esențial jurisdicției interne a fiecărui stat", "Orice stat are dreptul de a anexa vecinii mai mici", "Secretarul General are drept de veto absolut", "Toate tratatele comerciale sunt nule"], 
+                        optionsEn: ["Nothing contained in the present Charter shall authorize intervention in matters which are essentially within the domestic jurisdiction of any state", "Every state has the right to annex smaller neighbors", "The Secretary-General has absolute veto power", "All commercial treaties are null"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 69, 
+                        textRo: "Care sunt argumentele fundamentale ale Şcolii Restricționiste în dreptul internațional?", 
+                        textEn: "What are the fundamental arguments of the Restrictionist School in international law?",
+                        type: "multi", 
+                        optionsRo: ["Carta ONU interzice strict utilizarea unilaterală a forței prin Articolul 2(4)", "Nu există nicio excepție explicită în Cartă care să permită intervenția umanitară neautorizată de Consiliul de Securitate", "Orice stat puternic poate invada un stat slab dacă consideră de cuviinţă", "Dreptul internațional este un mit şi trebuie ignorat"], 
+                        optionsEn: ["The UN Charter strictly prohibits the unilateral use of force through Article 2(4)", "There is no explicit exception in the Charter allowing unauthorized humanitarian intervention by the Security Council", "Any strong state can invade a weak state if it deems fit", "International law is a myth and must be ignored"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 70, 
+                        textRo: "Ce susține Şcoala Contra-Restricționistă (ex. Nicholas Wheeler) cu privire la Carta ONU?", 
+                        textEn: "What does the Counter-Restrictionist School (e.g., Nicholas Wheeler) maintain regarding the UN Charter?",
+                        type: "single", 
+                        optionsRo: ["Carta ONU protejează drepturile fundamentale ale omului (Preamble, Art. 1, 55, 56), iar suveranitatea nu poate fi un scut pentru atrocități", "Carta ONU trebuie arsă și rescrisă de la zero", "Drepturile omului sunt mai puțin importante decât taxele vamale", "Consiliul de Securitate trebuie desființat imediat"], 
+                        optionsEn: ["The UN Charter protects fundamental human rights (Preamble, Art. 1, 55, 56), and sovereignty cannot be a shield for atrocities", "The UN Charter must be burned and rewritten from scratch", "Human rights are less important than customs tariffs", "The Security Council must be immediately abolished"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 71, 
+                        textRo: "Care sunt pilonii argumentativi ai poziției Contra-Restricționiste?", 
+                        textEn: "What are the argumentative pillars of the Counter-Restrictionist position?",
+                        type: "multi", 
+                        optionsRo: ["Dreptul cutumiar internaţional a evoluat pentru a recunoaşte legitimitatea intervenției în cazuri de masacru extrem", "Articolul 2(4) interzice forța îndreptată «împotriva integrității teritoriale sau independenței politice», dar intervenția umanitară nu urmăreşte aceste scopuri", "Fiecare stat are dreptul să ocupe teritoriile vecine pentru a-şi mări populaţia", "Morala nu are ce căuta în analiza relațiilor internaţionale"], 
+                        optionsEn: ["International customary law has evolved to recognize the legitimacy of intervention in cases of extreme massacre", "Article 2(4) prohibits force directed 'against territorial integrity or political independence', but humanitarian intervention does not pursue these goals", "Every state has the right to occupy neighboring territories to increase its population", "Morals have no place in international relations analysis"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 72, 
+                        textRo: "În teoria Relațiilor Internaționale, ce susține Şcoala Realistă despre intervenția umanitară?", 
+                        textEn: "In International Relations theory, what does the Realist School maintain about humanitarian intervention?",
+                        type: "single", 
+                        optionsRo: ["Statele acţionează întotdeauna din interes național și geostrategic, iar motivul umanitar este doar o acoperire ideologică", "Statele sunt actori pur altruişti ghidaţi de dragoste universală", "Armatele naționale trebuie dizolvate în favoarea poliției locale", "Dreptul internaţional determină 100% din deciziile externe"], 
+                        optionsEn: ["States always act from national and geostrategic interest, and the humanitarian motive is merely an ideological cover", "States are purely altruistic actors guided by universal love", "National armies must be dissolved in favor of local police", "International law determines 100% of external decisions"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 73, 
+                        textRo: "Care sunt cele două critici principale aduse de Realişti posibilității unei intervenții umanitare pure?", 
+                        textEn: "What are the two main criticisms brought by Realists to the possibility of a pure humanitarian intervention?",
+                        type: "multi", 
+                        optionsRo: ["Pericolul aplicării unui dublu standard (se intervine doar acolo unde există interese economice/politice)", "Risc major de destabilizare a ordinii internaționale prin deschiderea porții către intervenții abuzive", "Faptul că soldaţii nu vor să călătorească în străinătate", "Costul prea mic al combustibilului pentru avioane"], 
+                        optionsEn: ["The danger of applying a double standard (intervening only where economic/political interests exist)", "Major risk of destabilizing international order by opening the door to abusive interventions", "The fact that soldiers do not want to travel abroad", "The too-low cost of airplane fuel"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 74, 
+                        textRo: "Ce susține Şcoala Solidaristă (în cadrul Şcolii Engleze) cu privire la intervenția umanitară?", 
+                        textEn: "What does the Solidarist School (within the English School) maintain regarding humanitarian intervention?",
+                        type: "single", 
+                        optionsRo: ["Există o datorie morală a societăţii internaţionale de a proteja indivizii împotriva atrocităților extreme, depăşind egoismul statal", "Ordinea între state este mai importantă decât moartea milioanelor de civili", "Suveranitatea este sacră şi absolută în orice circumstanţă", "Doar biserica are dreptul de a interveni în conflicte"], 
+                        optionsEn: ["There is a moral duty of international society to protect individuals against extreme atrocities, overcoming state egoism", "Order between states is more important than the death of millions of civilians", "Sovereignty is sacred and absolute under any circumstance", "Only the church has the right to intervene in conflicts"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 75, 
+                        textRo: "Cum se poziționează Şcoala Pluralistă (în cadrul Şcolii Engleze) față de Solidarism?", 
+                        textEn: "How does the Pluralist School (within the English School) position itself regarding Solidarism?",
+                        type: "multi", 
+                        optionsRo: ["Pluraliştii susțin că nu există un consens moral global asupra drepturilor omului, iar ordinea este prioritară", "Pluraliştii se tem că acordarea dreptului de intervenţie va duce la războaie nesfârşite create de marile puteri", "Pluraliştii doresc crearea unui guvern mondial unic condus de un împărat", "Pluraliştii refuză existența statelor ca actori internaționali"], 
+                        optionsEn: ["Pluralists argue there is no global moral consensus on human rights, and order is a priority", "Pluralists fear granting the right of intervention will lead to endless wars created by major powers", "Pluralists want the creation of a single world government led by an emperor", "Pluralists refuse the existence of states as international actors"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 76, 
+                        textRo: "Ce episod din anii '90 a marcat profund eșecul ONU şi a declanşat dezbaterea privind protecția civililor?", 
+                        textEn: "What 1990s episode profoundly marked the failure of the UN and triggered the debate on the protection of civilians?",
+                        type: "single", 
+                        optionsRo: ["Genocidul din Rwanda (1994) și Masacrul de la Srebrenica (1995)", "Criza rachetelor din Cuba (1962)", "Războiul din Malvine (1982)", "Tratatul de la Versailles (1919)"], 
+                        optionsEn: ["The Rwandan Genocide (1994) and the Srebrenica Massacre (1995)", "The Cuban Missile Crisis (1962)", "The Falklands War (1982)", "The Treaty of Versailles (1919)"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 77, 
+                        textRo: "De ce a fost criticată comunitatea internațională în cazul Genocidului din Rwanda (1994)?", 
+                        textEn: "Why was the international community criticized in the case of the Rwandan Genocide (1994)?",
+                        type: "multi", 
+                        optionsRo: ["Pentru pasivitate, ezitare şi retragerea trupelor UNAMIR în plină desfăşurare a masacrelor", "Pentru refuzul de a încadra juridic masacrele drept genocid pentru a evita obligația legală de intervenție", "Pentru că a trimis prea multe avioane de vânătoare stealth", "Pentru că a oferit prea multe ajutoare alimentare victimelor"], 
+                        optionsEn: ["For passivity, hesitation, and the withdrawal of UNAMIR troops in the midst of massacres", "For refusing to legally frame massacres as genocide to avoid legal intervention obligation", "For sending too many stealth fighter jets", "For providing too much food aid to victims"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 78, 
+                        textRo: "Intervenția NATO în Kosovo (1999) este descrisă în raportul Comisiei Independente din Kosovo ca fiind:", 
+                        textEn: "NATO's intervention in Kosovo (1999) is described in the report of the Independent International Commission on Kosovo as:",
+                        type: "single", 
+                        optionsRo: ["«Ilegală, dar legitimă» (Illegal but legitimate)", "«Legală şi nelegitimă»", "«Ilegală şi nelegitimă»", "«Perfect autorizată de Carta ONU»"], 
+                        optionsEn: ["'Illegal but legitimate'", "'Legal and illegitimate'", "'Illegal and illegitimate'", "'Perfectly authorized by the UN Charter'"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 79, 
+                        textRo: "De ce a fost considerată intervenția NATO în Kosovo din 1999 «ilegală, dar legitimă»?", 
+                        textEn: "Why was NATO's 1999 intervention in Kosovo considered 'illegal but legitimate'?",
+                        type: "multi", 
+                        optionsRo: ["Ilegală pentru că nu a avut autorizarea prealabilă a Consiliului de Securitate ONU (din cauza vetoului Rusiei/Chinei)", "Legitimă pentru că a oprit curățarea etnică la scară largă a albanezilor din Kosovo şi a prevenit o catastrofă umanitară", "Ilegală pentru că a fost organizată de Uniunea Africană", "Legitimă pentru că a fost aprobată de un referendum local în Italia"], 
+                        optionsEn: ["Illegal because it lacked prior UN Security Council authorization (due to Russia/China veto)", "Legitimate because it stopped large-scale ethnic cleansing of Kosovo Albanians and prevented a humanitarian catastrophe", "Illegal because it was organized by the African Union", "Legitimate because it was approved by a local referendum in Italy"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 80, 
+                        textRo: "Ce este Comisia Internațională privind Intervenţia şi Suveranitatea Statală (ICISS) înființată în anul 2000?", 
+                        textEn: "What is the International Commission on Intervention and State Sovereignty (ICISS) established in 2000?",
+                        type: "single", 
+                        optionsRo: ["Comisia iniţiată de guvernul Canadei care a elaborat conceptul de «Responsabilitatea de a Proteja» (R2P)", "Un tribunal militar creat pentru judecarea crimelor din Vietnam", "O agenție privată de securitate maritimă", "Un comitet pentru stabilirea frontierelor europene"], 
+                        optionsEn: ["The commission initiated by the Canadian government that elaborated the concept of 'Responsibility to Protect' (R2P)", "A military tribunal created for judging crimes in Vietnam", "A private maritime security agency", "A committee for establishing European borders"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 81, 
+                        textRo: "Care sunt cei trei piloni fundamentali ai conceptului R2P (Responsibility to Protect) formulat de ICISS şi adoptat de ONU în 2005?", 
+                        textEn: "What are the three fundamental pillars of the R2P (Responsibility to Protect) concept formulated by ICISS and adopted by the UN in 2005?",
+                        type: "multi", 
+                        optionsRo: ["Responsabilitatea statului de a-şi proteja populaţia; Responsabilitatea comunității internaționale de a asista statul", "Responsabilitatea comunității de a interveni coercitiv când statul eşuează vădit să-şi protejeze cetățenii", "Obligaţia statelor de a-şi privatiza resursele minerale către ONU", "Dreptul marilor puteri de a stabili impozite globale"], 
+                        optionsEn: ["The state's responsibility to protect its population; The international community's responsibility to assist the state", "The community's responsibility to coercively intervene when the state manifestly fails to protect its citizens", "The obligation of states to privatize their mineral resources to the UN", "The right of major powers to set global taxes"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 82, 
+                        textRo: "Pentru ce patru crime internaționale majore se aplică doctrina R2P adoptată la Summitul Mondial din 2005?", 
+                        textEn: "For which four major international crimes does the R2P doctrine adopted at the 2005 World Summit apply?",
+                        type: "single", 
+                        optionsRo: ["Genocid, Crime de război, Purificare etnică și Crime împotriva umanității", "Piraterie maritimă, Evaziune fiscală, Contrabandă şi Spionaj", "Atacuri cibernetice, Trafic auto, Defrişări ilegale şi Falsificare de bani", "Furt intelectual, Sabotaj industrial, Corupție politică şi Grevă"], 
+                        optionsEn: ["Genocide, War Crimes, Ethnic Cleansing, and Crimes against Humanity", "Maritime piracy, Tax evasion, Smuggling, and Espionage", "Cyber attacks, Car trafficking, Illegal deforestation, and Money counterfeiting", "Intellectual theft, Industrial sabotage, Political corruption, and Strike"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 83, 
+                        textRo: "Care sunt cele trei dimensiuni operaționale ale R2P prezentate în raportul ICISS (2001)?", 
+                        textEn: "What are the three operational dimensions of R2P presented in the ICISS report (2001)?",
+                        type: "multi", 
+                        optionsRo: ["Responsabilitatea de a Preveni (Prevent) şi Responsabilitatea de a Reacționa (React)", "Responsabilitatea de a Reconstrui (Rebuild)", "Responsabilitatea de a Pedeapsi financiar și de a Coloniza", "Responsabilitatea de a Cenzura presa și de a închide granițele"], 
+                        optionsEn: ["Responsibility to Prevent and Responsibility to React", "Responsibility to Rebuild", "Responsibility to financially punish and colonize", "Responsibility to censor the press and close borders"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 84, 
+                        textRo: "Care dintre următoarele principii fac parte din criteriile de «precauție» (precautionary principles) propuse de ICISS pentru autorizarea forței?", 
+                        textEn: "Which of the following principles are part of the 'precautionary principles' proposed by ICISS for authorizing force?",
+                        type: "multi", 
+                        optionsRo: ["Intenția corectă (Right Intention) şi Ultima stațiune / Ultimul recurs (Last Resort)", "Mijloacele proporţionale (Proportional Means) şi Şanse raționale de succes (Reasonable Prospects)", "Profitul financiar garantat şi Anexarea teritoriului", "Viteză maximă de atac fără avertisment diplomatic"], 
+                        optionsEn: ["Right Intention and Last Resort", "Proportional Means and Reasonable Prospects", "Guaranteed financial profit and territory annexation", "Maximum attack speed without diplomatic warning"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 85, 
+                        textRo: "Cum a fost aplicată doctrina R2P în cazul crizei din Libia (2011)?", 
+                        textEn: "How was the R2P doctrine applied in the case of the Libya crisis (2011)?",
+                        type: "single", 
+                        optionsRo: ["Consiliul de Securitate ONU a adoptat Rezoluția 1973 autorizând «toate măsurile necesare» pentru protecţia civililor", "NATO a refuzat să intervină lăsând populația neprotejată", "ONU a trimis doar ajutoare alimentare pe cale maritimă", "Libia a fost anexa la Uniunea Europeană"], 
+                        optionsEn: ["The UN Security Council adopted Resolution 1973 authorizing 'all necessary measures' to protect civilians", "NATO refused to intervene leaving the population unprotected", "The UN sent only food aid via maritime routes", "Libya was annexed to the European Union"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 86, 
+                        textRo: "Ce critici au apărut după intervenţia NATO în Libia (2011) privind aplicarea R2P?", 
+                        textEn: "What criticisms arose after NATO's intervention in Libya (2011) regarding the application of R2P?",
+                        type: "multi", 
+                        optionsRo: ["Acuzarea NATO că a depăşit mandatului de protecție a civililor urmărind schimbarea de regim (schimbarea lui Muammar Gaddafi)", "Reticența ulterioară a Rusiei şi Chinei de a mai autoriza rezoluții similare (ex. în cazul conflictului din Siria)", "Reacţia negativă a ONU că intervenția a fost prea ieftină", "Cererea Libiei de a deveni stat membru NATO"], 
+                        optionsEn: ["Accusing NATO of exceeding the civilian protection mandate by pursuing regime change (removing Muammar Gaddafi)", "Subsequent reluctance of Russia and China to authorize similar resolutions (e.g., in the Syrian conflict)", "Negative UN reaction that the intervention was too cheap", "Libya's request to become a NATO member state"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 87, 
+                        textRo: "Care este diferența conceptuală fundamentală între «Intervenția Umanitară» clasică şi «Responsabilitatea de a Proteja» (R2P)?", 
+                        textEn: "What is the fundamental conceptual difference between classic 'Humanitarian Intervention' and 'Responsibility to Protect' (R2P)?",
+                        type: "single", 
+                        optionsRo: ["R2P mută accentul de pe «dreptul statelor de a interveni» pe «drepturile victimelor de a fi protejate» şi pe prevenție", "Intervenţia umanitară este legală, iar R2P este strict interzisă", "R2P este o doctrină aplicabilă doar în America de Sud", "Nu există nicio diferenţă de terminologie sau filosofie"], 
+                        optionsEn: ["R2P shifts the focus from 'states' right to intervene' to 'victims' rights to be protected' and prevention", "Humanitarian intervention is legal, and R2P is strictly prohibited", "R2P is a doctrine applicable only in South America", "There is no difference in terminology or philosophy"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 88, 
+                        textRo: "Ce reprezintă abordarea «Human Security» (Securitatea Umană) lansată de PNUD în 1994?", 
+                        textEn: "What does the 'Human Security' approach launched by UNDP in 1994 represent?",
+                        type: "multi", 
+                        optionsRo: ["O reorientare a securității de la apărarea statului/frontierelor la protecţia individului («libertate față de frică și lipsuri»)", "Includerea securității economice, alimentare, de sănătate și de mediu alături de cea personală", "Protejarea exclusivă a băncilor comerciale împotriva falimentului", "Fabricarea de seifuri metalice pentru cetățeni"], 
+                        optionsEn: ["A reorientation of security from state/border defense to individual protection ('freedom from fear and want')", "The inclusion of economic, food, health, and environmental security alongside personal security", "Exclusive protection of commercial banks against bankruptcy", "Manufacturing metal safes for citizens"],
+                        correct: [0, 1] 
+                    },
+                    { 
+                        id: 89, 
+                        textRo: "Care este poziția statelor din Mişcarea de Nealiniere (Non-Aligned Movement - NAM) cu privire la intervențiile umanitare unilaterale?", 
+                        textEn: "What is the position of Non-Aligned Movement (NAM) states regarding unilateral humanitarian interventions?",
+                        type: "single", 
+                        optionsRo: ["Se opun ferm intervenţiilor unilaterale, considerându-le instrumente de imixtiune neo-imperialistă a marilor puteri", "Sprijină necondiționat orice invazie armată organizată de NATO", "Au propus desfiinţarea dreptului internațional", "Cer trimiterea de trupe în toate marile capitale europene"], 
+                        optionsEn: ["They firmly oppose unilateral interventions, considering them instruments of neo-imperialist interference by major powers", "They unconditionally support any armed invasion organized by NATO", "They proposed the abolition of international law", "They demand sending troops to all major European capitals"],
+                        correct: [0] 
+                    },
+                    { 
+                        id: 90, 
+                        textRo: "Ce rol joacă veto-ul celor 5 membri permanenți ai Consiliului de Securitate în cazurile de crize umanitare majore?", 
+                        textEn: "What role does the veto of the 5 permanent members of the Security Council play in major humanitarian crisis cases?",
+                        type: "multi", 
+                        optionsRo: ["Poate bloca acțiunea colectivă autorizată de ONU chiar și în prezența masacrelor dovedite", "A dus la propunerea de «Cod de Conduită» prin care membrii permanenți să se abțină voluntar de la veto în caz de atrocități în masă", "Obligă automată Adunarea Generală să declare război statului respectiv", "Garantează că toate intervențiile din lume sunt 100% juste"], 
+                        optionsEn: ["It can block UN-authorized collective action even in the presence of proven massacres", "It led to the proposal of a 'Code of Conduct' whereby permanent members voluntarily refrain from using the veto in cases of mass atrocities", "It automatically forces the General Assembly to declare war on the respective state", "It guarantees that all interventions in the world are 100% just"],
+                        correct: [0, 1] 
+                    }
                 ]
             }
         ];
@@ -327,16 +1117,52 @@
         // State variables
         let currentLectureIdx = 0;
         let currentQuestionIdx = 0;
-        let userAnswers = {}; // Format: { lectureIdx: { questionIdx: [selectedIndices] } }
-        let submittedLectures = {}; // Format: { lectureIdx: boolean }
+        let userAnswers = {}; 
+        let submittedLectures = {}; 
 
-        // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
-            loadProgress();
             renderLectureCards();
             loadQuestion();
             updateStats();
         });
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle buttons style
+            const btnRo = document.getElementById('lang-ro-btn');
+            const btnEn = document.getElementById('lang-en-btn');
+            
+            if (lang === 'ro') {
+                btnRo.className = "px-2.5 py-1 rounded-md bg-brand-600 text-white font-medium transition";
+                btnEn.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-medium transition";
+                document.getElementById('html-root').setAttribute('lang', 'ro');
+            } else {
+                btnEn.className = "px-2.5 py-1 rounded-md bg-brand-600 text-white font-medium transition";
+                btnRo.className = "px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 font-medium transition";
+                document.getElementById('html-root').setAttribute('lang', 'en');
+            }
+
+            // Update static texts
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            document.getElementById('page-title').textContent = translations[lang].pageTitle;
+            document.getElementById('header-main-title').textContent = translations[lang].headerMainTitle;
+            document.getElementById('header-sub-title').textContent = translations[lang].headerSubTitle;
+
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`lec-title-${i}`).textContent = translations[lang][`lec${i+1}Title`];
+            }
+
+            renderLectureCards();
+            loadQuestion();
+            updateStats();
+        }
 
         function selectLecture(idx) {
             currentLectureIdx = idx;
@@ -352,10 +1178,10 @@
                 const bestScore = localStorage.getItem(`best_score_lecture_${idx}`);
 
                 if (bestScore !== null) {
-                    scoreSpan.textContent = `Scor Maxim: ${bestScore}/30`;
+                    scoreSpan.textContent = `${translations[currentLang].scoreLabel}${bestScore}/30`;
                     scoreSpan.className = "text-xs font-semibold text-emerald-400";
                 } else {
-                    scoreSpan.textContent = "Nerefăcut";
+                    scoreSpan.textContent = translations[currentLang].notCompleted;
                     scoreSpan.className = "text-xs font-medium text-slate-400";
                 }
 
@@ -372,28 +1198,28 @@
             const q = lecture.questions[currentQuestionIdx];
             const isSubmitted = submittedLectures[currentLectureIdx] || false;
 
-            // Badges & Header
-            document.getElementById('question-badge').innerHTML = `<i class="fa-solid fa-circle-dot text-[10px]"></i> Întrebarea ${currentQuestionIdx + 1} din 30 (Grit ${q.id})`;
+            const qText = currentLang === 'en' ? q.textEn : q.textRo;
+            const options = currentLang === 'en' ? q.optionsEn : q.optionsRo;
+
+            document.getElementById('question-badge').innerHTML = `<i class="fa-solid fa-circle-dot text-[10px]"></i> ${currentLang === 'en' ? 'Question' : 'Întrebarea'} ${currentQuestionIdx + 1} / 30 (Q ${q.id})`;
             
             const typeBadge = document.getElementById('question-type-badge');
             if (q.type === 'multi') {
-                typeBadge.textContent = "Două variante corecte";
+                typeBadge.textContent = translations[currentLang].typeMulti;
                 typeBadge.className = "text-xs font-medium px-2.5 py-0.5 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20";
             } else {
-                typeBadge.textContent = "O variantă corectă";
+                typeBadge.textContent = translations[currentLang].typeSingle;
                 typeBadge.className = "text-xs font-medium px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20";
             }
 
-            // Question Text
-            document.getElementById('question-text').textContent = q.text;
+            document.getElementById('question-text').textContent = qText;
 
-            // Render Options
             const container = document.getElementById('options-container');
             container.innerHTML = '';
 
             const currentSelected = (userAnswers[currentLectureIdx] && userAnswers[currentLectureIdx][currentQuestionIdx]) || [];
 
-            q.options.forEach((optText, optIdx) => {
+            options.forEach((optText, optIdx) => {
                 const optLetter = String.fromCharCode(65 + optIdx);
                 const isSelected = currentSelected.includes(optIdx);
                 const isCorrect = q.correct.includes(optIdx);
@@ -441,7 +1267,6 @@
                 container.appendChild(optElement);
             });
 
-            // Update Navigation Buttons & Map
             document.getElementById('prev-btn').disabled = (currentQuestionIdx === 0);
             document.getElementById('next-btn').disabled = (currentQuestionIdx === lecture.questions.length - 1);
             
@@ -461,14 +1286,12 @@
             if (type === 'single') {
                 userAnswers[currentLectureIdx][currentQuestionIdx] = [optIdx];
             } else {
-                // Multi selection
                 if (selected.includes(optIdx)) {
                     userAnswers[currentLectureIdx][currentQuestionIdx] = selected.filter(i => i !== optIdx);
                 } else {
                     if (selected.length < 2) {
                         userAnswers[currentLectureIdx][currentQuestionIdx].push(optIdx);
                     } else {
-                        // Max 2 selections allowed for multi-choice in this syllabus
                         userAnswers[currentLectureIdx][currentQuestionIdx] = [selected[1], optIdx];
                     }
                 }
@@ -548,7 +1371,6 @@
 
             submittedLectures[currentLectureIdx] = true;
 
-            // Save best score to LocalStorage
             const prevBest = localStorage.getItem(`best_score_lecture_${currentLectureIdx}`);
             if (prevBest === null || score > parseInt(prevBest)) {
                 localStorage.setItem(`best_score_lecture_${currentLectureIdx}`, score);
@@ -558,7 +1380,8 @@
             loadQuestion();
             updateStats();
 
-            alert(`Ai finalizat ${lecture.lectureTitle}!\nScorul tău obținut: ${score} / 30 puncte.`);
+            const lecTitle = currentLang === 'en' ? lecture.lectureTitleEn : lecture.lectureTitleRo;
+            alert(`${translations[currentLang].alertDone} ${lecTitle}!\nScore: ${score} / 30 points.`);
         }
 
         function retryCurrentLecture() {
@@ -588,10 +1411,6 @@
 
             const accuracy = completedLectures > 0 ? Math.round((totalBest / (completedLectures * 30)) * 100) : 0;
             document.getElementById('average-accuracy').textContent = `${accuracy}%`;
-        }
-
-        function loadProgress() {
-            // Stats loaded dynamically on init
         }
 
         function isArrayEqual(a, b) {
