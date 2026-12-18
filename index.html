@@ -27,39 +27,32 @@
           Platformă de grile bilingvă • UBB Cluj-Napoca
         </p>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="lang-toggle" onclick="toggleLanguage()"
-          class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
-          EN
-        </button>
-      </div>
+      <button id="lang-toggle" onclick="toggleLanguage()"
+        class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-4 py-2 rounded-lg shadow transition">
+        EN
+      </button>
     </div>
   </header>
 
   <!-- Main Content -->
   <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-8">
 
-    <!-- HOME VIEW: Course Selection -->
+    <!-- HOME VIEW -->
     <section id="home-view">
       <div class="mb-6">
-        <h2 id="home-heading" class="text-2xl font-bold text-slate-900 mb-1">
-          Alege cursul
-        </h2>
+        <h2 id="home-heading" class="text-2xl font-bold text-slate-900 mb-1">Alege cursul</h2>
         <p id="home-desc" class="text-slate-600 text-sm">
           Selectează un curs pentru a începe testul grilă. Fiecare întrebare indică numărul de variante corecte (1 sau 2).
         </p>
       </div>
-
-      <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <div id="course-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- QUIZ VIEW -->
     <section id="quiz-view" class="hidden">
       <div class="flex items-center justify-between mb-4">
         <button onclick="showHome()" id="back-btn"
-          class="text-sm font-medium text-indigo-700 hover:text-indigo-900 flex items-center gap-1">
+          class="text-sm font-medium text-indigo-700 hover:text-indigo-900">
           ← Înapoi la cursuri
         </button>
         <div class="text-sm font-semibold text-slate-600">
@@ -67,7 +60,6 @@
         </div>
       </div>
 
-      <!-- Course title & progress bar -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 mb-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h2 id="quiz-course-title" class="text-lg font-bold text-slate-900"></h2>
@@ -78,24 +70,18 @@
         </div>
       </div>
 
-      <!-- Question Card -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
         <div class="mb-3">
           <span id="correct-count-badge" class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200"></span>
         </div>
         <h3 id="question-text" class="text-lg font-semibold text-slate-900 mb-5 leading-snug"></h3>
+        <div id="options-container" class="space-y-3"></div>
 
-        <div id="options-container" class="space-y-3">
-          <!-- Populated by JS -->
-        </div>
-
-        <!-- Explanation Box -->
         <div id="explanation-box" class="hidden mt-6 p-4 rounded-lg border text-sm leading-relaxed">
           <p id="explanation-status" class="font-bold mb-1"></p>
           <p id="explanation-text" class="text-slate-700"></p>
         </div>
 
-        <!-- Action Buttons -->
         <div class="mt-6 flex justify-end gap-3">
           <button id="check-btn" onclick="checkAnswer()"
             class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-6 py-2.5 rounded-lg transition">
@@ -129,17 +115,15 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-8">
     Analiza Conflictelor Internaționale • Prof. univ. dr. Laura Herța • Facultatea de Studii Europene, UBB Cluj-Napoca
   </footer>
 
+  <!-- Încarcă baza de date externă -->
+  <script src="questions.js"></script>
   <script>
-    // =========================================================================
-    // 1. UI TRANSLATIONS (RO / EN)
-    // =========================================================================
     const uiText = {
       ro: {
         appTitle: "Analiza Conflictelor Internaționale",
@@ -160,7 +144,6 @@
         finishBtn: "Vezi rezultatul",
         correctStatus: "✅ Corect!",
         incorrectStatus: "❌ Incorect!",
-        partialStatus: "⚠️ Răspuns parțial / incorect!",
         correctAre: "Variantele corecte sunt:",
         resultTitle: "Test finalizat!",
         retryBtn: "Reia cursul",
@@ -186,7 +169,6 @@
         finishBtn: "View Results",
         correctStatus: "✅ Correct!",
         incorrectStatus: "❌ Incorrect!",
-        partialStatus: "⚠️ Partially correct / incorrect!",
         correctAre: "Correct answers:",
         resultTitle: "Quiz Complete!",
         retryBtn: "Restart Lecture",
@@ -195,601 +177,20 @@
       }
     };
 
-    // =========================================================================
-    // 2. COURSES & QUESTIONS DATA (Organized by Course)
-    // =========================================================================
-    const coursesData = [
-      {
-        id: "curs1",
-        title: {
-          ro: "Curs 1: Intervenția Umanitară: Definiție și Origini",
-          en: "Lecture 1: Humanitarian Intervention: Definition and Origins"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Potrivit autorilor Nicholas Wheeler și Alex Bellamy, ce principii tradiționale ale dreptului internațional intră în conflict direct cu 'cultura drepturilor omului' post-Holocaust?",
-              en: "According to Nicholas Wheeler and Alex Bellamy, which traditional principles of international law directly conflict with the post-Holocaust 'human rights culture'?"
-            },
-            options: {
-              ro: [
-                "Suveranitatea statelor și principiul neintervenției.",
-                "Dreptul la autoapărare și dreptul de veto în Consiliul de Securitate.",
-                "Protecția mediului și dreptul maritim internațional.",
-                "Universabilitatea jurisdicției Curții Penale Internaționale."
-              ],
-              en: [
-                "State sovereignty and the principle of non-intervention.",
-                "The right to self-defense and the veto power in the Security Council.",
-                "Environmental protection and international maritime law.",
-                "Universal jurisdiction of the International Criminal Court."
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Wheeler și Bellamy subliniază că normele de suveranitate și neintervenție intră în coliziune cu protecția universală a drepturilor omului.",
-              en: "Wheeler and Bellamy highlight that sovereignty and non-intervention collide directly with the universal protection of human rights."
-            }
-          },
-          {
-            q: {
-              ro: "Care a fost statutul intervenției umanitare în practica și dreptul internațional în timpul Războiului Rece?",
-              en: "What was the status of humanitarian intervention in international law and practice during the Cold War?"
-            },
-            options: {
-              ro: [
-                "A fost o practică legală și frecvent aplicată sub egida ONU.",
-                "Nu a constituit o practică legitimă, fiind considerată o încălcare a normei neintervenției.",
-                "A fost reglementată prin Carta ONU ca drept fundamental al marilor puteri.",
-                "A fost interzisă exclusiv pentru statele din Blocul Estic."
-              ],
-              en: [
-                "It was a legal and frequently applied practice under UN auspices.",
-                "It was not a legitimate practice, being viewed as a breach of the non-intervention rule.",
-                "It was regulated by the UN Charter as a fundamental right of great powers.",
-                "It was prohibited exclusively for Eastern Bloc states."
-              ]
-            },
-            correct: [1],
-            explanation: {
-              ro: "În timpul Războiului Rece, norma neintervenției a fost predominantă, iar intervenția armată era privită ca nelegitimă.",
-              en: "During the Cold War, the non-intervention norm was dominant, and armed intervention was viewed as illegitimate."
-            }
-          },
-          {
-            q: {
-              ro: "Ce factori au determinat modificarea atitudinii față de intervenția umanitară după sfârșitul Războiului Rece?",
-              en: "Which factors brought about the shift in attitude toward humanitarian intervention after the Cold War?"
-            },
-            options: {
-              ro: [
-                "Interdependența globală tot mai accentuată.",
-                "Procesele ample de globalizare.",
-                "Dizolvarea completă a Organizației Națiunilor Unite.",
-                "Abandonarea definitivă a principiului suveranității de către toate statele."
-              ],
-              en: [
-                "Increasing global interdependence.",
-                "Widespread globalization processes.",
-                "The complete dissolution of the United Nations.",
-                "The permanent abandonment of state sovereignty by all nations."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Cursul menționează explicit că interdependența globală și globalizarea au transformat percepția asupra intervenției după 1990.",
-              en: "The course explicitly notes that global interdependence and globalization reshaped the perception of intervention post-1990."
-            }
-          },
-          {
-            q: {
-              ro: "Cum definește R. J. Vincent (1974) actul de intervenție în afacerile interne ale unui stat?",
-              en: "How does R.J. Vincent (1974) define the act of intervention in the internal affairs of a state?"
-            },
-            options: {
-              ro: [
-                "O activitate coercitivă care țintește spre structura autorității statului vizat.",
-                "O breșă coercitivă în zidurile castelului suveranității.",
-                "Un tratat diplomatic bilateral ratificat de parlamentul local.",
-                "O misiune exclusiv pașnică de acordare de ajutoare financiare."
-              ],
-              en: [
-                "A coercive activity targeting the authority structure of the target state.",
-                "A coercive breach in the walls of the castle of sovereignty.",
-                "A bilateral diplomatic treaty ratified by the local parliament.",
-                "An exclusively peaceful mission providing financial aid."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Vincent o descrie drept o activitate coercitivă asupra structurii autorității și o 'breșă coercitivă în zidurile suveranității'.",
-              en: "Vincent describes it as a coercive activity against authority structure and a 'coercive breach in the walls of sovereignty'."
-            }
-          },
-          {
-            q: {
-              ro: "În ce an au fost codificate pentru prima dată idealurile lui Jean Henri Dunant printr-un tratat internațional major?",
-              en: "In what year were Jean Henri Dunant's ideals first codified in a major international treaty?"
-            },
-            options: {
-              ro: [
-                "1864 (Convenția de la Geneva).",
-                "1919 (Tratatul de la Versailles).",
-                "1945 (Carta ONU).",
-                "1999 (Tratatul de la Roma)."
-              ],
-              en: [
-                "1864 (Geneva Convention).",
-                "1919 (Treaty of Versailles).",
-                "1945 (UN Charter).",
-                "1999 (Rome Statute)."
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Idealurile CICR au fost codificate inițial în prima Convenție de la Geneva din 1864.",
-              en: "ICRC ideals were initially codified in the first Geneva Convention of 1864."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs2",
-        title: {
-          ro: "Curs 2: Tipuri de Intervenție & Ciclul Intervenției",
-          en: "Lecture 2: Types of Intervention & The Intervention Cycle"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Care sunt scopurile principale ale măsurilor de prevenire (prevenirea conflictului)?",
-              en: "What are the main purposes of conflict prevention measures?"
-            },
-            options: {
-              ro: [
-                "Evitarea izbucnirii violenței (cel mai nedorit rezultat al conflictelor).",
-                "Reducerea tensiunilor și prezervarea status-quo-ului existent.",
-                "Modificarea fundamentală a granițelor statale recunoscute.",
-                "Desfășurarea de luptă armată directă împotriva facțiunilor opuse."
-              ],
-              en: [
-                "Avoiding the outbreak of violence (the most undesirable conflict outcome).",
-                "Reducing tensions and preserving the existing status quo.",
-                "Fundamentally modifying recognized state borders.",
-                "Conducting direct armed combat against opposing factions."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Prevenirea urmărește evitarea izbucnirii violenței și menținerea status-quo-ului existent.",
-              en: "Prevention aims at avoiding the outbreak of violence and preserving the existing status quo."
-            }
-          },
-          {
-            q: {
-              ro: "Cu ce capitol din Carta ONU sunt asociate în mod normal operațiunile de menținere a păcii (peacekeeping)?",
-              en: "With which Chapter of the UN Charter are peacekeeping operations normally associated?"
-            },
-            options: {
-              ro: ["Capitolul VI din Carta ONU.", "Capitolul VII din Carta ONU.", "Capitolul XII din Carta ONU.", "Capitolul I din Carta ONU."],
-              en: ["Chapter VI of the UN Charter.", "Chapter VII of the UN Charter.", "Chapter XII of the UN Charter.", "Chapter I of the UN Charter."]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Peacekeeping-ul tradițional se bazează pe acordul părților și este asociat cu Capitolul VI din Carta ONU.",
-              en: "Traditional peacekeeping relies on party consent and is associated with Chapter VI of the UN Charter."
-            }
-          },
-          {
-            q: {
-              ro: "Prin ce se diferențiază impunerea păcii (peace enforcement) de menținerea păcii (peacekeeping)?",
-              en: "How does peace enforcement differ from peacekeeping?"
-            },
-            options: {
-              ro: [
-                "Impunerea păcii nu necesită acordul părților beligerante.",
-                "Impunerea păcii nu necesită o încetare prealabilă a ostilităților.",
-                "Menținerea păcii reprezintă o declarație internațională de război.",
-                "Menținerea păcii folosește armament greu de atac nemijlocit."
-              ],
-              en: [
-                "Peace enforcement does not require the consent of belligerent parties.",
-                "Peace enforcement does not require a prior cessation of hostilities.",
-                "Peacekeeping represents an international declaration of war.",
-                "Peacekeeping uses heavy direct attack weaponry."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Impunerea păcii (Cap. VII) nu necesită consimțământul părților sau o încetare prealabilă a focului.",
-              en: "Peace enforcement (Chapter VII) does not require party consent or a prior ceasefire."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs3",
-        title: {
-          ro: "Curs 3: Dezbaterea cu privire la intervenția umanitară",
-          en: "Lecture 3: The Debate on Humanitarian Intervention"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Cine este autorul raportului „Agenda pentru Pace” (Agenda for Peace) lansat în anul 1992?",
-              en: "Who is the author of the report 'Agenda for Peace' launched in 1992?"
-            },
-            options: {
-              ro: ["Kofi Annan", "Boutros Boutros-Ghali", "Lakhdar Brahimi", "Ian Holliday"],
-              en: ["Kofi Annan", "Boutros Boutros-Ghali", "Lakhdar Brahimi", "Ian Holliday"]
-            },
-            correct: [1],
-            explanation: {
-              ro: "Raportul Agenda pentru Pace a fost emis în 1992 de fostul Secretar General ONU, Boutros Boutros-Ghali.",
-              en: "Agenda for Peace was issued in 1992 by former UN Secretary-General Boutros Boutros-Ghali."
-            }
-          },
-          {
-            q: {
-              ro: "Care sunt principalele caracteristici ale „vechilor umanitariști” (convenționali), precum Crucea Roșie Internațională?",
-              en: "What are the main characteristics of 'old humanitarians' (conventional), such as the International Red Cross?"
-            },
-            options: {
-              ro: [
-                "Profesarea unei imparțialități apolitice",
-                "Implicarea directă în campanii politice radicale",
-                "Neutralitatea în desfășurarea acțiunilor",
-                "Prioritizarea drepturilor omului în detrimentul nevoilor"
-              ],
-              en: [
-                "Professing apolitical impartiality",
-                "Direct involvement in radical political campaigns",
-                "Neutrality in carrying out actions",
-                "Prioritizing human rights over human needs"
-              ]
-            },
-            correct: [0, 2],
-            explanation: {
-              ro: "Vechii umanitariști profesau o imparțialitate apolitică și o neutralitate strictă.",
-              en: "Old humanitarians professed apolitical impartiality and strict neutrality."
-            }
-          },
-          {
-            q: {
-              ro: "Cine este autorul monumentalei lucrări 'Saving Strangers' (2002)?",
-              en: "Who is the author of the seminal work 'Saving Strangers' (2002)?"
-            },
-            options: {
-              ro: ["Ian Holliday", "Nicholas Wheeler", "Lakhdar Brahimi", "John Rawls"],
-              en: ["Ian Holliday", "Nicholas Wheeler", "Lakhdar Brahimi", "John Rawls"]
-            },
-            correct: [1],
-            explanation: {
-              ro: "Nicholas Wheeler este autorul lucrării 'Saving Strangers' (Oxford University Press, 2002).",
-              en: "Nicholas Wheeler authored 'Saving Strangers' (Oxford University Press, 2002)."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs4",
-        title: {
-          ro: "Curs 4: Etica Intervenției (Pluralism vs. Solidarism)",
-          en: "Lecture 4: Ethics of Intervention (Pluralism vs. Solidarism)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Care este preocuparea centrală a argumentelor solidariste privind intervenția umanitară?",
-              en: "What is the central concern of solidarist arguments regarding humanitarian intervention?"
-            },
-            options: {
-              ro: [
-                "Drepturile omului și indivizii percepuți ca subiecți-cheie de drept internațional.",
-                "Interesul exclusiv al statelor și conservarea absolută a suveranității.",
-                "Maximizarea puterii militare a Marilor Puteri în sistemul multipolar.",
-                "Eliminarea totală a Organizației Națiunilor Unite ca actor internațional."
-              ],
-              en: [
-                "Human rights and individuals perceived as key subjects of international law.",
-                "The exclusive interest of states and the absolute preservation of sovereignty.",
-                "Maximizing the military power of Great Powers in the multipolar system.",
-                "The total elimination of the United Nations as an international actor."
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Solidarismul pune în centru indivizii și drepturile omului, mai degrabă decât interesele statelor.",
-              en: "Solidarism places individuals and human rights at the center, rather than state interests."
-            }
-          },
-          {
-            q: {
-              ro: "Care sunt cele patru crime fundamentale cărora le răspunde norma R2P?",
-              en: "What are the four core crimes to which the R2P norm responds?"
-            },
-            options: {
-              ro: [
-                "Genocidul și crimele de război.",
-                "Epurarea etnică și crimele împotriva umanității.",
-                "Coup d'état-ul politic și evaziunea fiscală transfrontalieră.",
-                "Infracțiunile informatice și spionajul economic."
-              ],
-              en: [
-                "Genocide and war crimes.",
-                "Ethnic cleansing and crimes against humanity.",
-                "Political coup d'état and cross-border tax evasion.",
-                "Cybercrime and economic espionage."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Norma R2P acoperă strict 4 atrocități în masă: genocid, crime de război, epurare etnică și crime împotriva umanității.",
-              en: "The R2P norm strictly covers 4 mass atrocities: genocide, war crimes, ethnic cleansing, and crimes against humanity."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs5_6",
-        title: {
-          ro: "Curs 5–6: Studii de caz în Războiul Rece (Cambodgia & Uganda)",
-          en: "Lectures 5–6: Cold War Case Studies (Cambodia & Uganda)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "În ce perioadă au condus Khmerii Roșii Cambodgia?",
-              en: "During which period did the Khmer Rouge rule Cambodia?"
-            },
-            options: {
-              ro: ["1970-1975", "1975-1979", "1978-1985", "1968-1975"],
-              en: ["1970-1975", "1975-1979", "1978-1985", "1968-1975"]
-            },
-            correct: [1],
-            explanation: {
-              ro: "Khmerii Roșii au condus Cambodgia între 1975 (cucerirea Phnom Penh) și 1979 (intervenția Vietnamului).",
-              en: "The Khmer Rouge ruled Cambodia between 1975 (capture of Phnom Penh) and 1979 (Vietnamese intervention)."
-            }
-          },
-          {
-            q: {
-              ro: "Ce elemente comune au caracterizat justificările juridice ale Vietnamului și Tanzaniei?",
-              en: "What common elements characterized the legal justifications of both Vietnam and Tanzania?"
-            },
-            options: {
-              ro: [
-                "Ambele au invocat dreptul la auto-apărare conform Articolului 51 din Carta ONU.",
-                "Niciuna NU a invocat motive umanitare ca bază legală.",
-                "Ambele au cerut permisiunea prealabilă a Adunării Generale ONU.",
-                "Ambele au afirmat că au un drept legal de a înlătura guverne tiranice."
-              ],
-              en: [
-                "Both invoked the right to self-defense under Article 51 of the UN Charter.",
-                "Neither invoked humanitarian grounds as a legal basis.",
-                "Both sought prior permission from the UN General Assembly.",
-                "Both claimed a legal right to overthrow tyrannical governments."
-              ]
-            },
-            correct: [0, 1],
-            explanation: {
-              ro: "Ambele state au invocat auto-apărarea (Art. 51 Carta ONU) și nu au invocat motive umanitare oficiale.",
-              en: "Both states invoked self-defense (Art. 51 UN Charter) and did not invoke official humanitarian grounds."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs7",
-        title: {
-          ro: "Curs 7: Intervenția Umanitară în Nordul Irakului (1991)",
-          en: "Lecture 7: Humanitarian Intervention in Northern Iraq (1991)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Care a fost primul răspuns formal al Consiliului de Securitate ONU după invadarea Kuweitului de către Irak la 2 august 1990?",
-              en: "What was the initial formal response of the UN Security Council following Iraq's invasion of Kuwait on August 2, 1990?"
-            },
-            options: {
-              ro: [
-                "Adoptarea Rezoluției 688 pentru crearea zonelor protejate.",
-                "Adoptarea Rezoluției 660 (Capitolul VII) care a condamnat invazia și a cerut retragerea imediată.",
-                "Lansarea imediată a Operațiunii Furtună în Deșert.",
-                "Trimiterea de urgență a trupelor de menținere a păcii sub drapel ONU."
-              ],
-              en: [
-                "Adoption of Resolution 688 creating safe havens.",
-                "Adoption of Resolution 660 (Chapter VII) condemning the invasion and demanding immediate withdrawal.",
-                "Immediate launch of Operation Desert Storm.",
-                "Emergency deployment of UN peacekeeping forces."
-              ]
-            },
-            correct: [1],
-            explanation: {
-              ro: "Rezoluția 660 din 2 august 1990, bazată pe Capitolul VII, a condamnat invazia și a cerut retragerea necondiționată.",
-              en: "Resolution 660 of August 2, 1990, based on Chapter VII, condemned the invasion and demanded unconditional withdrawal."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs8",
-        title: {
-          ro: "Curs 8: Intervenția în Bosnia (1992–1995)",
-          en: "Lecture 8: Intervention in Bosnia (1992–1995)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Cum s-a numit operațiunea aeriană NATO desfășurată între 30 august și 21 septembrie 1995?",
-              en: "What was the name of the NATO air operation conducted between Aug 30 and Sept 21, 1995?"
-            },
-            options: {
-              ro: ["Operațiunea Deliberate Force", "Operațiunea Allied Force", "Operațiunea Deny Flight", "Operațiunea Restore Hope"],
-              en: ["Operation Deliberate Force", "Operation Allied Force", "Operation Deny Flight", "Operation Restore Hope"]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Operațiunea NATO din Bosnia (1995) a purtat numele de 'Deliberate Force'.",
-              en: "The NATO operation in Bosnia (1995) was named 'Deliberate Force'."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs9",
-        title: {
-          ro: "Curs 9: Intervenția NATO în Kosovo (1999)",
-          en: "Lecture 9: NATO Intervention in Kosovo (1999)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Care este concluzia formulată de Comisia Internațională Independentă pentru Kosovo privind intervenția NATO?",
-              en: "What is the conclusion formulated by the Independent International Commission on Kosovo regarding NATO's intervention?"
-            },
-            options: {
-              ro: [
-                "Acțiunile militare ale NATO au fost ilegale, dar legitime.",
-                "Intervenția a fost legală, dar complet nelegitimă.",
-                "Campania a fost aprobată prin votul veto al Chinei și Rusiei.",
-                "Acțiunea a reprezentat un război de cucerire teritorială."
-              ],
-              en: [
-                "NATO's military actions were illegal, but legitimate.",
-                "The intervention was legal, but completely illegitimate.",
-                "The campaign was approved by the veto vote of China and Russia.",
-                "The action represented a war of territorial conquest."
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "A fost ilegală din lipsa mandatului Consiliului de Securitate ONU și legitimă datorită epuizării diplomației și stopării oprimării.",
-              en: "It was illegal due to lack of UN Security Council mandate, and legitimate due to exhausted diplomacy and ending oppression."
-            }
-          }
-        ]
-      },
-      {
-        id: "curs10",
-        title: {
-          ro: "Curs 10: Intervenția Internațională în Somalia",
-          en: "Lecture 10: International Intervention in Somalia"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Ce structură inovatoare civil-militară a creat UNITAF pentru a coordona activitatea cu ONG-urile umanitare?",
-              en: "What innovative civil-military structure did UNITAF create to coordinate activity with humanitarian NGOs?"
-            },
-            options: {
-              ro: [
-                "Civil/Military Operations Centre (CMCO)",
-                "Comitetul de Reconstrucție Politică Mogadishu",
-                "Departamentul de Securitate și Spionaj Militar",
-                "Biroul de Control al Prețurilor la Alimente"
-              ],
-              en: [
-                "Civil/Military Operations Centre (CMCO)",
-                "Mogadishu Political Reconstruction Committee",
-                "Department of Military Security and Intelligence",
-                "Food Price Control Bureau"
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "UNITAF a creat Civil/Military Operations Centre (CMCO) ca interfață între ONG-uri și forțele militare.",
-              en: "UNITAF created the Civil/Military Operations Centre (CMCO) as an interface between NGOs and military forces."
-            }
-          }
-        ]
-      },
-      {
-        id: "rwanda",
-        title: {
-          ro: "Curs 11–12: Genocidul din Rwanda (1994)",
-          en: "Lectures 11–12: Rwandan Genocide (1994)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Cum este denumită în istorie telegrama de avertisment trimisă de generalul Roméo Dallaire la ONU pe 11 ianuarie 1994?",
-              en: "How is the warning cable sent by General Roméo Dallaire to the UN on January 11, 1994 referred to in history?"
-            },
-            options: {
-              ro: ["Kigali Protocol", "Genocide Fax", "Arusha Cable", "Somalia Report"],
-              en: ["Kigali Protocol", "Genocide Fax", "Arusha Cable", "Somalia Report"]
-            },
-            correct: [1],
-            explanation: {
-              ro: "Telegrama lui Dallaire din 11 ianuarie 1994 este cunoscută istoric ca 'Genocide Fax'.",
-              en: "Dallaire's cable from January 11, 1994 is historically known as the 'Genocide Fax'."
-            }
-          }
-        ]
-      },
-      {
-        id: "libia_siria",
-        title: {
-          ro: "Curs 13–14: Intervenția în Libia și Siria (2011)",
-          en: "Lectures 13–14: Intervention in Libya and Syria (2011)"
-        },
-        questions: [
-          {
-            q: {
-              ro: "Cum au votat cele 5 state BRICS la adoptarea Rezoluției 1973 privind Libia în CS ONU?",
-              en: "How did the 5 BRICS states vote on Resolution 1973 regarding Libya in the UN Security Council?"
-            },
-            options: {
-              ro: [
-                "Niciun stat nu a dat veto; Brazilia, Rusia, India și China s-au abținut, iar Africa de Sud a votat pentru.",
-                "Rusia și China au folosit dreptul de veto.",
-                "Toate cele 5 state BRICS au votat împotriva rezoluției.",
-                "Toate cele 5 state BRICS s-au abținut de la vot."
-              ],
-              en: [
-                "No state vetoed; Brazil, Russia, India, and China abstained, while South Africa voted in favor.",
-                "Russia and China used their veto power.",
-                "All 5 BRICS states voted against the resolution.",
-                "All 5 BRICS states abstained from voting."
-              ]
-            },
-            correct: [0],
-            explanation: {
-              ro: "Niciun membru BRICS nu a blocat prin veto Rezoluția 1973: Brazilia, Rusia, India și China s-au abținut, Africa de Sud a votat pentru.",
-              en: "No BRICS member vetoed Resolution 1973: Brazil, Russia, India, and China abstained, while South Africa voted in favor."
-            }
-          }
-        ]
-      }
-    ];
-
-    // =========================================================================
-    // 3. STATE MANAGEMENT
-    // =========================================================================
     let lang = "ro";
     let currentCourse = null;
     let currentIndex = 0;
     let score = 0;
     let selectedOptions = [];
     let isAnswered = false;
-
     const letters = ["A", "B", "C", "D"];
 
-    // =========================================================================
-    // 4. LANGUAGE & NAVIGATION
-    // =========================================================================
     function toggleLanguage() {
       lang = lang === "ro" ? "en" : "ro";
       updateStaticUI();
-      if (!document.getElementById("home-view").classList.contains("hidden")) {
-        renderCourses();
-      } else if (!document.getElementById("quiz-view").classList.contains("hidden")) {
-        renderQuestion();
-      } else if (!document.getElementById("result-view").classList.contains("hidden")) {
-        renderResults();
-      }
+      if (!document.getElementById("home-view").classList.contains("hidden")) renderCourses();
+      else if (!document.getElementById("quiz-view").classList.contains("hidden")) renderQuestion();
+      else if (!document.getElementById("result-view").classList.contains("hidden")) renderResults();
     }
 
     function updateStaticUI() {
@@ -819,41 +220,34 @@
       showView("home-view");
     }
 
-    // =========================================================================
-    // 5. RENDER COURSE LIST
-    // =========================================================================
     function renderCourses() {
       const t = uiText[lang];
       const grid = document.getElementById("course-grid");
       grid.innerHTML = "";
 
-      coursesData.forEach(course => {
+      const list = Array.isArray(window.coursesData) ? window.coursesData : [];
+      if (list.length === 0) {
+        grid.innerHTML = `<p class="text-rose-600 text-sm">Nu s-a putut încărca <code>questions.js</code>.</p>`;
+        return;
+      }
+
+      list.forEach(course => {
         const card = document.createElement("div");
         card.className = "bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition flex flex-col justify-between cursor-pointer";
         card.onclick = () => startCourse(course.id);
-
         card.innerHTML = `
-          <div>
-            <h3 class="font-bold text-slate-900 mb-2 leading-snug">${course.title[lang]}</h3>
-          </div>
+          <div><h3 class="font-bold text-slate-900 mb-2 leading-snug">${course.title[lang]}</h3></div>
           <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100">
-            <span class="text-xs font-medium text-slate-500">
-              ${course.questions.length} ${t.questionsCount}
-            </span>
-            <span class="text-sm font-semibold text-indigo-600">
-              ${t.startQuiz}
-            </span>
+            <span class="text-xs font-medium text-slate-500">${course.questions.length} ${t.questionsCount}</span>
+            <span class="text-sm font-semibold text-indigo-600">${t.startQuiz}</span>
           </div>
         `;
         grid.appendChild(card);
       });
     }
 
-    // =========================================================================
-    // 6. QUIZ LOGIC
-    // =========================================================================
     function startCourse(courseId) {
-      currentCourse = coursesData.find(c => c.id === courseId);
+      currentCourse = window.coursesData.find(c => c.id === courseId);
       currentIndex = 0;
       score = 0;
       selectedOptions = [];
@@ -896,13 +290,9 @@
         } else {
           btn.disabled = true;
           const isCorrect = qObj.correct.includes(idx);
-          if (isCorrect) {
-            btn.className += "border-emerald-500 bg-emerald-50 text-emerald-950";
-          } else if (isSelected && !isCorrect) {
-            btn.className += "border-rose-500 bg-rose-50 text-rose-950";
-          } else {
-            btn.className += "border-slate-200 bg-slate-50 text-slate-400";
-          }
+          if (isCorrect) btn.className += "border-emerald-500 bg-emerald-50 text-emerald-950";
+          else if (isSelected) btn.className += "border-rose-500 bg-rose-50 text-rose-950";
+          else btn.className += "border-slate-200 bg-slate-50 text-slate-400";
         }
 
         btn.innerHTML = `
@@ -935,11 +325,9 @@
     function selectOption(idx, isMulti) {
       if (isAnswered) return;
       if (isMulti) {
-        if (selectedOptions.includes(idx)) {
-          selectedOptions = selectedOptions.filter(i => i !== idx);
-        } else {
-          selectedOptions.push(idx);
-        }
+        selectedOptions = selectedOptions.includes(idx)
+          ? selectedOptions.filter(i => i !== idx)
+          : [...selectedOptions, idx];
       } else {
         selectedOptions = [idx];
       }
@@ -950,14 +338,10 @@
       if (selectedOptions.length === 0 || isAnswered) return;
       isAnswered = true;
       const qObj = currentCourse.questions[currentIndex];
-
-      const sortedSelected = [...selectedOptions].sort().join(",");
-      const sortedCorrect = [...qObj.correct].sort().join(",");
-      if (sortedSelected === sortedCorrect) {
+      if ([...selectedOptions].sort().join(",") === [...qObj.correct].sort().join(",")) {
         score++;
         document.getElementById("current-score").textContent = score;
       }
-
       renderQuestion();
     }
 
@@ -966,10 +350,7 @@
       const box = document.getElementById("explanation-box");
       const statusEl = document.getElementById("explanation-status");
       const textEl = document.getElementById("explanation-text");
-
-      const sortedSelected = [...selectedOptions].sort().join(",");
-      const sortedCorrect = [...qObj.correct].sort().join(",");
-      const isFullyCorrect = sortedSelected === sortedCorrect;
+      const isFullyCorrect = [...selectedOptions].sort().join(",") === [...qObj.correct].sort().join(",");
 
       if (isFullyCorrect) {
         box.className = "mt-6 p-4 rounded-lg border border-emerald-200 bg-emerald-50 text-sm leading-relaxed";
@@ -981,7 +362,6 @@
         const correctLetters = qObj.correct.map(i => letters[i]).join(", ");
         statusEl.textContent = `${t.incorrectStatus} (${t.correctAre} ${correctLetters})`;
       }
-
       textEl.textContent = qObj.explanation ? qObj.explanation[lang] : "";
     }
 
@@ -1000,13 +380,12 @@
     function renderResults() {
       const t = uiText[lang];
       const total = currentCourse.questions.length;
-      const pct = Math.round((score / total) * 100);
+      const pct = total ? Math.round((score / total) * 100) : 0;
       document.getElementById("result-course").textContent = currentCourse.title[lang];
       document.getElementById("result-score").textContent = `${score} / ${total}`;
       document.getElementById("result-percent").textContent = `${t.accuracyLabel}: ${pct}%`;
     }
 
-    // Initialize
     updateStaticUI();
     showHome();
   </script>
