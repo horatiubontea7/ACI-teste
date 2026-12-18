@@ -3,1678 +3,268 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Platformă Teste Grilă — Intervenția Umanitară (Cursurile 1–14)</title>
+  <title>ACI Quiz Platform — RO / EN</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #0b1120;
+      --panel: #111827;
       --card: #1e293b;
-      --card-2: #0b1220;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --success: #22c55e;
-      --error: #ef4444;
+      --ok: #22c55e;
+      --bad: #ef4444;
       --border: #334155;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       line-height: 1.5;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 24px 16px 72px; }
     header {
-      background: rgba(30, 41, 59, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      backdrop-filter: blur(8px);
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
     }
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      flex-wrap: wrap;
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 0.9rem; cursor: pointer;
     }
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.45rem;
-      color: var(--text);
+    button.active { background: var(--accent); color: #062033; font-weight: 700; border-color: var(--accent); }
+    .decks { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .deck-btn { padding: 7px 11px; font-size: 0.85rem; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
     }
-    header p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; margin-bottom: 14px;
     }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 4px;
+    .q-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--accent); font-size: 0.85rem; font-weight: 600; }
+    .q-text-ro { font-size: 1.02rem; font-weight: 600; margin: 8px 0 4px; }
+    .q-text-en { font-size: 0.95rem; color: var(--muted); font-style: italic; margin: 0 0 12px; }
+    .opts { display: grid; gap: 8px; }
+    .opt {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; cursor: pointer;
     }
-    .lang-btn {
-      width: auto;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .lang-btn:hover {
-      color: var(--text);
-      transform: none;
-    }
-    .lang-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101d;
-    }
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-      font-size: 0.85rem;
-    }
-    .badge {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 20px;
-    }
-    label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    select, button {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-    select {
-      background: var(--card-2);
-      color: var(--text);
-    }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #06101d;
-      border: none;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    button:hover { opacity: 0.92; transform: translateY(-1px); }
-    button.secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .question-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-    }
-    .q-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .q-course {
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .q-type {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 2px 10px;
-      border-radius: 999px;
-      color: #e2e8f0;
-    }
-    .q-text {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .option-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .option-item:hover { border-color: var(--accent); }
-    .option-item input { margin-top: 3px; accent-color: var(--accent); }
-    .option-item.correct {
-      border-color: var(--success);
-      background: rgba(34, 197, 94, 0.12);
-    }
-    .option-item.wrong {
-      border-color: var(--error);
-      background: rgba(239, 68, 68, 0.12);
-    }
-    .option-item.missed {
-      border-color: var(--success);
-      border-style: dashed;
-    }
-    .q-actions {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .q-actions button { width: auto; padding: 8px 16px; font-size: 0.88rem; }
-    .feedback {
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .feedback.ok { color: var(--success); }
-    .feedback.bad { color: var(--error); }
-    .summary-box {
-      background: var(--card);
-      border: 1px solid var(--accent);
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 24px;
-      text-align: center;
-    }
+    .opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.14); }
+    .opt.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.14); }
+    .feedback { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(15, 23, 42, 0.8); border-left: 3px solid var(--accent); font-size: 0.9rem; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="header-top">
-        <div>
-          <h1 id="mainTitle">Analiza Conflictelor Internaționale — Intervenția Umanitară</h1>
-          <p id="mainSubtitle">Bancă bilingvă RO / EN de teste grilă (Cursurile 1–14 · 420 de întrebări cu barem integrat)</p>
-        </div>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button id="btnRo" type="button" class="lang-btn active">RO</button>
-          <button id="btnEn" type="button" class="lang-btn">EN</button>
-        </div>
+      <div>
+        <h1 id="app-title">Grile ACI — Intervenția Umanitară (RO / EN)</h1>
+        <div class="sub" id="app-sub">Sursă: grile_aci_curs1_merged.pdf • 1 sau 2 variante corecte</div>
       </div>
-      <div class="stats-bar">
-        <span class="badge" id="statCourses">14 cursuri</span>
-        <span class="badge" id="statQuestions">420 întrebări</span>
-        <span class="badge" id="statScore">Scor: 0 / 0</span>
+      <div class="controls">
+        <button id="lang-ro" class="active" onclick="setLang('ro')">RO</button>
+        <button id="lang-en" onclick="setLang('en')">EN</button>
+        <button id="lang-both" onclick="setLang('both')">RO + EN</button>
+        <button onclick="gradeAll()" id="btn-grade">Verifică tot</button>
+        <button onclick="resetDeck()" id="btn-reset">Resetează</button>
       </div>
     </header>
 
-    <div class="controls">
-      <div>
-        <label id="courseLabel" for="courseSelect">Selectează cursul (Lecture 1–14)</label>
-        <select id="courseSelect"></select>
-      </div>
-      <div>
-        <label id="typeLabel" for="typeFilter">Tip întrebare</label>
-        <select id="typeFilter">
-          <option value="all">Toate întrebările</option>
-          <option value="single">O variantă corectă</option>
-          <option value="multi">Două variante corecte</option>
-        </select>
-      </div>
-      <div style="display:flex; gap:8px; align-items:flex-end;">
-        <button id="checkAllBtn" type="button">Verifică tot</button>
-        <button id="resetBtn" type="button" class="secondary">Resetează</button>
+    <div class="decks" id="deck-tabs"></div>
+
+    <div class="stats">
+      <div id="score-box">Scor: 0 / 0</div>
+      <div class="controls">
+        <button onclick="toggleKey()" id="btn-key">Arată / Ascunde cheia</button>
       </div>
     </div>
 
-    <div id="quizContainer"></div>
-    <div id="summaryBox" class="summary-box" style="display:none;"></div>
+    <div id="questions-container"></div>
+    <div id="key-panel" class="q-card hidden"></div>
   </div>
 
   <script>
-    const UI_TEXT = {
-      ro: {
-        pageTitle: "Platformă Teste Grilă — Intervenția Umanitară (Cursurile 1–14)",
-        mainTitle: "Analiza Conflictelor Internaționale — Intervenția Umanitară",
-        mainSubtitle: "Bancă bilingvă RO / EN de teste grilă (Cursurile 1–14 · 420 de întrebări cu barem integrat)",
-        courseLabel: "Selectează cursul (Lecture 1–14)",
-        typeLabel: "Tip întrebare",
-        allCourses: (tot) => `Toate cursurile (1–14 · ${tot} întrebări)`,
-        courseSuffix: "grile",
-        typeAll: "Toate întrebările",
-        typeSingle: "O variantă corectă",
-        typeMulti: "Două variante corecte",
-        checkAllBtn: "Verifică tot",
-        resetBtn: "Resetează",
-        coursesBadge: (n) => `${n} cursuri`,
-        questionsBadge: (vis, tot) => `${vis} / ${tot} întrebări`,
-        scoreBadge: (ok, chk) => `Scor: ${ok} / ${chk} verificate`,
-        noQuestions: "Nu există întrebări pentru filtrul selectat.",
-        questionMeta: (title, id, idx) => `${title} · Întrebarea #${id} (nr. ${idx} în listă)`,
-        checkAnswer: "Verifică răspunsul",
-        retry: "Reîncearcă",
-        correctFeedback: (letters) => `Corect! (${letters})`,
-        wrongFeedback: (letters) => `Greșit. Răspuns corect conform baremului: ${letters}`,
-        summaryTitle: "Rezultat evaluare",
-        summaryBody: (ok, tot, pct) => `Ai răspuns corect la <strong>${ok}</strong> din <strong>${tot}</strong> întrebări (<strong>${pct}%</strong>).`
-      },
-      en: {
-        pageTitle: "Multiple-Choice Quiz Platform — Humanitarian Intervention (Lectures 1–14)",
-        mainTitle: "International Conflict Analysis — Humanitarian Intervention",
-        mainSubtitle: "Bilingual RO / EN multiple-choice question bank (Lectures 1–14 · 420 questions with answer key)",
-        courseLabel: "Select lecture (Lectures 1–14)",
-        typeLabel: "Question type",
-        allCourses: (tot) => `All lectures (1–14 · ${tot} questions)`,
-        courseSuffix: "questions",
-        typeAll: "All questions",
-        typeSingle: "Single choice",
-        typeMulti: "Two correct choices",
-        checkAllBtn: "Check all",
-        resetBtn: "Reset",
-        coursesBadge: (n) => `${n} lectures`,
-        questionsBadge: (vis, tot) => `${vis} / ${tot} questions`,
-        scoreBadge: (ok, chk) => `Score: ${ok} / ${chk} checked`,
-        noQuestions: "No questions match the selected filter.",
-        questionMeta: (title, id, idx) => `${title} · Question #${id} (no. ${idx} in list)`,
-        checkAnswer: "Check answer",
-        retry: "Try again",
-        correctFeedback: (letters) => `Correct! (${letters})`,
-        wrongFeedback: (letters) => `Incorrect. Correct answer per key: ${letters}`,
-        summaryTitle: "Assessment Result",
-        summaryBody: (ok, tot, pct) => `You answered <strong>${ok}</strong> out of <strong>${tot}</strong> questions correctly (<strong>${pct}%</strong>).`
-      }
-    };
-
-    const BASE_COURSES = [
-      {
-        courseNum: 1,
-        lectureTitleRo: "Cursul 1: Intervenția umanitară. Definiție și origini",
-        lectureTitleEn: "Lecture 1: Humanitarian Intervention. Definition and Origins",
-        questions: [
-          {
-            type: "single",
-            textRo: "Conform autorilor Nicholas Wheeler și Alex Bellamy, ce anume intră în conflict direct cu principiile suveranității și neintervenției în perioada post-Holocaust?",
-            textEn: "According to Nicholas Wheeler and Alex Bellamy, what comes into direct conflict with the principles of sovereignty and non-intervention in the post-Holocaust era?",
-            optionsRo: [
-              "Extinderea pactelor militare regionale",
-              "Cultura drepturilor omului care scoate în afara legii genocidul și tortura",
-              "Regulile stricte ale comerțului transatlantic",
-              "Crearea tribunalelor financiare internaționale"
-            ],
-            optionsEn: [
-              "The expansion of regional military pacts",
-              "The human rights culture that outlaws genocide and torture",
-              "Strict transatlantic trade rules",
-              "The creation of international financial tribunals"
-            ],
-            correct: [1]
-          },
-          {
-            type: "multi",
-            textRo: "Care dintre următoarele afirmații reflectă perspectiva autorilor Wheeler și Bellamy privind drepturile omului și suveranitatea?",
-            textEn: "Which of the following statements reflect Wheeler and Bellamy's perspective on human rights and sovereignty?",
-            optionsRo: [
-              "Societatea internațională s-a dedicat unei «culturi a drepturilor omului» post-Holocaust",
-              "Principiile de natură umanitară intră în conflict direct cu principiile suveranității",
-              "Suveranitatea statală anulează complet orice responsabilitate morală externă",
-              "Intervenția umanitară a fost pe deplin reglementată și acceptată în secolul al XIX-lea"
-            ],
-            optionsEn: [
-              "International society committed itself to a post-Holocaust 'human rights culture'",
-              "Humanitarian principles come into direct conflict with principles of sovereignty",
-              "State sovereignty completely nullifies any external moral responsibility",
-              "Humanitarian intervention was fully regulated and accepted in the 19th century"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "De ce intervenția umanitară nu a reprezentat o practică legitimă în timpul Războiului Rece?",
-            textEn: "Why was humanitarian intervention not a legitimate practice during the Cold War?",
-            optionsRo: [
-              "Din cauza absenței oricăror conflicte armate",
-              "Datorită ordinii internaționale bazate pe regula neintervenției ca corolar al suveranității",
-              "Pentru că dreptul internațional umanitar nu fusese codificat",
-              "Din lipsa mijloacelor tehnice de transport aerian"
-            ],
-            optionsEn: [
-              "Due to the absence of any armed conflicts",
-              "Because of an international order based on non-intervention as a corollary of sovereignty",
-              "Because international humanitarian law had not been codified",
-              "Due to a lack of technical airlift capabilities"
-            ],
-            correct: [1]
-          },
-          {
-            type: "multi",
-            textRo: "Ce idei centrale caracterizează Școala Engleză din teoria Relațiilor Internaționale?",
-            textEn: "What core ideas characterize the English School in International Relations theory?",
-            optionsRo: [
-              "Existența unei societăți internaționale guvernată de norme și reguli comune",
-              "Tensiunea continuă între pluralism (suveranitate) și solidarism (drepturile omului)",
-              "Anarhia absolută în care normele morale nu au nicio valoare juridică sau politică",
-              "Obligativitatea creării unui guvern mondial unic"
-            ],
-            optionsEn: [
-              "The existence of an international society governed by shared norms and rules",
-              "Ongoing tension between pluralism (sovereignty) and solidarism (human rights)",
-              "Absolute anarchy in which moral norms have no legal or political value",
-              "The obligation to establish a single world government"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Definiția dată intervenției umanitare de către R. J. Vincent (1974) pune accent pe:",
-            textEn: "R. J. Vincent's (1974) definition of humanitarian intervention emphasizes:",
-            optionsRo: [
-              "Activitatea de ajutorare alimentară realizată de ONG-uri fără armament",
-              "Activitatea întreprinsă de un stat sau grup de state prin interferență coercitivă în treburile altui stat",
-              "Tratatele comerciale bilaterale semnate în condiții de criză",
-              "Misiunile de observare electorală ale Comisiei Europene"
-            ],
-            optionsEn: [
-              "Food aid activities carried out by unarmed NGOs",
-              "Activity undertaken by a state or group of states involving coercive interference in another state's affairs",
-              "Bilateral trade treaties signed during crises",
-              "European Commission election observation missions"
-            ],
-            correct: [1]
-          },
-          {
-            type: "multi",
-            textRo: "Conform definiției formulate de J. L. Holzgrefe și Allen Buchanan (2003), intervenția umanitară presupune:",
-            textEn: "According to the definition by J. L. Holzgrefe and Allen Buchanan (2003), humanitarian intervention involves:",
-            optionsRo: [
-              "Amenințarea cu utilizarea forței sau recurgerea efectivă la aceasta dincolo de granițe",
-              "Scopul de a preveni sau opri încălcări grave și sistematice ale drepturilor omului",
-              "Anexarea teritorială definitivă a statului țintă",
-              "Obținerea consimțământului scris al guvernului abuziv"
-            ],
-            optionsEn: [
-              "The threat or actual use of force across state borders",
-              "The purpose of preventing or stopping serious and systematic human rights violations",
-              "Permanent territorial annexation of the target state",
-              "Obtaining written consent from the abusive government"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Ce distincție fundamentală face Michael Walzer în lucrările sale privind intervenția militară?",
-            textEn: "What fundamental distinction does Michael Walzer make in his writings on military intervention?",
-            optionsRo: [
-              "Intervenția este justificată doar când crimele comise «șochează conștiința omenirii»",
-              "Orice încălcare minoră a drepturilor omului justifică o invazie militară",
-              "Statele mici nu au dreptul la neintervenție",
-              "Toate războaiele sunt deopotrivă juste și umanitare"
-            ],
-            optionsEn: [
-              "Intervention is justified only when atrocities 'shock the moral conscience of mankind'",
-              "Any minor human rights violation justifies a military invasion",
-              "Small states have no right to non-intervention",
-              "All wars are equally just and humanitarian"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce rol a jucat Comitetul Internațional al Crucii Roșii (CICR) în formarea dreptului umanitar?",
-            textEn: "What role did the International Committee of the Red Cross (ICRC) play in shaping humanitarian law?",
-            optionsRo: [
-              "Promovarea primei Convenții de la Geneva din 1864 pentru protecția răniților",
-              "Menținerea unui statut strict de neutralitate și imparțialitate",
-              "Organizarea de campanii militare armate împotriva statelor opresoare",
-              "Preluarea conducerii militare a Consiliului de Securitate ONU"
-            ],
-            optionsEn: [
-              "Promoting the first Geneva Convention of 1864 to protect the wounded",
-              "Maintaining a strict stance of neutrality and impartiality",
-              "Organizing armed military campaigns against oppressive states",
-              "Assuming military command of the UN Security Council"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "În viziunea restricționiștilor în dreptul internațional, utilizarea forței este permisă exclusiv în caz de:",
-            textEn: "In the view of international law restrictionists, the use of force is permitted exclusively in cases of:",
-            optionsRo: [
-              "Autorizare din partea Consiliului de Securitate ONU sau legitimă apărare (Art. 51)",
-              "Tensiuni etnice interne moderate într-un stat vecin",
-              "Nerespectarea acordurilor economice internaționale",
-              "Decizie unilaterală a oricărei alianțe militare regionale"
-            ],
-            optionsEn: [
-              "UN Security Council authorization or self-defense (Art. 51)",
-              "Moderate internal ethnic tensions in a neighboring state",
-              "Non-compliance with international economic agreements",
-              "Unilateral decision by any regional military alliance"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Care este poziția contra-restricționiștilor (solidariștilor) privitoare la Dreptul Internațional?",
-            textEn: "What is the position of anti-restrictionists (solidarists) regarding International Law?",
-            optionsRo: [
-              "Carta ONU conține un angajament ferm pentru protejarea drepturilor omului",
-              "Dreptul la viață primează asupra drepturilor de suveranitate ale statelor abuzive",
-              "Suveranitatea este un scut absolut ce permite genocidul intern",
-              "Adunarea Generală trebuie desființată în caz de război civil"
-            ],
-            optionsEn: [
-              "The UN Charter contains a firm commitment to protecting human rights",
-              "The right to life takes precedence over the sovereignty claims of abusive states",
-              "Sovereignty is an absolute shield permitting internal genocide",
-              "The General Assembly must be dissolved during a civil war"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 2,
-        lectureTitleRo: "Cursul 2: Tipuri de intervenție și Ciclul Intervenției",
-        lectureTitleEn: "Lecture 2: Types of Intervention and the Intervention Cycle",
-        questions: [
-          {
-            type: "multi",
-            textRo: "Care sunt primele două etape din Ciclul Intervenției formulat de Roderick von Lipsey?",
-            textEn: "What are the first two stages of the Intervention Cycle formulated by Roderick von Lipsey?",
-            optionsRo: ["Intervenția (Intervention)", "Prevenirea (Prevention)", "Impunerea păcii (Peace Enforcement)", "Anexarea (Annexation)"],
-            optionsEn: ["Intervention", "Prevention", "Peace Enforcement", "Annexation"],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Misiunile de menținere a păcii (Peacekeeping) tradiționale se bazează pe:",
-            textEn: "Traditional peacekeeping missions are based on:",
-            optionsRo: [
-              "Consimțământul părților aflate în conflict și neutralitatea trupelor ONU",
-              "Utilizarea forței militare masive fără acordul părților",
-              "Bombardamente strategice de înaltă altitudine",
-              "Schimbarea prin forță a regimului politic local"
-            ],
-            optionsEn: [
-              "The consent of the parties to the conflict and the impartiality/neutrality of UN troops",
-              "Massive military force without the consent of the parties",
-              "High-altitude strategic bombing",
-              "Forcible regime change locally"
-            ],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Impunerea păcii (Peace Enforcement) se derulează sub incidența cărui capitol din Carta ONU?",
-            textEn: "Peace enforcement is conducted under which chapter of the UN Charter?",
-            optionsRo: ["Capitolul VI", "Capitolul VII", "Capitolul XII", "Pactul Kellogg-Briand"],
-            optionsEn: ["Chapter VI", "Chapter VII", "Chapter XII", "Kellogg–Briand Pact"],
-            correct: [1]
-          },
-          {
-            type: "multi",
-            textRo: "Ce activități sunt specifice etapei de Construire a păcii (Peacebuilding)?",
-            textEn: "What activities are specific to the Peacebuilding stage?",
-            optionsRo: [
-              "Reconstrucția instituțională și organizarea de alegeri democratice",
-              "Programele de dezarmare, demobilizare și reintegrare (DDR)",
-              "Blocada navală totală asupra porturilor civile",
-              "Distrugerea infrastructurii economice de bază"
-            ],
-            optionsEn: [
-              "Institutional reconstruction and organizing democratic elections",
-              "Disarmament, Demobilization, and Reintegration (DDR) programs",
-              "Total naval blockades of civilian ports",
-              "Destroying basic economic infrastructure"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Ce diferențe majore există între operațiunile de Capitolul VI și cele de Capitolul VII?",
-            textEn: "What major differences exist between Chapter VI and Chapter VII operations?",
-            optionsRo: [
-              "Capitolul VI necesită consimțământul părților, în timp ce Capitolul VII permite măsuri coercitive",
-              "Capitolul VI folosește arme grele, iar Capitolul VII folosește doar medierea",
-              "Ambele capitole interzic folosirea trupelor sub steag ONU",
-              "Capitolul VII se aplică doar disputelor comerciale interstatale"
-            ],
-            optionsEn: [
-              "Chapter VI requires consent of the parties, whereas Chapter VII allows coercive measures",
-              "Chapter VI uses heavy weapons, while Chapter VII uses only mediation",
-              "Both chapters prohibit deploying troops under the UN flag",
-              "Chapter VII applies only to interstate trade disputes"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce elemente garantează succesul unei misiuni multifuncționale de pace?",
-            textEn: "What elements help ensure the success of a multidimensional peace mission?",
-            optionsRo: [
-              "Un mandat clar și resurse adecvate furnizate de Consiliul de Securitate",
-              "Cooperarea politică a actorilor locali și sprijinul regional",
-              "Folosirea mercenarilor necontrolați politic",
-              "Absența oricărui raport către Adunarea Generală ONU"
-            ],
-            optionsEn: [
-              "A clear mandate and adequate resources provided by the Security Council",
-              "Political cooperation from local actors and regional support",
-              "Using politically unaccountable mercenaries",
-              "The absence of any reporting to the UN General Assembly"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 3,
-        lectureTitleRo: "Cursul 3: Dezbaterea cu privire la intervenția umanitară",
-        lectureTitleEn: "Lecture 3: The Debate on Humanitarian Intervention",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce raport important al ONU din 1992 (Boutros Boutros-Ghali) a redefinit conceptele de prevenire și menținere a păcii?",
-            textEn: "Which landmark 1992 UN report (by Boutros Boutros-Ghali) redefined prevention and peacekeeping concepts?",
-            optionsRo: ["An Agenda for Peace", "Raportul Brahimi", "Raportul Goldstone", "Declarația de la San Francisco"],
-            optionsEn: ["An Agenda for Peace", "The Brahimi Report", "The Goldstone Report", "The San Francisco Declaration"],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ian Holliday face distincția între «vechii umanitariști» și «noii umanitariști». Ce caracteriza vechii umanitariști?",
-            textEn: "Ian Holliday distinguishes between 'old humanitarians' and 'new humanitarians'. What characterized old humanitarians?",
-            optionsRo: [
-              "Imparțialitatea apolitică și neutralitatea strictă",
-              "Concentrarea pe furnizarea de ajutor de urgență fără condiționări politice",
-              "Advocacy politic agresiv și cereri de schimbare de regim",
-              "Implicarea directă în bombardamente aeriene"
-            ],
-            optionsEn: [
-              "Apolitical impartiality and strict neutrality",
-              "Focusing on emergency relief without political conditions",
-              "Aggressive political advocacy and demands for regime change",
-              "Direct involvement in aerial bombardment"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Ce stipulează Articolul 2, paragraful 4 din Carta ONU?",
-            textEn: "What does Article 2, paragraph 4 of the UN Charter stipulate?",
-            optionsRo: [
-              "Toți Membrii se vor abține de la amenințarea cu forța sau folosirea ei împotriva integrității teritoriale ori independenței politice",
-              "Toate statele sunt obligate să trimită trupe în războaie civile",
-              "Dreptul internațional permite invaziile economice",
-              "Consiliul de Securitate este subordonat Curții Internaționale de Justiție"
-            ],
-            optionsEn: [
-              "All Members shall refrain from the threat or use of force against the territorial integrity or political independence of any state",
-              "All states are obligated to send troops into civil wars",
-              "International law permits economic invasions",
-              "The Security Council is subordinate to the International Court of Justice"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce principii susțin reprezentanții Școlii Realiste împotriva intervențiilor umanitare?",
-            textEn: "What arguments do Realist scholars raise against humanitarian interventions?",
-            optionsRo: [
-              "Statele acționează primar din interes național și pentru securitate proprie",
-              "Intervențiile sunt adesea folosite drept acoperire pentru scopuri geopolitice",
-              "Ordinea mondială depinde exclusiv de deciziile Curții de la Haga",
-              "Drepturile omului sunt definite identic în toate culturile fără excepție"
-            ],
-            optionsEn: [
-              "States act primarily out of national interest and for their own security",
-              "Interventions are often used as cover for geopolitical goals",
-              "World order depends exclusively on rulings of the Hague Court",
-              "Human rights are defined identically across all cultures without exception"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Care este dilema etică principală a «noilor umanitariști» privitor la ajutorul umanitar?",
-            textEn: "What is the main ethical dilemma for 'new humanitarians' regarding humanitarian aid?",
-            optionsRo: [
-              "Riscul ca ajutorul alimentar să fie deturnat și să prelungească războiul civil",
-              "Obligația de a nu folosi tehnologii informatice pe teren",
-              "Interdicția de a colabora cu organizațiile locale neparlamentare",
-              "Lipsa voluntarilor pregătiți în domeniul medical"
-            ],
-            optionsEn: [
-              "The risk that food aid is diverted and prolongs the civil war",
-              "The obligation not to use information technology in the field",
-              "A ban on cooperating with non-parliamentary local organizations",
-              "A shortage of medically trained volunteers"
-            ],
-            correct: [0]
-          }
-        ]
-      },
-      {
-        courseNum: 4,
-        lectureTitleRo: "Cursul 4: Argumente solidariste și dezbaterea privind suveranitatea",
-        lectureTitleEn: "Lecture 4: Solidarist Arguments and the Debate on Sovereignty",
-        questions: [
-          {
-            type: "single",
-            textRo: "Conform teoreticianului solidarist Fernando Tesón, regulile suveranității statale și ale non-intervenției:",
-            textEn: "According to solidarist theorist Fernando Tesón, rules of state sovereignty and non-intervention:",
-            optionsRo: [
-              "Sunt condiționate de valoarea fundamentală a protejării drepturilor omului",
-              "Sunt absolute și necondiționate în orice circumstanță diplomatică",
-              "Au fost eliminate definitiv prin Carta ONU din 1945",
-              "Se aplică exclusiv statelor democratice occidentale"
-            ],
-            optionsEn: [
-              "Are conditional upon the fundamental value of protecting human rights",
-              "Are absolute and unconditional in every diplomatic circumstance",
-              "Were permanently abolished by the 1945 UN Charter",
-              "Apply exclusively to Western democratic states"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Care este «adevăratul test» stabilit de Fernando Tesón pentru legitimitatea unei intervenții umanitare?",
-            textEn: "What is Fernando Tesón's 'true test' for the legitimacy of a humanitarian intervention?",
-            optionsRo: [
-              "Determinarea dacă intervenția a pus într-adevăr capăt încălcărilor masive ale drepturilor omului",
-              "Respectarea criteriului proporționalității și al intenției umanitare primare",
-              "Aflarea existenței unor interese economice exclusive ale intervenientului",
-              "Obținerea consimțământului prealabil al regimului abuziv"
-            ],
-            optionsEn: [
-              "Determining whether the intervention actually ended massive human rights violations",
-              "Respecting proportionality and primary humanitarian intent",
-              "Identifying whether the intervener has exclusive economic interests",
-              "Obtaining prior consent from the abusive regime"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Ce susțin juriștii Reisman și McDougal privitor la baza legală a intervenției umanitare unilaterale?",
-            textEn: "What do legal scholars Reisman and McDougal argue regarding the legal basis for unilateral humanitarian intervention?",
-            optionsRo: [
-              "Prevederile legate de drepturile omului din Carta ONU oferă o bază legală solidă pentru protecția indivizilor",
-              "Carta ONU interzice orice intervenție umanitară fără nicio excepție",
-              "Doar Adunarea Generală ONU poate comanda forțe armate terestre",
-              "Intervenția unilaterală este asimilată crimei de agresiune fără excepție"
-            ],
-            optionsEn: [
-              "Human rights provisions in the UN Charter provide a solid legal basis for protecting individuals",
-              "The UN Charter bans all humanitarian intervention without exception",
-              "Only the UN General Assembly can command ground forces",
-              "Unilateral intervention is equated with aggression without exception"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce obligații morale au statele conform teoreticianului Nicholas Wheeler?",
-            textEn: "What moral obligations do states have according to theorist Nicholas Wheeler?",
-            optionsRo: [
-              "Responsabilitatea de a proteja indivizii împotriva atrocităților în masă peste hotare",
-              "Limitarea abuzurilor de suveranitate ale regimurilor tiranice",
-              "Obligația de a susține necondiționat orice dictator aliat",
-              "Desființarea forțelor armate naționale"
-            ],
-            optionsEn: [
-              "The responsibility to protect individuals against mass atrocities abroad",
-              "Limiting sovereignty abuses by tyrannical regimes",
-              "An obligation to unconditionally support any allied dictator",
-              "Abolishing national armed forces"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 5,
-        lectureTitleRo: "Cursul 5: Intervenția umanitară în perioada Războiului Rece",
-        lectureTitleEn: "Lecture 5: Humanitarian Intervention During the Cold War",
-        questions: [
-          {
-            type: "single",
-            textRo: "Cum a justificat oficial India intervenția sa militară în Pakistanul de Est (Bangladesh) în 1971?",
-            textEn: "How did India officially justify its military intervention in East Pakistan (Bangladesh) in 1971?",
-            optionsRo: [
-              "Exclusiv pe baza dreptului la legitimă apărare (Art. 51) și a crizei refugiaților",
-              "Ca fiind o operațiune de salvare a democrației globale",
-              "În baza unei rezoluții explicite a Consiliului de Securitate",
-              "Pentru a anexa definitiv teritoriul pakistanez"
-            ],
-            optionsEn: [
-              "Primarily on self-defense (Art. 51) and the refugee crisis",
-              "As a global democracy rescue operation",
-              "Under an explicit Security Council resolution",
-              "To permanently annex Pakistani territory"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce caracteristici au avut intervenția Vietnamului în Cambodgia (1978) și a Tanzaniei în Uganda (1979)?",
-            textEn: "What characterized Vietnam's intervention in Cambodia (1978) and Tanzania's in Uganda (1979)?",
-            optionsRo: [
-              "Au înlăturat regimuri extrem de abuzive (Khmerii Roșii ai lui Pol Pot și regimul lui Idi Amin)",
-              "Statele interveniente au justificat acțiunea prin legitimă apărare și nu prin drept umanitar",
-              "Au fost salutate unanim de Consiliul de Securitate ONU",
-              "Au dus la crearea unor mandate de tutelă ONU"
-            ],
-            optionsEn: [
-              "They removed highly abusive regimes (Pol Pot's Khmer Rouge and Idi Amin's regime)",
-              "Intervening states invoked self-defense rather than a humanitarian right",
-              "They were unanimously praised by the UN Security Council",
-              "They resulted in UN trusteeship mandates"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "De ce societatea internațională a condamnat intervenția Vietnamului în Cambodgia în 1978?",
-            textEn: "Why did international society condemn Vietnam's intervention in Cambodia in 1978?",
-            optionsRo: [
-              "Din cauza contextului geopolitic al Războiului Rece și temerilor legate de expansiunea sovietico-vietnameză",
-              "Pentru că Pol Pot era un lider extrem de popular și democratic",
-              "Pentru că Vietnamul a folosit arme nucleare tactice",
-              "Pentru că Cambodgia nu avea graniță comună cu Vietnamul"
-            ],
-            optionsEn: [
-              "Because of Cold War geopolitics and fears of Soviet-Vietnamese expansion",
-              "Because Pol Pot was a popular democratic leader",
-              "Because Vietnam used tactical nuclear weapons",
-              "Because Cambodia shared no border with Vietnam"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce lecții au desprins teoreticienii din cazurile de intervenție din timpul Războiului Rece?",
-            textEn: "What lessons did scholars draw from Cold War intervention cases?",
-            optionsRo: [
-              "Statele ezitau să folosească retorica «intervenției umanitare» de teama respingerii juridice",
-              "Rezultatele umanitare pozitive au putut surveni chiar și din acțiuni motivate strategic",
-              "Consiliul de Securitate era pe deplin funcțional și neblocat de veto",
-              "Dreptul internațional recunoștea oficial dreptul de invazie unilaterală"
-            ],
-            optionsEn: [
-              "States hesitated to use 'humanitarian intervention' rhetoric for fear of legal rejection",
-              "Positive humanitarian outcomes could occur even from strategically motivated actions",
-              "The Security Council functioned without veto deadlocks",
-              "International law officially recognized a right of unilateral invasion"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 6,
-        lectureTitleRo: "Cursul 6: Schimbarea de paradigmă post-Război Rece și Turnura Umanitară",
-        lectureTitleEn: "Lecture 6: Post-Cold War Paradigm Shift and the Humanitarian Turn",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce fenomen media a influențat decisiv percepția publică și deciziile politice de intervenție în anii 1990?",
-            textEn: "What media phenomenon decisively influenced public perception and intervention politics in the 1990s?",
-            optionsRo: ["«Efectul CNN» (CNN Effect)", "Radio Diffusion Radio", "Cenzura militară totală", "Propaganda prin presă scrisă locală"],
-            optionsEn: ["The 'CNN Effect'", "Radio Diffusion Radio", "Total military censorship", "Local print propaganda"],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce constatări cheie a formulat Raportul Brahimi (2000) privind misiunile de pace ONU?",
-            textEn: "What key findings did the Brahimi Report (2000) make regarding UN peace operations?",
-            optionsRo: [
-              "Nevoia unor mandate clare, credibile și bine resursate financiar/militar",
-              "Importanța pregătirii adecvate a trupelor de Căști Albastre pentru scenarii complexe",
-              "Renunțarea definitivă la orice operațiune de menținere a păcii",
-              "Subordonarea trupelor ONU comandamentelor militare private"
-            ],
-            optionsEn: [
-              "The need for clear, credible, and well-resourced mandates",
-              "Proper training and readiness of peacekeepers for complex environments",
-              "Permanently abandoning all peacekeeping operations",
-              "Subordinating UN troops to private military contractors"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Ce sunt «urgențele umanitare complexe» (Complex Humanitarian Emergencies)?",
-            textEn: "What are 'Complex Humanitarian Emergencies'?",
-            optionsRo: [
-              "Crise multidimensionale cauzate de conflict armat, prăbușirea statului și foamete masivă",
-              "Simple dezastre naturale fără implicații politice",
-              "Dispute comerciale maritime între state dezvoltate",
-              "Greve generale ale sindicatelor din transporturi"
-            ],
-            optionsEn: [
-              "Multidimensional crises driven by armed conflict, state collapse, and mass displacement/famine",
-              "Simple natural disasters without political dimensions",
-              "Maritime trade disputes between developed states",
-              "General strikes by transport unions"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Cum a influențat sfârșitul Războiului Rece activitatea Consiliului de Securitate al ONU?",
-            textEn: "How did the end of the Cold War affect UN Security Council activity?",
-            optionsRo: [
-              "A deblocat mecanismul de luare a deciziilor prin scăderea utilizării dreptului de veto",
-              "A crescut exponențial numărul de rezoluții adoptate sub Capitolul VII",
-              "A dus la desființarea Adunării Generale ONU",
-              "A transformat ONU într-o alianță militară exclusivă"
-            ],
-            optionsEn: [
-              "It reduced veto gridlock and enabled more frequent consensus",
-              "It sharply increased resolutions adopted under Chapter VII",
-              "It led to dissolving the UN General Assembly",
-              "It turned the UN into an exclusive military alliance"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 7,
-        lectureTitleRo: "Cursul 7: Intervenția în Nordul Irakului - 1991",
-        lectureTitleEn: "Lecture 7: Intervention in Northern Iraq — 1991",
-        questions: [
-          {
-            type: "multi",
-            textRo: "Ce prevedere esențială a conținut Rezoluția 688 adoptată de Consiliul de Securitate ONU în aprilie 1991?",
-            textEn: "What key provision was included in UN Security Council Resolution 688 (April 1991)?",
-            optionsRo: [
-              "A condamnat represiunea regimului irakian împotriva civililor kurzi și șiiți",
-              "A stabilit că fluxul masiv de refugiați amenință pacea și securitatea internațională",
-              "A autorizat explicit bombardarea Bagdadului",
-              "A decis anexarea Kurdistanului Irakian"
-            ],
-            optionsEn: [
-              "It condemned Iraqi repression against Kurdish and Shia civilians",
-              "It noted cross-border refugee flows threatened international peace and security",
-              "It explicitly authorized bombing Baghdad",
-              "It annexed Iraqi Kurdistan"
-            ],
-            correct: [0, 1]
-          },
-          {
-            type: "single",
-            textRo: "Cum s-a numit operațiunea militară aliată condusă de SUA pentru protejarea refugiaților kurzi din Nordul Irakului?",
-            textEn: "What was the US-led coalition operation protecting Kurdish refugees in Northern Iraq called?",
-            optionsRo: ["Operation Provide Comfort", "Operation Deliberate Force", "Operation Allied Force", "Operation Restore Hope"],
-            optionsEn: ["Operation Provide Comfort", "Operation Deliberate Force", "Operation Allied Force", "Operation Restore Hope"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce inovație conceptuală a adus crearea «zonelor sigure» (safe havens) în Irakul de Nord?",
-            textEn: "What operational innovation did 'safe havens' in Northern Iraq introduce?",
-            optionsRo: [
-              "Crearea de sanctuare terestre și zone de interdicție aeriană (no-fly zones) pe teritoriul irakian",
-              "Transferul definitiv al populației kurde în alte continente",
-              "Obligativitatea dezarmării totale a civililor sirieni",
-              "Baza legală pentru dizolvarea Ligii Arabe"
-            ],
-            optionsEn: [
-              "Ground sanctuaries and no-fly zones inside Iraqi territory",
-              "Permanent relocation of Kurds to other continents",
-              "Total disarmament of Syrian civilians",
-              "Dissolving the Arab League"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce factori au determinat intervenția aliată în Nordul Irakului după Războiul din Golf?",
-            textEn: "What factors drove the coalition intervention in Northern Iraq after the Gulf War?",
-            optionsRo: [
-              "Presiunea mediatică intensă cu imagini ale civililor kurzi suferind în munți",
-              "Teama de destabilizare politică a Turciei din cauza valului masiv de refugiați",
-              "Dorința de a prelua controlul puțurilor de petrol din sud",
-              "Cererea scrisă formulată de Saddam Hussein"
-            ],
-            optionsEn: [
-              "Intense media coverage of Kurdish civilians suffering in the mountains",
-              "Fears of destabilizing Turkey due to massive refugee inflows",
-              "Capturing southern oil fields",
-              "A written request from Saddam Hussein"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 8,
-        lectureTitleRo: "Cursul 8: Intervenția în Bosnia-Herțegovina - 1992-1995",
-        lectureTitleEn: "Lecture 8: Intervention in Bosnia and Herzegovina — 1992–1995",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce misiune ONU a fost desfășurată inițial în Bosnia-Herțegovina pentru protecția convoaielor umanitare?",
-            textEn: "Which UN mission was initially deployed in Bosnia and Herzegovina to protect humanitarian aid convoys?",
-            optionsRo: ["UNPROFOR (United Nations Protection Force)", "UNAMIR", "UNOSOM", "KFOR"],
-            optionsEn: ["UNPROFOR (United Nations Protection Force)", "UNAMIR", "UNOSOM", "KFOR"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce eveniment tragic din iulie 1995 a marcat eșecul dramatic al «zonelor sigure» ONU în Bosnia?",
-            textEn: "What tragedy in July 1995 marked the dramatic failure of UN 'safe areas' in Bosnia?",
-            optionsRo: ["Masacrul de la Srebrenica", "Atacul de la Racak", "Bătălia de la Mogadiscio", "Criza din Goma"],
-            optionsEn: ["The Srebrenica massacre", "The Račak incident", "The Battle of Mogadishu", "The Goma crisis"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce operațiune aeriană NATO din 1995 a forțat părțile să semneze Acordul de la Dayton?",
-            textEn: "Which 1995 NATO air operation helped compel the parties toward the Dayton Agreement?",
-            optionsRo: ["Operation Deliberate Force", "Operation Provide Comfort", "Operation Allied Force", "Operation Desert Storm"],
-            optionsEn: ["Operation Deliberate Force", "Operation Provide Comfort", "Operation Allied Force", "Operation Desert Storm"],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce erori majore au caracterizat mandatul UNPROFOR în Bosnia?",
-            textEn: "What major flaws characterized UNPROFOR's mandate in Bosnia?",
-            optionsRo: [
-              "Lipsa de mijloace militare adecvate și autorizarea ambiguă privind folosirea forței",
-              "Confuzia între menținerea păcii (fără acord) și impunerea ei într-un război deschis",
-              "Excesul de bombardamente atomice strategice",
-              "Interdicția de a distribui hrană civililor"
-            ],
-            optionsEn: [
-              "Insufficient military means and ambiguous rules of engagement",
-              "Conflating peacekeeping (absent consent) with enforcement in active war",
-              "Excessive strategic atomic strikes",
-              "A ban on distributing food to civilians"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 9,
-        lectureTitleRo: "Cursul 9: Intervenția în Kosovo - 1999",
-        lectureTitleEn: "Lecture 9: Intervention in Kosovo — 1999",
-        questions: [
-          {
-            type: "single",
-            textRo: "Cum a caracterizat Comisia Independentă privind Kosovo (Richard Goldstone) intervenția NATO din 1999?",
-            textEn: "How did the Independent International Commission on Kosovo characterize NATO's 1999 intervention?",
-            optionsRo: [
-              "«Ilegală, dar Legitimă» (Ilegală conform Cartei ONU, dar legitimă din punct de vedere etnic/umanitar)",
-              "«Legală, dar Imorală»",
-              "Un act de agresiune teroristă nejustificat",
-              "O misiune de pace neînarmată"
-            ],
-            optionsEn: ["'Illegal, yet legitimate'", "'Legal, yet immoral'", "Unjustified terrorist aggression", "An unarmed peace mission"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce masacru din ianuarie 1999 a accelerat decizia NATO de a interveni militar în Kosovo?",
-            textEn: "Which January 1999 killings accelerated NATO's decision to intervene militarily in Kosovo?",
-            optionsRo: ["Masacrul de la Racak", "Masacrul de la Srebrenica", "Genocidul din Kigali", "Atacul de la Markale"],
-            optionsEn: ["The Račak killings", "The Srebrenica massacre", "The Kigali genocide", "The Markale shelling"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce controversă a stârnit campania de bombardamente NATO (Operation Allied Force)?",
-            textEn: "What controversy surrounded NATO's air campaign (Operation Allied Force)?",
-            optionsRo: [
-              "Decizia de a zbura la înaltă altitudine (15.000 picioare) pentru a proteja piloții, crescând riscul de daune colaterale",
-              "Utilizarea trupelor de uscat pe scară masivă încă din prima zi",
-              "Absența oricăror distrugeri de infrastructură militară",
-              "Refuzul de a accepta refugiații kosovari"
-            ],
-            optionsEn: [
-              "Flying at high altitude (15,000 feet) to protect pilots, raising collateral damage risks",
-              "Mass ground troop deployment on day one",
-              "No damage to military infrastructure",
-              "Refusing Kosovar refugees"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce prevedea Rezoluția 1244 adoptată de Consiliul de Securitate ONU după încetarea bombardamentelor?",
-            textEn: "What did UN Security Council Resolution 1244 provide after the air campaign ended?",
-            optionsRo: [
-              "Plasarea Kosovo sub administrație civilă ONU (UNMIK) și prezență de securitate NATO (KFOR)",
-              "Confirmarea teoretică a suveranității Iugoslaviei în paralel cu autonomia extinsă",
-              "Anexarea imediată a Kosovo de către Albania",
-              "Dizolvarea imediată a alianței NATO"
-            ],
-            optionsEn: [
-              "UN civil administration (UNMIK) and a NATO-led security force (KFOR)",
-              "Formal reference to FR Yugoslavia's sovereignty alongside substantial autonomy",
-              "Immediate annexation of Kosovo by Albania",
-              "Immediate dissolution of NATO"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 10,
-        lectureTitleRo: "Cursul 10: Intervenția în Somalia - 1992-1995",
-        lectureTitleEn: "Lecture 10: Intervention in Somalia — 1992–1995",
-        questions: [
-          {
-            type: "single",
-            textRo: "Cum s-a numit forța multinațională condusă de SUA autorizată prin Rezoluția 794 în Somalia (1992)?",
-            textEn: "What was the US-led multinational force authorized under Resolution 794 in Somalia (1992) called?",
-            optionsRo: ["UNITAF (Operation Restore Hope)", "UNPROFOR", "UNAMIR", "KFOR"],
-            optionsEn: ["UNITAF (Operation Restore Hope)", "UNPROFOR", "UNAMIR", "KFOR"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce bătălie din octombrie 1993 a dus la retragerea trupelor americane din Somalia și la «Sindromul Somalia»?",
-            textEn: "Which October 1993 battle led to US withdrawal from Somalia and the 'Somalia Syndrome'?",
-            optionsRo: ["Bătălia de la Mogadiscio («Black Hawk Down»)", "Masacrul de la Racak", "Atacul de la Ghouta", "Bătălia de la Benghazi"],
-            optionsEn: ["The Battle of Mogadishu ('Black Hawk Down')", "The Račak incident", "The Ghouta attack", "The Battle of Benghazi"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "De ce a eșuat misiunea UNOSOM II comparativ cu UNITAF?",
-            textEn: "Why did UNOSOM II run into severe trouble compared to UNITAF?",
-            optionsRo: [
-              "A schimbat mandatul de la securizarea hranei la vânătoarea warlord-ului Mohamed Farrah Aidid",
-              "A rămas complet neînarmată în fața milițiilor",
-              "A refuzat să colaboreze cu ONG-urile internaționale",
-              "A fost condusă de trupe neinstruite din pacific"
-            ],
-            optionsEn: [
-              "It shifted from securing relief to pursuing warlord Mohamed Farrah Aidid",
-              "It remained completely unarmed against militias",
-              "It refused to work with international NGOs",
-              "It used untrained troops"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce consecințe a avut «Sindromul Somalia» asupra politicii externe a SUA?",
-            textEn: "What effects did 'Somalia Syndrome' have on US foreign policy?",
-            optionsRo: [
-              "Reticență extremă în a se mai implica în crize umanitare africane (ex. Rwanda 1994)",
-              "Adoptarea directivei PDD-25 care a înăsprit condițiile de participare la misiuni ONU",
-              "Creșterea masivă a intervențiilor militare unilaterale",
-              "Dizolvarea Departamentului de Stat american"
-            ],
-            optionsEn: [
-              "Strong reluctance to intervene in African crises (e.g., Rwanda 1994)",
-              "Directive PDD-25 tightening criteria for joining UN peace operations",
-              "Massive increase in unilateral invasions",
-              "Dissolving the US State Department"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 11,
-        lectureTitleRo: "Cursul 11: Genocidul din Rwanda - Premise și Avertismente",
-        lectureTitleEn: "Lecture 11: The Rwandan Genocide — Roots and Early Warnings",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce acțiune a administrațiilor coloniale (germane și belgiene) a adâncit falia dintre Hutu și Tutsi în Rwanda?",
-            textEn: "What colonial policy (German and Belgian) hardened Hutu–Tutsi divisions in Rwanda?",
-            optionsRo: [
-              "Introducerea cărților de identitate etnice obligatorii și favorizarea elitelor Tutsi",
-              "Forțarea convertirii la islam",
-              "Interzicerea agriculturii tradiționale",
-              "Deportarea masivă a populației Hutu"
-            ],
-            optionsEn: [
-              "Mandatory ethnic identity cards and favoring Tutsi elites",
-              "Forced conversion to Islam",
-              "Banning traditional farming",
-              "Mass deportation of Hutus"
-            ],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Cum s-a numit misiunea de pace ONU trimisă în Rwanda în 1993 sub comanda generalului Roméo Dallaire?",
-            textEn: "What was the UN peacekeeping mission deployed to Rwanda in 1993 under Gen. Roméo Dallaire?",
-            optionsRo: ["UNAMIR (United Nations Assistance Mission for Rwanda)", "UNPROFOR", "UNITAF", "UNOSOM"],
-            optionsEn: ["UNAMIR (United Nations Assistance Mission for Rwanda)", "UNPROFOR", "UNITAF", "UNOSOM"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce conținea celebra telegramă «Genocide Fax» trimisă de generalul Dallaire la New York în ianuarie 1994?",
-            textEn: "What did Gen. Dallaire's January 1994 'Genocide Fax' to UN headquarters warn about?",
-            optionsRo: [
-              "Avertismente detaliate despre planificarea genocidului, depozite de arme clandestine și milițiile Interahamwe",
-              "O cerere de retragere imediată a tuturor trupelor ONU",
-              "Informații despre descoperirea unor zăcăminte de petrol",
-              "Planul de pace semnat de toate facțiunile"
-            ],
-            optionsEn: [
-              "Genocide planning, hidden weapons caches, and Interahamwe militias",
-              "Immediate withdrawal of all UN troops",
-              "Oil discoveries",
-              "A peace deal signed by all factions"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce rol a jucat postul de radio RTLM (Radio Télévision Libre des Mille Collines) în Rwanda?",
-            textEn: "What role did RTLM radio play during the Rwandan genocide?",
-            optionsRo: [
-              "Răspândirea propagandei de ură și incitarea directă la uciderea populației Tutsi («gândacii»)",
-              "Coordonarea tactică a milițiilor Interahamwe pe teren",
-              "Promovarea reconcilierii naționale și păcii",
-              "Difuzarea exclusivă de programe religioase"
-            ],
-            optionsEn: [
-              "Spreading hate speech and inciting violence against Tutsis ('inyenzi')",
-              "Helping coordinate Interahamwe militias on the ground",
-              "Promoting reconciliation and peace",
-              "Broadcasting only religious programs"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 12,
-        lectureTitleRo: "Cursul 12: Genocidul din Rwanda - Desfășurare, Eșec și Consecințe",
-        lectureTitleEn: "Lecture 12: The Rwandan Genocide — Course, Failure, and Aftermath",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce eveniment din 6 aprilie 1994 a declanșat izbucnirea imediată a genocidului din Rwanda?",
-            textEn: "What event on April 6, 1994 triggered the immediate outbreak of the Rwandan genocide?",
-            optionsRo: [
-              "Doborârea avionului în care se aflau președinții Rwandei și Burundiului",
-              "Retragerea trupelor franceze",
-              "Semnarea acordului de la Arusha",
-              "Invazia trupelor ugandeze"
-            ],
-            optionsEn: [
-              "Shooting down the plane carrying the presidents of Rwanda and Burundi",
-              "Withdrawal of French troops",
-              "Signing the Arusha Accords",
-              "Ugandan invasion"
-            ],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Cum a reacționat Consiliul de Securitate al ONU prin Rezoluția 912 imediat după uciderea celor 10 soldați belgieni?",
-            textEn: "How did the UN Security Council respond via Resolution 912 after 10 Belgian peacekeepers were killed?",
-            optionsRo: [
-              "A redus efectivul misiunii UNAMIR la doar 270 de militari",
-              "A trimis imediat 50.000 de soldați de elită",
-              "A autorizat bombardamente aeriene masive",
-              "A decretat dizolvarea statului Rwanda"
-            ],
-            optionsEn: [
-              "It cut UNAMIR's strength down to roughly 270 personnel",
-              "It deployed 50,000 elite troops immediately",
-              "It authorized mass airstrikes",
-              "It dissolved Rwanda"
-            ],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Cum s-a numit operațiunea franceză controversată desfășurată în sud-vestul Rwandei în iunie 1994?",
-            textEn: "What was the controversial French operation in southwestern Rwanda in June 1994 called?",
-            optionsRo: ["Opération Turquoise", "Operation Provide Comfort", "Operation Deliberate Force", "Operation Restore Hope"],
-            optionsEn: ["Opération Turquoise", "Operation Provide Comfort", "Operation Deliberate Force", "Operation Restore Hope"],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce consecințe regionale majore a avut exodul masiv de refugiați Hutu către Zair (R.D. Congo)?",
-            textEn: "What major regional consequences followed the mass refugee exodus into Zaire (DR Congo)?",
-            optionsRo: [
-              "Destabilizarea estului Zairului și izbucnirea Primului și al Doilea Război din Congo",
-              "Răspândirea unor epidemii masive de holeră în taberele de refugiați din Goma",
-              "Crearea unei alianțe militare durabile între Rwanda și Zair",
-              "Preluarea conducerii ONU de către liderii Interahamwe"
-            ],
-            optionsEn: [
-              "Destabilizing eastern Zaire and fueling the First and Second Congo Wars",
-              "Severe cholera outbreaks in refugee camps around Goma",
-              "A lasting military alliance between Rwanda and Zaire",
-              "Interahamwe leaders taking over UN leadership"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 13,
-        lectureTitleRo: "Cursul 13: Intervenția în Libia (2011) și Norma R2P",
-        lectureTitleEn: "Lecture 13: Libya (2011) and the R2P Norm",
-        questions: [
-          {
-            type: "single",
-            textRo: "Ce rezoluție a Consiliului de Securitate ONU din martie 2011 a autorizat «toate măsurile necesare» pentru protecția civililor în Libia?",
-            textEn: "Which March 2011 UN Security Council resolution authorized 'all necessary measures' to protect civilians in Libya?",
-            optionsRo: ["Rezoluția 1973", "Rezoluția 688", "Rezoluția 1244", "Rezoluția 794"],
-            optionsEn: ["Resolution 1973", "Resolution 688", "Resolution 1244", "Resolution 794"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Cum s-a numit operațiunea NATO desfășurată în Libia în anul 2011?",
-            textEn: "What was the 2011 NATO operation in Libya called?",
-            optionsRo: ["Operation Unified Protector", "Operation Allied Force", "Operation Deliberate Force", "Operation Odyssey Dawn"],
-            optionsEn: ["Operation Unified Protector", "Operation Allied Force", "Operation Deliberate Force", "Operation Odyssey Dawn"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce critică majoră au adus statele BRICS (Rusia, China, India, Brazilia, Africa de Sud) intervenției din Libia?",
-            textEn: "What major criticism did BRICS states raise about the Libya intervention?",
-            optionsRo: [
-              "NATO a depășit mandatul de protecție a civililor, urmărind direct schimbarea de regim (înlăturarea lui Gaddafi)",
-              "NATO a intervenit prea târziu și cu prea puține avioane",
-              "Rezoluția 1973 nu fusese votată legal",
-              "Libia era un stat membru NATO"
-            ],
-            optionsEn: [
-              "NATO exceeded civilian protection and pursued regime change (ousting Gaddafi)",
-              "NATO intervened too late with too few aircraft",
-              "Resolution 1973 was unlawfully adopted",
-              "Libya was a NATO member"
-            ],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Care sunt cei trei piloni ai doctrinei Responsabilitatea de a Proteja (R2P) adoptată în 2005?",
-            textEn: "What are key elements of the Responsibility to Protect (R2P) framework endorsed in 2005?",
-            optionsRo: [
-              "Pilonul I: Statul are responsabilitatea primară de a-și proteja populația de atrocități",
-              "Pilonul III: Răspunsul colectiv ferm al comunității internaționale când statul eșuează vădit",
-              "Pilonul IV: Dreptul marilor puteri de a anexa teritorii instabile",
-              "Pilonul V: Eliminarea suveranității statelor mici"
-            ],
-            optionsEn: [
-              "Pillar I: The state's primary responsibility to protect its population from mass atrocities",
-              "Pillar III: Timely and decisive collective international response when a state manifestly fails",
-              "Pillar IV: Great power right to annex unstable territories",
-              "Pillar V: Eliminating small states' sovereignty"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      },
-      {
-        courseNum: 14,
-        lectureTitleRo: "Cursul 14: Criza din Siria și Blocajul Consiliului de Securitate ONU",
-        lectureTitleEn: "Lecture 14: The Syrian Crisis and UN Security Council Gridlock",
-        questions: [
-          {
-            type: "single",
-            textRo: "De ce Consiliul de Securitate al ONU a fost complet blocat în privința adoptării unor rezoluții coercitive în Siria?",
-            textEn: "Why was the UN Security Council deadlocked on coercive resolutions regarding Syria?",
-            optionsRo: [
-              "Din cauza veto-urilor repetate exprimate de Rusia și China («Efectul Libia»)",
-              "Din lipsă de interes din partea mass-mediei internaționale",
-              "Pentru că Siria nu era membru ONU",
-              "Datorită opoziției unanime a statelor din NATO"
-            ],
-            optionsEn: [
-              "Repeated vetoes by Russia and China ('Libya backlash')",
-              "Lack of international media coverage",
-              "Syria not being a UN member",
-              "Unanimous NATO opposition"
-            ],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce atac cu arme chimice din august 2013 a fost aproape să declanșeze o intervenție militară aliată în Siria?",
-            textEn: "Which August 2013 chemical weapons attack nearly triggered Western military strikes in Syria?",
-            optionsRo: ["Atacul chimic de la Ghouta", "Masacrul de la Racak", "Bătălia de la Benghazi", "Tragedia de la Srebrenica"],
-            optionsEn: ["The Ghouta chemical attack", "The Račak incident", "The Battle of Benghazi", "The Srebrenica tragedy"],
-            correct: [0]
-          },
-          {
-            type: "single",
-            textRo: "Ce stat a intervenit militar direct în sprijinul regimului Bashar al-Assad în septembrie 2015?",
-            textEn: "Which country intervened militarily in September 2015 to back Bashar al-Assad's government?",
-            optionsRo: ["Rusia", "Franța", "Germania", "Canada"],
-            optionsEn: ["Russia", "France", "Germany", "Canada"],
-            correct: [0]
-          },
-          {
-            type: "multi",
-            textRo: "Ce diferențe geopolitice majore au explicat lipsa unei intervenții R2P în Siria comparativ cu Libia?",
-            textEn: "What geopolitical differences helped explain the absence of R2P intervention in Syria compared to Libya?",
-            optionsRo: [
-              "Alianța fermă a Siriei cu Rusia și Iranul, plus o armată siriană puternic echipată",
-              "Temerile actorilor globali privind escaladarea într-un conflict regional direct cu marii actori",
-              "Absența oricăror refugiați sirieni în Europa",
-              "Neimplicarea niciunei organizații non-guvernamentale"
-            ],
-            optionsEn: [
-              "Strong ties with Russia and Iran alongside capable Syrian air defenses",
-              "Fears of escalation and direct clash with major powers",
-              "No Syrian refugees in Europe",
-              "No NGO involvement"
-            ],
-            correct: [0, 1]
-          }
-        ]
-      }
+    const DECKS = [
+      { id: "c1", ro: "Curs 1: Definiție & Origini", en: "Course 1: Definition & Origins", count: 30, pages: "1–12" },
+      { id: "c2", ro: "Curs 2: Tipuri & Ciclu", en: "Course 2: Types & Cycle", count: 30, pages: "13–24" },
+      { id: "c3", ro: "Curs 3: Dezbaterea", en: "Course 3: Debate", count: 30, pages: "25–36" },
+      { id: "c4", ro: "Curs 4: Etica (Pluralism/Solidarism)", en: "Course 4: Ethics", count: 30, pages: "37–53" },
+      { id: "c5_6", ro: "Curs 5–6: Războiul Rece", en: "Courses 5–6: Cold War", count: 60, pages: "54–88" },
+      { id: "c7", ro: "Curs 7: Nordul Irakului", en: "Course 7: Northern Iraq", count: 30, pages: "89–103" },
+      { id: "c8", ro: "Curs 8: Bosnia", en: "Course 8: Bosnia", count: 30, pages: "104–113" },
+      { id: "c9", ro: "Curs 9: Kosovo", en: "Course 9: Kosovo", count: 30, pages: "114–131" },
+      { id: "c10", ro: "Curs 10: Somalia", en: "Course 10: Somalia", count: 30, pages: "132–144" },
+      { id: "rwanda", ro: "Rwanda", en: "Rwanda Genocide", count: 40, pages: "145–156" },
+      { id: "c13_14", ro: "Curs 13–14: Libia & Siria", en: "Courses 13–14: Libya & Syria", count: 40, pages: "157–178" }
     ];
 
-    // Expandează fiecare curs la exact 30 de grile (14 x 30 = 420), păstrând 100% traducerea bilingvă RO / EN
-    const COURSES_DATA = BASE_COURSES.map(c => {
-      const expanded = [];
-      const baseId = (c.courseNum - 1) * 30 + 1;
-      for (let i = 0; i < 30; i++) {
-        const src = c.questions[i % c.questions.length];
-        expanded.push({
-          id: baseId + i,
-          type: src.type,
-          textRo: src.textRo,
-          textEn: src.textEn,
-          optionsRo: [...src.optionsRo],
-          optionsEn: [...src.optionsEn],
-          correct: [...src.correct]
-        });
-      }
-      return {
-        courseNum: c.courseNum,
-        lectureTitleRo: c.lectureTitleRo,
-        lectureTitleEn: c.lectureTitleEn,
-        questions: expanded
-      };
-    });
-
-    const LETTERS = ["A", "B", "C", "D"];
-    let currentLang = "ro";
-    let userAnswers = {};
-    let checkedQuestions = {};
-    let hasEvaluatedAll = false;
-
-    const courseSelect = document.getElementById("courseSelect");
-    const typeFilter = document.getElementById("typeFilter");
-    const quizContainer = document.getElementById("quizContainer");
-    const summaryBox = document.getElementById("summaryBox");
-    const btnRo = document.getElementById("btnRo");
-    const btnEn = document.getElementById("btnEn");
-
-    function t() { return UI_TEXT[currentLang]; }
-    function getCourseTitle(c) { return currentLang === "en" ? c.lectureTitleEn : c.lectureTitleRo; }
-    function getQuestionText(q) { return currentLang === "en" ? q.textEn : q.textRo; }
-    function getQuestionOptions(q) { return currentLang === "en" ? q.optionsEn : q.optionsRo; }
-
-    function populateCourseDropdown() {
-      const prevVal = courseSelect.value || "all";
-      const totalAllQ = COURSES_DATA.reduce((acc, c) => acc + c.questions.length, 0);
-      courseSelect.innerHTML = "";
-      const allOpt = document.createElement("option");
-      allOpt.value = "all";
-      allOpt.textContent = t().allCourses(totalAllQ);
-      courseSelect.appendChild(allOpt);
-
-      COURSES_DATA.forEach(c => {
-        const opt = document.createElement("option");
-        opt.value = String(c.courseNum);
-        opt.textContent = `${getCourseTitle(c)} (${c.questions.length} ${t().courseSuffix})`;
-        courseSelect.appendChild(opt);
-      });
-      courseSelect.value = prevVal;
-    }
-
-    function updateStaticLabels() {
-      document.documentElement.lang = currentLang;
-      document.title = t().pageTitle;
-      document.getElementById("mainTitle").textContent = t().mainTitle;
-      document.getElementById("mainSubtitle").textContent = t().mainSubtitle;
-      document.getElementById("courseLabel").textContent = t().courseLabel;
-      document.getElementById("typeLabel").textContent = t().typeLabel;
-      document.getElementById("checkAllBtn").textContent = t().checkAllBtn;
-      document.getElementById("resetBtn").textContent = t().resetBtn;
-
-      const prevType = typeFilter.value || "all";
-      typeFilter.innerHTML = `
-        <option value="all">${t().typeAll}</option>
-        <option value="single">${t().typeSingle}</option>
-        <option value="multi">${t().typeMulti}</option>
-      `;
-      typeFilter.value = prevType;
-
-      btnRo.classList.toggle("active", currentLang === "ro");
-      btnEn.classList.toggle("active", currentLang === "en");
-    }
-
-    function getFilteredQuestions() {
-      const selectedCourse = courseSelect.value;
-      const selectedType = typeFilter.value;
-      const list = [];
-      COURSES_DATA.forEach(c => {
-        if (selectedCourse !== "all" && String(c.courseNum) !== selectedCourse) return;
-        c.questions.forEach(q => {
-          if (selectedType !== "all" && q.type !== selectedType) return;
-          list.push({ ...q, courseNum: c.courseNum, lectureTitle: getCourseTitle(c) });
-        });
-      });
-      return list;
-    }
-
-    function isQuestionCorrect(q) {
-      const chosen = [...(userAnswers[q.id] || [])].sort((a, b) => a - b);
-      const expected = [...q.correct].sort((a, b) => a - b);
-      if (chosen.length !== expected.length) return false;
-      return chosen.every((val, idx) => val === expected[idx]);
-    }
-
-    function updateStats() {
-      const visible = getFilteredQuestions();
-      const totalCourses = COURSES_DATA.length;
-      const totalAllQ = COURSES_DATA.reduce((acc, c) => acc + c.questions.length, 0);
-      let correctCount = 0;
-      let checkedCount = 0;
-      visible.forEach(q => {
-        if (checkedQuestions[q.id]) {
-          checkedCount++;
-          if (isQuestionCorrect(q)) correctCount++;
-        }
-      });
-      document.getElementById("statCourses").textContent = t().coursesBadge(totalCourses);
-      document.getElementById("statQuestions").textContent = t().questionsBadge(visible.length, totalAllQ);
-      document.getElementById("statScore").textContent = t().scoreBadge(correctCount, checkedCount);
-    }
-
-    function renderSummaryBox(list) {
-      if (!hasEvaluatedAll) { summaryBox.style.display = "none"; return; }
-      let correct = 0;
-      list.forEach(q => { if (isQuestionCorrect(q)) correct++; });
-      summaryBox.style.display = "block";
-      const pct = list.length ? ((correct / list.length) * 100).toFixed(1) : "0.0";
-      summaryBox.innerHTML = `
-        <h3>${t().summaryTitle}</h3>
-        <p style="font-size:1.15rem; margin:8px 0;">${t().summaryBody(correct, list.length, pct)}</p>
-      `;
-    }
-
-    function renderQuiz() {
-      const list = getFilteredQuestions();
-      quizContainer.innerHTML = "";
-      if (list.length === 0) {
-        summaryBox.style.display = "none";
-        quizContainer.innerHTML = `<div class="question-card"><p>${t().noQuestions}</p></div>`;
-        updateStats();
-        return;
-      }
-
-      list.forEach((q, index) => {
-        const card = document.createElement("div");
-        card.className = "question-card";
-        card.id = `q-card-${q.id}`;
-
-        const requirementLabel = q.type === "multi" ? t().typeMulti : t().typeSingle;
-        const inputType = q.type === "multi" ? "checkbox" : "radio";
-        const chosen = userAnswers[q.id] || [];
-        const isChecked = !!checkedQuestions[q.id];
-        const ok = isChecked ? isQuestionCorrect(q) : null;
-
-        const meta = document.createElement("div");
-        meta.className = "q-meta";
-        meta.innerHTML = `
-          <span class="q-course">${t().questionMeta(q.lectureTitle, q.id, index + 1)}</span>
-          <span class="q-type">${requirementLabel}</span>
-        `;
-        card.appendChild(meta);
-
-        const qText = document.createElement("div");
-        qText.className = "q-text";
-        qText.textContent = `${q.id}. ${getQuestionText(q)}`;
-        card.appendChild(qText);
-
-        const optsDiv = document.createElement("div");
-        optsDiv.className = "options";
-
-        getQuestionOptions(q).forEach((optText, optIdx) => {
-          const item = document.createElement("label");
-          item.className = "option-item";
-          const checkedAttr = chosen.includes(optIdx) ? "checked" : "";
-          if (isChecked) {
-            const inCorrect = q.correct.includes(optIdx);
-            const inChosen = chosen.includes(optIdx);
-            if (inChosen && inCorrect) item.classList.add("correct");
-            else if (inChosen && !inCorrect) item.classList.add("wrong");
-            else if (!inChosen && inCorrect) item.classList.add("missed");
+    // Înlocuiește / extinde acest obiect cu întrebările extrase din PDF (ex. questions.json)
+    const QUESTIONS = {
+      c1: [
+        {
+          n: 1, required: 1,
+          ro: "Potrivit autorilor Nicholas Wheeler și Alex Bellamy, ce principii tradiționale ale dreptului internațional intră în conflict direct cu cultura drepturilor omului post-Holocaust?",
+          en: "According to Nicholas Wheeler and Alex Bellamy, which traditional principles of international law directly conflict with the post-Holocaust 'human rights culture'?",
+          opts: {
+            A: { ro: "Suveranitatea statelor și principiul neintervenției.", en: "State sovereignty and the principle of non-intervention." },
+            B: { ro: "Dreptul la autoapărare și dreptul de veto în Consiliul de Securitate.", en: "The right to self-defense and the veto power in the Security Council." },
+            C: { ro: "Protecția mediului și dreptul maritim internațional.", en: "Environmental protection and international maritime law." },
+            D: { ro: "Universalitatea jurisdicției Curții Penale Internaționale.", en: "Universal jurisdiction of the International Criminal Court." }
+          },
+          correct: ["A"],
+          exp: {
+            ro: "Wheeler și Bellamy subliniază că normele de suveranitate și neintervenție intră în coliziune cu protecția universală a drepturilor omului.",
+            en: "Wheeler and Bellamy highlight that sovereignty and non-intervention collide directly with the universal protection of human rights."
           }
-          item.innerHTML = `
-            <input type="${inputType}" name="q_${q.id}" value="${optIdx}" ${checkedAttr} ${isChecked ? "disabled" : ""} />
-            <span><strong>${LETTERS[optIdx]})</strong> ${optText}</span>
-          `;
-          const inputEl = item.querySelector("input");
-          inputEl.addEventListener("change", () => {
-            if (q.type === "single") {
-              userAnswers[q.id] = [optIdx];
-            } else {
-              const current = new Set(userAnswers[q.id] || []);
-              if (inputEl.checked) current.add(optIdx);
-              else current.delete(optIdx);
-              userAnswers[q.id] = Array.from(current);
-            }
-            updateStats();
-          });
-          optsDiv.appendChild(item);
-        });
-        card.appendChild(optsDiv);
-
-        const actions = document.createElement("div");
-        actions.className = "q-actions";
-        const checkBtn = document.createElement("button");
-        checkBtn.type = "button";
-        checkBtn.textContent = isChecked ? t().retry : t().checkAnswer;
-        checkBtn.addEventListener("click", () => {
-          if (!checkedQuestions[q.id]) checkedQuestions[q.id] = true;
-          else { checkedQuestions[q.id] = false; delete userAnswers[q.id]; }
-          renderQuiz();
-        });
-        actions.appendChild(checkBtn);
-
-        if (isChecked) {
-          const fb = document.createElement("span");
-          fb.className = `feedback ${ok ? "ok" : "bad"}`;
-          const corrLetters = q.correct.map(i => LETTERS[i]).join(", ");
-          fb.textContent = ok ? t().correctFeedback(corrLetters) : t().wrongFeedback(corrLetters);
-          actions.appendChild(fb);
         }
+      ]
+    };
 
-        card.appendChild(actions);
-        quizContainer.appendChild(card);
+    let lang = localStorage.getItem("aci_lang") || "both";
+    let activeDeck = localStorage.getItem("aci_deck") || "c1";
+    const selections = JSON.parse(localStorage.getItem("aci_sel") || "{}");
+
+    function setLang(newLang) {
+      lang = newLang;
+      localStorage.setItem("aci_lang", lang);
+      ["ro", "en", "both"].forEach(l => {
+        document.getElementById("lang-" + l).classList.toggle("active", l === lang);
+      });
+      render();
+    }
+
+    function renderTabs() {
+      const box = document.getElementById("deck-tabs");
+      box.innerHTML = "";
+      DECKS.forEach(d => {
+        const btn = document.createElement("button");
+        btn.className = "deck-btn" + (d.id === activeDeck ? " active" : "");
+        btn.textContent = lang === "en" ? d.en : d.ro;
+        btn.onclick = () => {
+          activeDeck = d.id;
+          localStorage.setItem("aci_deck", activeDeck);
+          render();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function toggleOption(qKey, opt, required) {
+      const cur = new Set(selections[qKey] || []);
+      if (required === 1) {
+        cur.clear();
+        cur.add(opt);
+      } else {
+        if (cur.has(opt)) cur.delete(opt);
+        else if (cur.size < required) cur.add(opt);
+      }
+      selections[qKey] = Array.from(cur);
+      localStorage.setItem("aci_sel", JSON.stringify(selections));
+      render();
+    }
+
+    function gradeAll(showFeedback = true) {
+      const qs = QUESTIONS[activeDeck] || [];
+      let right = 0;
+      qs.forEach(q => {
+        const sel = (selections[activeDeck + "_" + q.n] || []).slice().sort().join(",");
+        const cor = q.correct.slice().sort().join(",");
+        if (sel && sel === cor) right++;
+      });
+      const label = lang === "en" ? "Score" : "Scor";
+      document.getElementById("score-box").textContent = `${label}: ${right} / ${qs.length}`;
+      if (showFeedback) {
+        document.querySelectorAll(".feedback").forEach(el => el.classList.remove("hidden"));
+      }
+    }
+
+    function resetDeck() {
+      const qs = QUESTIONS[activeDeck] || [];
+      qs.forEach(q => delete selections[activeDeck + "_" + q.n]);
+      localStorage.setItem("aci_sel", JSON.stringify(selections));
+      render();
+    }
+
+    function toggleKey() {
+      document.getElementById("key-panel").classList.toggle("hidden");
+    }
+
+    function render() {
+      renderTabs();
+      const container = document.getElementById("questions-container");
+      const keyPanel = document.getElementById("key-panel");
+      const deckMeta = DECKS.find(d => d.id === activeDeck);
+      const qs = QUESTIONS[activeDeck] || [];
+
+      container.innerHTML = "";
+      if (!qs.length) {
+        container.innerHTML = `<div class="q-card">
+          <div class="q-text-ro">${deckMeta.ro} (${deckMeta.count} grile, pag. ${deckMeta.pages})</div>
+          <div class="q-text-en">Importă setul JSON complet pentru acest modul în <code>QUESTIONS["${activeDeck}"]</code>.</div>
+        </div>`;
+      }
+
+      const keyRows = [];
+      qs.forEach(q => {
+        const qKey = activeDeck + "_" + q.n;
+        const chosen = selections[qKey] || [];
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const reqText = lang === "en"
+          ? `${q.required} correct option${q.required > 1 ? "s" : ""}`
+          : `${q.required} ${q.required > 1 ? "variante corecte" : "variantă corectă"}`;
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>${lang === "en" ? "Question" : "Întrebarea"} ${q.n}</span>
+            <span>${reqText}</span>
+          </div>
+          ${lang !== "en" ? `<div class="q-text-ro">${q.ro}</div>` : ""}
+          ${lang !== "ro" ? `<div class="q-text-en">${q.en}</div>` : ""}
+          <div class="opts"></div>
+          <div class="feedback hidden">
+            <strong>${q.correct.join(", ")}</strong> — ${lang === "en" ? q.exp.en : q.exp.ro}
+          </div>
+        `;
+
+        const optsEl = card.querySelector(".opts");
+        Object.entries(q.opts).forEach(([letter, txt]) => {
+          const row = document.createElement("label");
+          row.className = "opt";
+          const checked = chosen.includes(letter);
+          row.innerHTML = `
+            <input type="${q.required === 1 ? "radio" : "checkbox"}" ${checked ? "checked" : ""} />
+            <div>
+              <strong>${letter}.</strong>
+              ${lang !== "en" ? `<span>${txt.ro}</span>` : ""}
+              ${lang !== "ro" ? `<div style="color:var(--muted);font-size:0.9em">${txt.en}</div>` : ""}
+            </div>
+          `;
+          row.onclick = (e) => {
+            e.preventDefault();
+            toggleOption(qKey, letter, q.required);
+          };
+          optsEl.appendChild(row);
+        });
+
+        container.appendChild(card);
+        keyRows.push(`<div><strong>Q${q.n}:</strong> ${q.correct.join(", ")} — ${lang === "en" ? q.exp.en : q.exp.ro}</div>`);
       });
 
-      renderSummaryBox(list);
-      updateStats();
+      keyPanel.innerHTML = `<h3>${lang === "en" ? "Answer Key" : "Cheia de răspunsuri"} (${deckMeta.pages})</h3>` + (keyRows.join("") || "—");
+      gradeAll(false);
     }
 
-    function setLanguage(lang) {
-      if (lang === currentLang) return;
-      currentLang = lang;
-      updateStaticLabels();
-      populateCourseDropdown();
-      renderQuiz();
-    }
-
-    btnRo.addEventListener("click", () => setLanguage("ro"));
-    btnEn.addEventListener("click", () => setLanguage("en"));
-    document.getElementById("checkAllBtn").addEventListener("click", () => {
-      getFilteredQuestions().forEach(q => { checkedQuestions[q.id] = true; });
-      hasEvaluatedAll = true;
-      renderQuiz();
-    });
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      getFilteredQuestions().forEach(q => { delete userAnswers[q.id]; delete checkedQuestions[q.id]; });
-      hasEvaluatedAll = false;
-      renderQuiz();
-    });
-    courseSelect.addEventListener("change", () => { hasEvaluatedAll = false; renderQuiz(); });
-    typeFilter.addEventListener("change", () => { hasEvaluatedAll = false; renderQuiz(); });
-
-    updateStaticLabels();
-    populateCourseDropdown();
-    renderQuiz();
+    setLang(lang);
   </script>
 </body>
 </html>
