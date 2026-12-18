@@ -420,8 +420,345 @@ window.coursesData = [
           ],
           en: [
             "Civilizing warfare and caring for the wounded",
-            "Protecting civilians
-{
+            "Protecting civilians in armed conflicts",
+            "Issuing trade sanction mandates",
+            "Appointing heads of state in belligerent countries"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Cursul evidențiază civilizarea războaielor, îngrijirea răniților și protecția civililor.",
+          en: "The lecture highlights civilizing warfare, caring for the wounded, and protecting civilians."
+        }
+      },
+      {
+        q: {
+          ro: "Prin ce document au fost codificate ulterior idealurile fondatorului CICR, Jean Henri Dunant?",
+          en: "Through which document were ICRC founder Jean Henri Dunant's ideals subsequently codified?"
+        },
+        options: {
+          ro: [
+            "Convenția de la Geneva (1864)",
+            "Carta Atlanticului (1941)",
+            "Tratatul de la Maastricht (1992)",
+            "Declarația de la Bandung (1955)"
+          ],
+          en: [
+            "The Geneva Convention (1864)",
+            "The Atlantic Charter (1941)",
+            "The Maastricht Treaty (1992)",
+            "The Bandung Declaration (1955)"
+          ]
+        },
+        correct: [0],
+        explanation: {
+          ro: "Idealurile lui Jean Henri Dunant au fost codificate prin Convenția de la Geneva din 1864.",
+          en: "Jean Henri Dunant's ideals were codified in the 1864 Geneva Convention."
+        }
+      },
+      {
+        q: {
+          ro: "Ce subliniază David Forsythe despre rolul istoric al CICR?",
+          en: "What does David Forsythe emphasize about the ICRC's historical role?"
+        },
+        options: {
+          ro: [
+            "Promovarea dreptului internațional umanitar",
+            "Transferul obligației umanitare fundamentale dinspre actori privați spre autorități publice",
+            "Eliminarea tuturor regulilor de protecție a prizonierilor",
+            "Înlocuirea tratatelor internaționale cu decizii unilaterale"
+          ],
+          en: [
+            "Promoting international humanitarian law",
+            "Transferring the core humanitarian obligation from private actors to public authorities",
+            "Eliminating all rules protecting prisoners",
+            "Replacing international treaties with unilateral decisions"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Forsythe menționează dezvoltarea DIU și transferul obligației umanitare către autoritățile publice.",
+          en: "Forsythe notes advancing IHL and shifting the core humanitarian obligation to public authorities."
+        }
+      },
+      {
+        q: {
+          ro: "Cum definesc Thomas G. Weiss și Don Hubert „umanitarul” ca justificare pentru intervenție?",
+          en: "How do Thomas G. Weiss and Don Hubert define 'humanitarian' as a justification for intervention?"
+        },
+        options: {
+          ro: [
+            "Un prag ridicat al suferinței",
+            "O reducere minoră a subvențiilor agricole",
+            "O dispută protocolară între ambasade",
+            "O criză temporară de lichiditate bancară"
+          ],
+          en: [
+            "A high threshold of suffering",
+            "A minor cut to agricultural subsidies",
+            "A protocol dispute between embassies",
+            "A temporary banking liquidity crisis"
+          ]
+        },
+        correct: [0],
+        explanation: {
+          ro: "Weiss și Hubert asociază „umanitarul” cu un prag ridicat al suferinței (pierderi de vieți la scară largă, genocid etc.).",
+          en: "Weiss and Hubert link 'humanitarian' to a high threshold of suffering (mass loss of life, genocide, etc.)."
+        }
+      },
+      {
+        q: {
+          ro: "Ce situații intră în pragul ridicat al suferinței descris de Weiss și Hubert?",
+          en: "Which situations fall under the high threshold of suffering described by Weiss and Hubert?"
+        },
+        options: {
+          ro: [
+            "Amenințarea sau producerea pierderilor de vieți omenești la scară largă",
+            "Migrațiile forțate masive și abuzurile larg răspândite ale drepturilor omului",
+            "Întârzierile vamale ocazionale la frontieră",
+            "Schimbările de cabinet fără violență"
+          ],
+          en: [
+            "Threat or actual large-scale loss of human life",
+            "Massive forced migrations and widespread human rights abuses",
+            "Occasional customs delays at borders",
+            "Non-violent cabinet reshuffles"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Ei menționează pierderile masive de vieți (inclusiv genocidul), migrațiile forțate și abuzurile extinse.",
+          en: "They cite large-scale loss of life (including genocide), forced migrations, and widespread abuses."
+        }
+      },
+      {
+        q: {
+          ro: "Care este elementul-cheie al definiției oferite de J. L. Holzgrefe și Allen Buchanan?",
+          en: "What is the key element of the definition offered by J. L. Holzgrefe and Allen Buchanan?"
+        },
+        options: {
+          ro: [
+            "Amenințarea sau recurgerea la forță dincolo de granițe fără permisiunea statului vizat",
+            "Scopul de a preveni sau opri încălcări grave la scară largă ale drepturilor non-cetățenilor",
+            "Consimțământul expres al guvernului-gazdă pe tot parcursul operațiunii",
+            "Limitarea acțiunii exclusiv la sancțiuni tarifare"
+          ],
+          en: [
+            "Threat or use of force across borders without the target state's permission",
+            "Aiming to prevent or stop severe large-scale rights violations against non-citizens",
+            "Express host-government consent throughout the operation",
+            "Limiting action exclusively to tariff sanctions"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Definiția lor vizează forța transfrontalieră neconsensuală pentru a opri abuzuri grave asupra non-cetățenilor.",
+          en: "Their definition targets non-consensual cross-border force to halt severe violations against non-citizens."
+        }
+      },
+      {
+        q: {
+          ro: "Ce exclude în mod deliberat definiția operațională a lui Holzgrefe?",
+          en: "What does Holzgrefe's operational definition deliberately exclude?"
+        },
+        options: {
+          ro: [
+            "Intervențiile fără forță militară (sancțiuni economice sau diplomatice)",
+            "Intervențiile militare pentru protejarea sau salvarea propriilor cetățeni (co-naționalii)",
+            "Orice răspuns la genocid asupra populației locale",
+            "Acțiunile militare desfășurate dincolo de granițele statale"
+          ],
+          en: [
+            "Non-forcible interventions (economic or diplomatic sanctions)",
+            "Forcible interventions to protect or rescue the intervening state's own nationals",
+            "Any response to genocide against the local population",
+            "Military actions conducted beyond state borders"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Sunt excluse intervențiile non-militare și operațiunile militare de salvare a co-naționalilor.",
+          en: "It excludes non-forcible actions and military operations to rescue co-nationals."
+        }
+      },
+      {
+        q: {
+          ro: "Când este justificată intervenția umanitară potrivit lui Michael Walzer?",
+          en: "When is humanitarian intervention justified according to Michael Walzer?"
+        },
+        options: {
+          ro: [
+            "Când reprezintă un răspuns cu șanse rezonabile de reușită la acte care șochează conștiința morală",
+            "Când este cerută de un grup de presiune economică",
+            "Când nu există nicio amenințare la adresa populației civile",
+            "Când are scopul exclusiv de a extinde teritoriul"
+          ],
+          en: [
+            "When it is a response with a reasonable chance of success to acts shocking moral conscience",
+            "When requested by an economic lobby group",
+            "When there is no threat to the civilian population",
+            "When its sole aim is territorial expansion"
+          ]
+        },
+        correct: [0],
+        explanation: {
+          ro: "Walzer leagă justificarea de șansele rezonabile de reușită și de actele care șochează conștiința.",
+          en: "Walzer ties justification to reasonable prospects of success and acts shocking conscience."
+        }
+      },
+      {
+        q: {
+          ro: "La a cui conștiință face trimitere Michael Walzer când vorbește despre „conștiința morală a umanității”?",
+          en: "Whose conscience does Michael Walzer invoke when referring to the 'moral conscience of humanity'?"
+        },
+        options: {
+          ro: [
+            "Convingerile morale ale bărbaților și femeilor obișnuiți",
+            "Calculul electoral al liderilor politici",
+            "Clauzele de confidențialitate ale ministerelor",
+            "Rapoartele de audit ale băncilor centrale"
+          ],
+          en: [
+            "The moral convictions of ordinary men and women",
+            "The electoral calculus of political leaders",
+            "Confidentiality clauses in ministries",
+            "Audit reports of central banks"
+          ]
+        },
+        correct: [0],
+        explanation: {
+          ro: "Walzer contrastează oamenii obișnuiți cu liderii politici, care își pot reprima indignarea.",
+          en: "Walzer contrasts ordinary people with political leaders, who may suppress indignation."
+        }
+      },
+      {
+        q: {
+          ro: "Care este distincția făcută de Wheeler și Bellamy între cele două tipuri de intervenție?",
+          en: "What distinction do Wheeler and Bellamy draw between the two types of intervention?"
+        },
+        options: {
+          ro: [
+            "Intervenția non-consensuală prin forță implică coerciție și încălcarea suveranității",
+            "Intervenția fără forță scoate în evidență activități pașnice de ajutor și reconstrucție",
+            "Ambele tipuri sunt identice din punct de vedere juridic și operațional",
+            "Intervenția fără forță presupune bombardamente aeriene limitate"
+          ],
+          en: [
+            "Non-consensual forcible intervention entails coercion and breach of sovereignty",
+            "Non-forcible intervention highlights peaceful aid and reconstruction activities",
+            "Both types are legally and operationally identical",
+            "Non-forcible intervention requires limited airstrikes"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Autorii separă coerciția militară neconsensuală de acțiunile pașnice umanitare și post-conflict.",
+          en: "They separate non-consensual military coercion from peaceful aid and post-conflict work."
+        }
+      },
+      {
+        q: {
+          ro: "Ce organizații sunt date exemplu în curs pentru intervenția fără forță militară consensuală și, respectiv, non-consensuală?",
+          en: "Which organizations are cited as examples for consensual vs. non-consensual non-forcible intervention?"
+        },
+        options: {
+          ro: [
+            "Comitetul Internațional al Crucii Roșii (consensuală)",
+            "Médecins sans Frontières (non-consensuală)",
+            "Organizația Mondială a Comerțului (consensuală)",
+            "Fondul Monetar Internațional (non-consensuală)"
+          ],
+          en: [
+            "International Committee of the Red Cross (consensual)",
+            "Médecins sans Frontières (non-consensual)",
+            "World Trade Organization (consensual)",
+            "International Monetary Fund (non-consensual)"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "CICR operează de regulă cu consimțământul guvernelor, iar MSF este exemplul de intervenție non-consensuală fără forță.",
+          en: "The ICRC typically operates with consent, while MSF exemplifies non-consensual non-forcible action."
+        }
+      },
+      {
+        q: {
+          ro: "Care sunt exemplele istorice de intervenție umanitară din sec. XIX – prima parte a sec. XX menționate în curs?",
+          en: "Which 19th–early 20th-century examples of humanitarian intervention are cited in the lecture?"
+        },
+        options: {
+          ro: [
+            "Intervenția Angliei, Franței și Rusiei în Grecia (1827, notată în slide 1927)",
+            "Intervenția Franței în Siria (1860) pentru protejarea creștinilor maroniți",
+            "Debarcarea din Normandia (1944)",
+            "Acordurile de la Camp David (1978)"
+          ],
+          en: [
+            "Britain, France, and Russia's intervention in Greece (1827, listed as 1927 on the slide)",
+            "France's intervention in Syria (1860) to protect Maronite Christians",
+            "The Normandy landings (1944)",
+            "The Camp David Accords (1978)"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Slide-ul menționează intervenția în Grecia (cu anul 1927 tipărit în PDF) și intervenția Franței în Siria (1860).",
+          en: "The slide cites the Greece intervention (printed as 1927 in the PDF) and France's 1860 intervention in Syria."
+        }
+      },
+      {
+        q: {
+          ro: "Ce etape cronologice sunt evidențiate în curs după originile din sec. XIX – începutul sec. XX?",
+          en: "Which chronological stages are highlighted after the 19th–early 20th-century origins?"
+        },
+        options: {
+          ro: [
+            "După crearea ONU și după sfârșitul Războiului Rece",
+            "Doar epoca Ligii Națiunilor din secolul XVIII",
+            "Perioada anterioară Păcii de la Westfalia",
+            "Exclusiv deceniul 1950–1960"
+          ],
+          en: [
+            "After the creation of the UN and after the end of the Cold War",
+            "Only the 18th-century League of Nations era",
+            "The period prior to the Peace of Westphalia",
+            "Exclusively the 1950–1960 decade"
+          ]
+        },
+        correct: [0],
+        explanation: {
+          ro: "Cursul delimitează etapele de după crearea ONU și de după sfârșitul Războiului Rece.",
+          en: "The lecture distinguishes the post-UN creation and post-Cold War phases."
+        }
+      },
+      {
+        q: {
+          ro: "Ce doi factori cheie identifică Ian Holliday pentru „turnura umanitară” din anii 1990?",
+          en: "Which two key factors does Ian Holliday identify for the 1990s 'humanitarian turn'?"
+        },
+        options: {
+          ro: [
+            "ONU și rolul Secretarului General",
+            "„Noii” umanitariști",
+            "Tratatele de liber schimb regional",
+            "Reformele monetare din zona euro"
+          ],
+          en: [
+            "The UN and the role of the Secretary-General",
+            "'New' humanitarians",
+            "Regional free-trade treaties",
+            "Eurozone monetary reforms"
+          ]
+        },
+        correct: [0, 1],
+        explanation: {
+          ro: "Ian Holliday indică ONU/Secretarul General și „noii” umanitariști drept factori-cheie ai deceniului 1990–2000.",
+          en: "Ian Holliday cites the UN/Secretary-General and 'new' humanitarians as key drivers in 1990–2000."
+        }
+      }
+    ]
+  },
+  {
     id: "curs2",
     title: {
       ro: "Curs 2: Tipuri de intervenție",
@@ -537,646 +874,3 @@ window.coursesData = [
           ro: [
             "Evitarea izbucnirii violenței",
             "Creșterea bugetului de apărare al beligeranților",
-            "Modificarea unilaterală a granițelor",
-            "Organizarea de operațiuni aeriene de represalii"
-          ],
-          en: [
-            "Avoiding the outbreak of violence",
-            "Increasing belligerents' defense budgets",
-            "Unilateral border changes",
-            "Conducting retaliatory air operations"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Măsurile preventive au succes doar în măsura în care reușesc să evite izbucnirea violenței.",
-          en: "Preventive measures succeed only insofar as they prevent the outbreak of violence."
-        }
-      },
-      {
-        q: {
-          ro: "Ce acțiuni presupun restaurarea păcii atunci când prevenirea eșuează și violența izbucnește?",
-          en: "Which actions are required to restore peace when prevention fails and violence breaks out?"
-        },
-        options: {
-          ro: [
-            "Facilitarea",
-            "Soluționarea conflictului",
-            "Excluderea diplomatică permanentă",
-            "Suspendarea dreptului la autoapărare"
-          ],
-          en: [
-            "Mitigation",
-            "Conflict resolution",
-            "Permanent diplomatic exclusion",
-            "Suspension of the right to self-defense"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Cursul indică facilitarea (mitigation) și soluționarea conflictului (resolution).",
-          en: "The lecture points to mitigation and conflict resolution."
-        }
-      },
-      {
-        q: {
-          ro: "Când se utilizează măsurile de facilitare (mitigation)?",
-          en: "When are mitigation measures used?"
-        },
-        options: {
-          ro: [
-            "După izbucnirea violenței, pentru a reduce violența și a reimpune calmul și ordinea",
-            "Înainte de apariția oricărei tensiuni politice",
-            "Doar după semnarea tratatelor de pace definitive",
-            "Exclusiv prin sancțiuni vamale pe termen lung"
-          ],
-          en: [
-            "After violence breaks out, to reduce it and reimpose calm and order",
-            "Before any political tension appears",
-            "Only after final peace treaties are signed",
-            "Exclusively via long-term customs sanctions"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Facilitarea intervine după izbucnirea violenței pentru a minimiza actele violente și a restabili ordinea.",
-          en: "Mitigation operates after violence erupts to curb violent acts and restore order."
-        }
-      },
-      {
-        q: {
-          ro: "Ce presupune în mod tradițional facilitarea?",
-          en: "What does mitigation traditionally involve?"
-        },
-        options: {
-          ro: [
-            "Interpoziționarea unor trupe neutre pentru condiții non-violente",
-            "Urmărirea obiectivului de a soluționa ulterior cauzele conflictului",
-            "Anexarea teritoriului disputat de puterea mediatoare",
-            "Interzicerea accesului observatorilor internaționali"
-          ],
-          en: [
-            "Deploying neutral troops to restore non-violent conditions",
-            "Aiming subsequently to resolve the conflict's root causes",
-            "Annexing disputed territory by the mediating power",
-            "Barring international observers"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Tradițional, implică trupe neutre de interpoziționare și vizarea ulterioară a cauzelor conflictului.",
-          en: "Traditionally, it involves neutral buffer troops and later addressing root causes."
-        }
-      },
-      {
-        q: {
-          ro: "Ce exemple de măsuri de soluționare (rezoluție) sunt menționate în curs?",
-          en: "Which examples of resolution measures are mentioned in the lecture?"
-        },
-        options: {
-          ro: [
-            "Modificarea granițelor statului și plata unor pagube de război",
-            "Acordarea amnistiei sau a azilului și extinderea unor drepturi",
-            "Menținerea strictă a liniei de demarcație fără nicio schimbare",
-            "Evitarea oricăror negocieri post-conflict"
-          ],
-          en: [
-            "Modifying state borders and paying war reparations",
-            "Granting amnesty or asylum and expanding rights",
-            "Strictly keeping demarcation lines with zero change",
-            "Avoiding all post-conflict negotiations"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Soluționarea aduce modificări fundamentale ale status-quo-ului (granițe, despăgubiri, amnistie, azil, drepturi).",
-          en: "Resolution alters the status quo (borders, reparations, amnesty, asylum, rights)."
-        }
-      },
-      {
-        q: {
-          ro: "Care este contrastul esențial dintre soluționare și prevenire în curs?",
-          en: "What is the key contrast between resolution and prevention in the lecture?"
-        },
-        options: {
-          ro: [
-            "Soluționarea modifică fundamental status-quo-ul, iar prevenirea caută să îl prezerve",
-            "Prevenirea impune despăgubiri de război, iar soluționarea le interzice",
-            "Ambele resping orice încercare de reducere a tensiunilor",
-            "Soluționarea se aplică doar înainte de conflict"
-          ],
-          en: [
-            "Resolution fundamentally alters the status quo, while prevention seeks to preserve it",
-            "Prevention imposes war reparations, while resolution bans them",
-            "Both reject reducing tensions",
-            "Resolution applies only before a conflict"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Prevenirea urmărește prezervarea status-quo-ului, pe când soluționarea implică schimbări profunde.",
-          en: "Prevention preserves the status quo, whereas resolution entails fundamental shifts."
-        }
-      },
-      {
-        q: {
-          ro: "În interpretarea cea mai restrânsă, ce este menținerea păcii?",
-          en: "In its narrowest interpretation, what is peacekeeping?"
-        },
-        options: {
-          ro: [
-            "Utilizarea forțelor neutre interpoziționate cu acordul foștilor beligeranți pentru încetarea focului",
-            "O campanie aeriană fără acordul părților pentru schimbarea regimului",
-            "O blocadă navală ofensivă împotriva tuturor porturilor",
-            "Un tribunal permanent de arbitraj comercial"
-          ],
-          en: [
-            "Deploying neutral forces with former belligerents' consent to maintain a ceasefire",
-            "An air campaign without consent to change the regime",
-            "An offensive naval blockade of all ports",
-            "A permanent commercial arbitration court"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "În sens restrâns, presupune forțe neutre interpoziționate cu acordul părților pentru menținerea încetării focului.",
-          en: "Narrowly, it involves neutral forces deployed with consent to uphold a ceasefire."
-        }
-      },
-      {
-        q: {
-          ro: "Care este condiția ideală menționată înainte de desfășurarea unei operațiuni de menținere a păcii?",
-          en: "What ideal condition is mentioned before deploying a peacekeeping operation?"
-        },
-        options: {
-          ro: [
-            "Forțele participante să fie deja dezarmate sau separate fizic",
-            "Să fi început o ofensivă terestră majoră",
-            "Să fie suspendate toate misiunile umanitare",
-            "Să lipsească orice acord de încetare a focului"
-          ],
-          en: [
-            "Combatant forces already disarmed or physically separated",
-            "A major ground offensive already underway",
-            "All humanitarian missions suspended",
-            "No ceasefire agreement at all"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "În mod ideal, forțele sunt deja dezarmate sau separate fizic înainte de desfășurare.",
-          en: "Ideally, forces are already disarmed or physically separated before deployment."
-        }
-      },
-      {
-        q: {
-          ro: "Ce categorii de personal poate utiliza menținerea păcii potrivit Academiei Internaționale de Pace?",
-          en: "Which personnel categories can peacekeeping use according to the International Peace Academy?"
-        },
-        options: {
-          ro: [
-            "Trupe militare multinaționale și forțe polițienești",
-            "Civili, în cadrul unei intervenții pașnice coordonate internațional",
-            "Exclusiv mercenari privați fără mandat",
-            "Numai unități de rachete strategice"
-          ],
-          en: [
-            "Multinational military troops and police forces",
-            "Civilians, within an internationally coordinated peaceful intervention",
-            "Exclusively private mercenaries without a mandate",
-            "Only strategic missile units"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "IPA menționează trupe multinaționale, poliție și civili coordonați la nivel internațional.",
-          en: "The IPA cites multinational troops, police, and civilians coordinated internationally."
-        }
-      },
-      {
-        q: {
-          ro: "De ce document este asociată transformarea menținerii păcii după Războiul Rece?",
-          en: "With which document is post-Cold War peacekeeping transformation associated?"
-        },
-        options: {
-          ro: [
-            "Agenda pentru Pace (Boutros Boutros-Ghali)",
-            "Tratatul de la Utrecht",
-            "Pactul Briand-Kellogg",
-            "Convenția de la Viena privind relațiile consulare"
-          ],
-          en: [
-            "Agenda for Peace (Boutros Boutros-Ghali)",
-            "The Treaty of Utrecht",
-            "The Kellogg-Briand Pact",
-            "The Vienna Convention on Consular Relations"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Cursul trimite la Boutros Boutros-Ghali, Agenda pentru Pace / Agenda for Peace.",
-          en: "The lecture references Boutros Boutros-Ghali's Agenda for Peace."
-        }
-      },
-      {
-        q: {
-          ro: "Ce exemplu de menținere a păcii în sens tradițional este dat în curs?",
-          en: "Which example of traditional peacekeeping is given in the lecture?"
-        },
-        options: {
-          ro: [
-            "UNFICYP (trupele de menținere a păcii din Cipru)",
-            "NATO Deliberate Force în Bosnia",
-            "Operațiunea Furtună în Deșert",
-            "Tratatul de la Roma"
-          ],
-          en: [
-            "UNFICYP (peacekeeping forces in Cyprus)",
-            "NATO Deliberate Force in Bosnia",
-            "Operation Desert Storm",
-            "The Rome Statute"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "UNFICYP (Cipru) este exemplul clasic menționat pentru menținerea păcii tradiționale.",
-          en: "UNFICYP (Cyprus) is the classic traditional peacekeeping example cited."
-        }
-      },
-      {
-        q: {
-          ro: "Cu ce capitol al Cartei ONU sunt asociate în mod normal operațiunile de menținere a păcii?",
-          en: "With which UN Charter chapter are peacekeeping operations normally associated?"
-        },
-        options: {
-          ro: [
-            "Capitolul VI",
-            "Capitolul VII",
-            "Capitolul X",
-            "Capitolul XIV"
-          ],
-          en: [
-            "Chapter VI",
-            "Chapter VII",
-            "Chapter X",
-            "Chapter XIV"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Menținerea păcii este asociată în mod normal cu Capitolul VI din Carta ONU.",
-          en: "Peacekeeping is normally associated with Chapter VI of the UN Charter."
-        }
-      },
-      {
-        q: {
-          ro: "Care sunt trăsăturile „căștilor albastre” în sens tradițional?",
-          en: "What are the traits of 'blue helmets' in the traditional sense?"
-        },
-        options: {
-          ro: [
-            "Sunt foarte vizibili și slab înarmați",
-            "Sunt autorizați să folosească forța doar în scop defensiv",
-            "Au mandat de bombardament preventiv fără acordul părților",
-            "Acționează exclusiv în războaie de cucerire"
-          ],
-          en: [
-            "Highly visible and lightly armed",
-            "Authorized to use force only in self-defense",
-            "Mandated for preemptive bombing without consent",
-            "Operating exclusively in wars of conquest"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Căștile albastre sunt vizibile, slab înarmate și limitate la folosirea defensivă a forței.",
-          en: "Blue helmets are visible, lightly armed, and restricted to defensive use of force."
-        }
-      },
-      {
-        q: {
-          ro: "Ce presupune acordul părților în menținerea păcii, conform cursului?",
-          en: "What does party consent entail in peacekeeping, according to the lecture?"
-        },
-        options: {
-          ro: [
-            "Mandatul sprijină voința liderilor guvernamentali sau a elitelor politice implicate",
-            "Trupele mențin pacea în timp ce mecanismele diplomatice urmăresc soluționarea",
-            "Beligeranții sunt eliminați din orice proces politic",
-            "Nu este necesar niciun acord de încetare a focului"
-          ],
-          en: [
-            "The mandate supports the will of involved government leaders or political elites",
-            "Troops keep the peace while diplomacy works toward resolution",
-            "Belligerents are excluded from all political processes",
-            "No ceasefire agreement is needed"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Menținerea păcii se bazează pe consimțământ și oferă un cadru stabil pentru diplomație.",
-          en: "Peacekeeping relies on consent and stabilizes the environment for diplomacy."
-        }
-      },
-      {
-        q: {
-          ro: "Cum sunt numite operațiunile hibride precum UNITAF în Somalia sau UNPROFOR în Bosnia-Herțegovina?",
-          en: "What are hybrid operations such as UNITAF in Somalia or UNPROFOR in Bosnia-Herzegovina called?"
-        },
-        options: {
-          ro: [
-            "Operațiuni sub capitolul „VI și jumătate” (UN Chapter VI-and-a-half)",
-            "„Muscular peacekeeping”",
-            "Operațiuni sub Capitolul I",
-            "Misiuni de observare electorală"
-          ],
-          en: [
-            "UN Chapter VI-and-a-half operations",
-            "'Muscular peacekeeping'",
-            "Chapter I operations",
-            "Electoral observation missions"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Cursul le numește operațiuni „VI și jumătate” sau „muscular peacekeeping”.",
-          en: "The lecture calls them 'Chapter VI-and-a-half' or 'muscular peacekeeping'."
-        }
-      },
-      {
-        q: {
-          ro: "Care sunt elementele esențiale ale menținerii păcii potrivit lui Roderick von Lipsey?",
-          en: "What are the essential elements of peacekeeping according to Roderick von Lipsey?"
-        },
-        options: {
-          ro: [
-            "Neutralitatea",
-            "Imparțialitatea",
-            "Preferențialitatea logistică",
-            "Beligeranța declarată"
-          ],
-          en: [
-            "Neutrality",
-            "Impartiality",
-            "Logistical favoritism",
-            "Declared belligerency"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Elementele esențiale sunt neutralitatea și imparțialitatea, inclusiv în accesul umanitar.",
-          en: "Essential elements are neutrality and impartiality, including in humanitarian access."
-        }
-      },
-      {
-        q: {
-          ro: "Ce se poate întâmpla dacă apar disparități în coordonarea accesului la asistența umanitară?",
-          en: "What can happen if disparities arise in coordinating access to humanitarian aid?"
-        },
-        options: {
-          ro: [
-            "Pot apărea noi tensiuni și procesul de pace poate fi subminat",
-            "Se garantează automat un tratat permanent de pace",
-            "Dispare nevoia de separare a forțelor",
-            "Se încheie mandatul Consiliului de Securitate"
-          ],
-          en: [
-            "New tensions can emerge and the peace process can be undermined",
-            "A permanent peace treaty is automatically guaranteed",
-            "Force separation becomes unnecessary",
-            "The Security Council mandate ends"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Lipsa echității în accesul umanitar poate genera tensiuni și submina procesul de pace.",
-          en: "Unequal humanitarian access can generate tensions and undermine peace."
-        }
-      },
-      {
-        q: {
-          ro: "Prin ce diferă impunerea păcii (peace enforcement) de menținerea păcii?",
-          en: "How does peace enforcement differ from peacekeeping?"
-        },
-        options: {
-          ro: [
-            "Nu necesită acordul părților beligerante",
-            "Nu necesită încetarea ostilităților în prealabil",
-            "Este autorizată în mod normal sub Capitolul VI",
-            "Exclude complet forța militară"
-          ],
-          en: [
-            "Does not require consent from belligerent parties",
-            "Does not require prior cessation of hostilities",
-            "Normally authorized under Chapter VI",
-            "Excludes military force completely"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Impunerea păcii intervine prin forță fără acordul părților și fără încetarea prealabilă a focului.",
-          en: "Enforcement uses force without party consent or prior ceasefire."
-        }
-      },
-      {
-        q: {
-          ro: "Cu ce capitol al Cartei ONU sunt asociate în mod normal operațiunile de impunere a păcii?",
-          en: "With which UN Charter chapter are peace enforcement operations normally associated?"
-        },
-        options: {
-          ro: [
-            "Capitolul VII",
-            "Capitolul II",
-            "Capitolul VIII",
-            "Capitolul XII"
-          ],
-          en: [
-            "Chapter VII",
-            "Chapter II",
-            "Chapter VIII",
-            "Chapter XII"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Impunerea păcii este autorizată, în mod normal, în baza Capitolului VII din Carta ONU.",
-          en: "Peace enforcement is normally authorized under Chapter VII of the UN Charter."
-        }
-      },
-      {
-        q: {
-          ro: "Cu ce sunt sinonime implicațiile politice, militare și legale ale impunerii păcii, conform cursului?",
-          en: "What are the political, military, and legal implications of peace enforcement synonymous with?"
-        },
-        options: {
-          ro: [
-            "O declarație internațională de război împotriva uneia sau mai multor părți",
-            "O simplă conferință de presă consulară",
-            "O mediere comercială neobligatorie",
-            "Un armistițiu permanent semnat de toate părțile"
-          ],
-          en: [
-            "An international declaration of war against one or more parties",
-            "A routine consular press conference",
-            "Non-binding commercial mediation",
-            "A permanent armistice signed by all sides"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Cursul notează că implicațiile sunt sinonime cu o declarație internațională de război.",
-          en: "The lecture notes its implications are synonymous with an international declaration of war."
-        }
-      },
-      {
-        q: {
-          ro: "Ce presupune pregătirea trupelor de impunere a păcii în comparație cu menținerea păcii?",
-          en: "What does training for peace enforcement troops entail compared to peacekeeping?"
-        },
-        options: {
-          ro: [
-            "Predispoziția de a utiliza abilități de luptă în mod direct",
-            "Expunerea directă la condiții de luptă și strategie militară",
-            "Interdicția de a purta armament defensiv",
-            "Înlocuirea completă a doctrinei militare cu poliție rutieră"
-          ],
-          en: [
-            "Readiness to use combat skills directly",
-            "Direct exposure to combat conditions and military strategy",
-            "Ban on carrying defensive weapons",
-            "Replacing military doctrine with traffic policing"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Impunerea păcii este o operațiune de luptă, diferită de personalul de menținere sau creare a păcii.",
-          en: "Enforcement is a combat operation, distinct from peacekeeping or peacemaking personnel."
-        }
-      },
-      {
-        q: {
-          ro: "Ce urmărește crearea păcii (pacificarea) în definiția lui Roderick von Lipsey?",
-          en: "What does peacemaking seek in Roderick von Lipsey's definition?"
-        },
-        options: {
-          ro: [
-            "Remedierea greșelilor comise și stabilirea unor frontiere acceptate de toate părțile",
-            "Restaurarea infrastructurilor politice și guvernamentale",
-            "Evitarea oricărui compromis între elitele politice",
-            "Intervenția exclusiv coercitivă fără participarea beligeranților"
-          ],
-          en: [
-            "Remedying past wrongs and establishing borders accepted by all parties",
-            "Restoring political and governmental infrastructures",
-            "Avoiding any compromise among political elites",
-            "Exclusively coercive intervention without belligerent participation"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Crearea păcii urmărește remedierea greșelilor, frontiere acceptate și restaurarea infrastructurii.",
-          en: "Peacemaking targets remedies, mutually accepted borders, and institutional restoration."
-        }
-      },
-      {
-        q: {
-          ro: "Ce instrumente poate folosi Secretarul General al ONU în crearea păcii?",
-          en: "Which tools can the UN Secretary-General use in peacemaking?"
-        },
-        options: {
-          ro: [
-            "Bunele oficii pentru medierea disputei",
-            "Quiet diplomacy (diplomația din spatele scenei), direct sau prin trimiși speciali",
-            "Emiterea unilaterală de mandate de arestare fără instanță",
-            "Comanda directă a flotei comerciale"
-          ],
-          en: [
-            "Good offices to mediate the dispute",
-            "Quiet diplomacy, personally or through special envoys",
-            "Unilateral arrest warrants without a court",
-            "Direct command of the merchant fleet"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Secretarul General poate sesiza Consiliul de Securitate, folosi bunele oficii și quiet diplomacy.",
-          en: "The Secretary-General can alert the Security Council, use good offices, and apply quiet diplomacy."
-        }
-      },
-      {
-        q: {
-          ro: "Care este diferența sintetizată în curs între impunere, menținere și creare a păcii?",
-          en: "What difference is summarized in the lecture among enforcement, peacekeeping, and peacemaking?"
-        },
-        options: {
-          ro: [
-            "Impunerea poate fi coercitivă, iar menținerea necesită doar acceptare pasivă",
-            "Crearea păcii necesită participare activă și devotament din partea foștilor beligeranți",
-            "Toate trei funcționează fără nicio implicare a foștilor beligeranți",
-            "Menținerea păcii impune pedepse penale prin forță"
-          ],
-          en: [
-            "Enforcement can be coercive, while peacekeeping needs only passive acceptance",
-            "Peacemaking requires active participation and commitment from former belligerents",
-            "All three operate without any involvement of former belligerents",
-            "Peacekeeping imposes criminal penalties by force"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Cursul opune coerciția (impunere) și acceptarea pasivă (menținere) participării active (creare).",
-          en: "The lecture contrasts coercion (enforcement) and passive acceptance (peacekeeping) with active commitment (peacemaking)."
-        }
-      },
-      {
-        q: {
-          ro: "Care este obiectivul central al construirii păcii (post-conflict peace-building) pentru ONU?",
-          en: "What is the central objective of UN post-conflict peace-building?"
-        },
-        options: {
-          ro: [
-            "Reducerea riscului de recidivă prin întărirea capacităților naționale și dezvoltare sustenabilă",
-            "Înlocuirea completă a instituțiilor locale pe termen nelimitat",
-            "Încetarea oricărei reforme juridice după conflict",
-            "Limitarea activității la acorduri vamale"
-          ],
-          en: [
-            "Reducing relapse risk by strengthening national capacities and sustainable development",
-            "Permanently replacing local institutions",
-            "Halting all legal reform after conflict",
-            "Restricting work to customs agreements"
-          ]
-        },
-        correct: [0],
-        explanation: {
-          ro: "Construirea păcii previne regresul pe scala conflictuală prin capacități naționale și dezvoltare.",
-          en: "Peace-building lowers relapse risk through national capacities and sustainable development."
-        }
-      },
-      {
-        q: {
-          ro: "Care dintre activitățile de mai jos aparțin construirii păcii conform cursului?",
-          en: "Which activities below belong to peace-building according to the lecture?"
-        },
-        options: {
-          ro: [
-            "Demobilizarea, dezarmarea și reintegrarea foștilor combatanți",
-            "Sprijin pentru justiție, reforma sectorului juridic și reconciliere",
-            "Bombardamente preventive fără mandat",
-            "Suspendarea alegerilor libere"
-          ],
-          en: [
-            "Demobilization, disarmament, and reintegration of former combatants",
-            "Support for justice, judicial reform, and reconciliation",
-            "Preemptive bombings without a mandate",
-            "Suspending free elections"
-          ]
-        },
-        correct: [0, 1],
-        explanation: {
-          ro: "Include DDR, revenirea refugiaților, alegeri, monitorizarea încetării focului, justiție și reconciliere.",
-          en: "It includes DDR, refugee return, elections, ceasefire monitoring, justice, and reconciliation."
-        }
-      }
-    ]
-  }
